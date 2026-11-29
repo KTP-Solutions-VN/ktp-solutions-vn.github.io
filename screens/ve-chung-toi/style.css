@@ -70,6 +70,12 @@
   font: 600 14px var(--font-sans); color: #12142A; white-space: nowrap;
 }
 .tech-chip img { width: 28px; height: 28px; object-fit: contain; }
+@media (max-width: 860px) { /* mobile: marquee tràn hết bề ngang, không lề trái / phải */
+  .tech-marquee { padding: 0; max-width: none; gap: var(--sp-4); }
+  .tech-marquee .marquee-row { -webkit-mask-image: none; mask-image: none; }
+  .tech-track { animation-duration: 36s; }
+  .marquee-row--reverse .tech-track { animation-duration: 42s; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tech-track { justify-content: center; width: auto; }
   .tech-track__dup { display: none; }
