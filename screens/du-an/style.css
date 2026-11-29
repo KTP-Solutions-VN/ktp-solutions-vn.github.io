@@ -260,7 +260,7 @@
   .du-an-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(-1 * var(--sp-4)); padding: 2px var(--sp-4); scrollbar-width: none; }
   .du-an-chips::-webkit-scrollbar { display: none; }
   .du-an-chip { flex: none; min-height: 44px; }
-  .pf-projects__head .du-an-chips { margin-top: var(--sp-6); }
+  .pf-projects__head .du-an-chips { margin-top: var(--sp-6); margin-inline: calc(50% - 50vw); } /* hàng chip vuốt tràn sát 2 mép màn hình */
   /* lề 2 bên thống nhất 16px như .container */
   .pf-hero { padding-left: var(--sp-4); padding-right: var(--sp-4); }
   .pf-services { padding-left: var(--sp-4); padding-right: var(--sp-4); }

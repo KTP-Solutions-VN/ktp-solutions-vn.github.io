@@ -1473,9 +1473,10 @@ html.is-nav-open, html.is-nav-open body { overflow: hidden; }
    mỗi hàng thành dải vuốt ngang, bỏ bản nhân đôi dùng cho vòng lặp */
 @media (max-width: 860px), (hover: none) {
   .testimonial-marquee:not(.tech-marquee) .marquee-track { animation: none !important; gap: var(--sp-3); } /* dải logo công nghệ (Về chúng tôi) vẫn chạy marquee */
+  .testimonial-marquee:not(.tech-marquee) { padding: 0; max-width: none; } /* dải vuốt tràn sát 2 mép, thẻ đầu thẳng lề 16px */
   .testimonial-marquee:not(.tech-marquee) .marquee-row {
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
-    -webkit-mask-image: none; mask-image: none; scroll-padding-inline: 2px;
+    -webkit-mask-image: none; mask-image: none; padding-inline: var(--sp-4); scroll-padding-inline: var(--sp-4);
   }
   .marquee-row::-webkit-scrollbar { display: none; }
   .marquee-card { scroll-snap-align: start; }
