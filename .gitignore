@@ -31,3 +31,5 @@ __pycache__/
 showcase/_tools/i18n/*.todo.json
 # bảng white-label (chứa tên gốc của khách) — chỉ ở local, không deploy
 showcase/_tools/whitelabel/
+# bộ sinh prototype Nova CRM (script có danh sách tên gốc của khách để thay) — chỉ ở local
+showcase/_tools/nova-crm/

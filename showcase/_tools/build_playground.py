@@ -83,6 +83,7 @@ DOMAINS = [
 # hub_js: trang mục lục liệt kê màn bằng mảng JS G = [[icon, nhóm, [[mã, tên màn, file], …]], …] (Fleet).
 # en: thư mục bản tiếng Anh trong prototype (sinh bởi _tools/i18n_prototype.py); playground mở bản này khi website đang ở EN.
 # booth: kiosk Visa (đồng bộ bằng _tools/sync_booth.py); danh sách màn đọc từ screens/gen/screens.js, mở bằng ?goto=<hành trình>:<bước>.
+# title_from_hub: tên màn = chữ của link trong trang mục lục (vi + en/), thay cho <title>.
 # group_en / title_en: tên nhóm / tên màn tiếng Anh cho prototype chỉ có tiếng Việt (khoá = tên tiếng Việt sau white-label).
 # mobile: True nếu prototype có layout responsive dùng được ở bề ngang điện thoại (~390px): playground trên điện thoại mở ở bề ngang đó,
 #         tỉ lệ 1. Không có cờ = chỉ có bản desktop: trên điện thoại hiện lời khuyên xem trên máy tính (vẫn xem được bản thu nhỏ).
@@ -102,6 +103,11 @@ PRODUCTS = [
      "desc": {"vi": "Phần mềm CRM đa pháp nhân cho doanh nghiệp thiết bị công nghiệp: khách hàng, cơ hội bán hàng, báo giá, đơn hàng, hoá đơn, dịch vụ hậu mãi, lắp đặt, mua hàng, phê duyệt theo hạn mức (DoA).",
               "en": "Multi-entity CRM for an industrial equipment group: customers, deals, quotations, orders, invoices, after-sales service, installation, purchasing, DoA approvals."},
      "dir": "crm/app", "zip": "crm/app.zip", "accent": "#F5A524"},
+    {"id": "nova-crm", "dom": "industrial", "short": "Sales CRM", "name": "Nova CRM",
+     "seo": {"vi": "CRM bán hàng thiết bị: cơ hội, yêu cầu báo giá, báo giá, hoá đơn VAT, hợp đồng", "en": "Equipment sales CRM: opportunities, RFQs, quotes, VAT invoices, contracts"},
+     "desc": {"vi": "CRM bán hàng cho nhà phân phối thiết bị đo lường & quan trắc: cơ hội và yêu cầu báo giá, báo giá có dòng sản phẩm và bản in, hoá đơn VAT, hợp đồng, dự án kanban, danh mục sản phẩm, mapping kế toán và dashboard doanh thu.",
+              "en": "Sales CRM for a measurement & environmental-monitoring equipment distributor: opportunities and RFQs, quotes with product lines and a printable version, VAT invoices, contracts, project kanban, product catalogue, accounting mapping and revenue dashboards."},
+     "dir": "industrial/nova-crm", "hub": "index.html", "heading": r"<h2>", "en": "en/", "title_from_hub": True, "zip": "industrial/nova-crm.zip", "accent": "#2563EB"},
     {"id": "admin", "dom": "healthcare", "short": "Admin", "name": "CareJourney Admin",
      "seo": {"vi": "Phần mềm quản trị bán hàng y tế cho bệnh viện, phòng khám", "en": "Healthcare e-commerce admin for hospitals & clinics"},
      "desc": {"vi": "Trang quản trị bán hàng y tế cho bệnh viện, phòng khám: đơn hàng, hoàn tiền, danh mục sản phẩm & dịch vụ y tế, lịch dịch vụ, khuyến mãi, nội dung, khách hàng, báo cáo.",
@@ -171,14 +177,20 @@ def static_screens(p):
     seen = set()
     groups, put = grouped()
 
-    def add(group, rel):
+    def add(group, rel, link=None):
         rel = rel.split("#")[0].split("?")[0]
         f = root / rel
         if rel in seen or not f.is_file():
             return
         seen.add(rel)
-        t = TITLE_FIX.get((p["id"], rel), title_of(f))
-        if isinstance(t, str) and t in p.get("title_en", {}):  # prototype chỉ có tiếng Việt: tên màn tiếng Anh khai báo trong PRODUCTS
+        t = TITLE_FIX.get((p["id"], rel), link or title_of(f))
+        if link and isinstance(link, dict):  # title_from_hub: chữ của link trong trang mục lục (vi + en) rõ nghĩa hơn <title>
+            put(group, {"t": link, "u": rel})
+            return
+        fe = root / p.get("en", "") / rel
+        if isinstance(t, str) and p.get("en") and fe.is_file():  # có bản en/ cùng cấu trúc (Nova CRM): tên màn tiếng Anh lấy từ <title> bản đó
+            t = {"vi": t, "en": title_of(fe)}
+        elif isinstance(t, str) and t in p.get("title_en", {}):  # prototype chỉ có tiếng Việt: tên màn tiếng Anh khai báo trong PRODUCTS
             t = {"vi": t, "en": p["title_en"][t]}
         put(group, {"t": t, "u": rel})
 
@@ -189,11 +201,22 @@ def static_screens(p):
         src = (root / p["hub"]).read_text(encoding="utf-8")
         head_re = p.get("heading")
         group = START if head_re else SCREENS
-        token = re.compile((rf"(?P<h>{head_re})(?P<ht>[^<]+)|" if head_re else "") + r'href="(?P<u>screens/[^"]+)"', re.S)
+        token = re.compile((rf"(?P<h>{head_re})(?P<ht>[^<]+)|" if head_re else "") + r'href="(?P<u>screens/[^"]+)"(?:>(?P<lt>[^<]+)<)?', re.S)
+        en_links = {}
+        if p.get("title_from_hub") and p.get("en"):
+            en_links = {m.group("u"): html.unescape(m.group("lt")).strip() for m in token.finditer((root / p["en"] / p["hub"]).read_text(encoding="utf-8")) if m.groupdict().get("u") and m.group("lt")}
+        en_heads = []  # tên nhóm bản en/ theo đúng thứ tự (trang mục lục en/ cùng cấu trúc)
+        if head_re and p.get("en") and (root / p["en"] / p["hub"]).is_file():
+            en_heads = [html.unescape(m.group("ht")).strip() for m in token.finditer((root / p["en"] / p["hub"]).read_text(encoding="utf-8")) if m.groupdict().get("h")]
+        gi = 0
         for m in token.finditer(src):
             if m.groupdict().get("h"):
                 name = html.unescape(m.group("ht")).strip()
-                group = {"vi": name, "en": p.get("group_en", {}).get(name, name)}
+                group = {"vi": name, "en": en_heads[gi] if gi < len(en_heads) else p.get("group_en", {}).get(name, name)}
+                gi += 1
+            elif p.get("title_from_hub") and m.group("lt"):
+                vi = html.unescape(m.group("lt")).strip()
+                add(group, m.group("u"), {"vi": vi, "en": en_links.get(m.group("u"), vi)})
             else:
                 add(group, m.group("u"))
         for f in sorted((root / "screens").rglob("index.html")):  # màn không có trong mục lục

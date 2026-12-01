@@ -442,5 +442,46 @@ const DATA_DU_AN = [
       { anh: "showcase/assets/covers/monitor-1.jpg", anh_alt: "Theo dõi từng trạm: chỉ số đo so với ngưỡng, xu hướng pH và trạng thái cảm biến", anh_alt_en: "Station monitoring: readings against limits, pH trend and sensor status" },
       { anh: "showcase/assets/covers/monitor-2.jpg", anh_alt: "Chi tiết cảnh báo: diễn biến giá trị quanh thời điểm vượt ngưỡng và xác nhận xử lý", anh_alt_en: "Alert detail: readings around the breach and the handling confirmation" }
     ]
+  },
+  {
+    id: "da-11",
+    slug: "crm-ban-hang-bao-gia-hoa-don-nha-phan-phoi-thiet-bi",
+    ten_du_an: "CRM bán hàng cho nhà phân phối thiết bị: báo giá, hoá đơn VAT, hợp đồng và dự án",
+    ten_du_an_en: "Sales CRM for equipment distributors: quotes, VAT invoices, contracts and projects",
+    khach_hang: "Nova Instruments (tên đã thay để bảo mật)",
+    khach_hang_en: "Nova Instruments (name changed for confidentiality)",
+    nganh: "Công nghiệp / B2B",
+    nganh_en: "Industrial / B2B",
+    linh_vuc: "industrial",
+    anh: "showcase/assets/covers/nova-crm.jpg",
+    anh_alt: "Báo giá trong Nova CRM: thông tin báo giá bên trái, bản xem trước báo giá in được với bảng dòng sản phẩm, thuế VAT và tổng tiền",
+    anh_alt_en: "A quote in Nova CRM: quote fields on the left, a printable quote preview with product lines, VAT and totals",
+    tom_tat: "CRM bán hàng cho nhà phân phối thiết bị đo lường và quan trắc môi trường: từ cơ hội, yêu cầu báo giá đến báo giá có dòng sản phẩm và bản in, hoá đơn VAT, hợp đồng, dự án triển khai và dashboard doanh thu.",
+    tom_tat_en: "A sales CRM for a measurement and environmental-monitoring equipment distributor: from opportunities and quote requests to quotes with product lines and a printable version, VAT invoices, contracts, delivery projects and revenue dashboards.",
+    thach_thuc: "Đội kinh doanh thiết bị làm báo giá bằng Word và Excel, mỗi người một mẫu; giá sản phẩm, thuế và chiết khấu tính tay nên dễ sai, khó biết báo giá nào đang chờ khách, hợp đồng và hoá đơn nằm rời rạc, còn ban giám đốc phải chờ tổng hợp mới thấy doanh thu theo nhân viên.",
+    thach_thuc_en: "The equipment sales team built quotes in Word and Excel, each with their own template; product prices, tax and discounts were calculated by hand and error-prone, nobody could tell which quotes were waiting on customers, contracts and invoices were scattered, and management had to wait for manual roll-ups to see revenue per salesperson.",
+    giai_phap: "KTP dựng CRM bán hàng theo đúng chuỗi việc của nhà phân phối: công ty và người liên hệ, cơ hội theo giai đoạn, yêu cầu báo giá, báo giá với dòng sản phẩm lấy từ danh mục, tự tính thuế VAT và tổng tiền, bản xem trước in được và xuất PDF / Excel, hoá đơn VAT, hợp đồng, dự án triển khai dạng kanban theo trạng thái; danh mục sản phẩm đồng bộ từ cổng sản phẩm, bảng mapping mã hàng sang phần mềm kế toán; dashboard doanh thu theo nhân viên và xu hướng. Giao diện có bản tiếng Việt và tiếng Anh.",
+    giai_phap_en: "KTP built the sales CRM around the distributor's actual workflow: companies and contacts, opportunities by stage, quote requests, quotes with product lines from the catalogue, automatic VAT and totals, a printable preview with PDF / Excel export, VAT invoices, contracts, delivery projects on a status kanban; a product catalogue synced from the product portal, an item-code mapping to the accounting software; revenue dashboards by salesperson and trend. The UI is available in Vietnamese and English.",
+    ket_qua: [
+      { chi_so: "Báo giá nhanh, đúng giá", chi_so_en: "Faster, accurate quotes", mo_ta: "dòng sản phẩm lấy từ danh mục, thuế VAT và tổng tiền tự tính, in ngay theo mẫu chung", mo_ta_en: "product lines from the catalogue, VAT and totals calculated automatically, printed straight from one template" },
+      { chi_so: "Thấy rõ đường đi của đơn", chi_so_en: "Every deal is traceable", mo_ta: "từ cơ hội, yêu cầu báo giá, báo giá đến hợp đồng, hoá đơn và dự án trên cùng một hồ sơ khách hàng", mo_ta_en: "from opportunity, quote request and quote to contract, invoice and project on one customer record" },
+      { chi_so: "Doanh thu theo thời gian thực", chi_so_en: "Revenue in real time", mo_ta: "ban giám đốc xem doanh thu theo nhân viên và xu hướng mà không cần tổng hợp tay", mo_ta_en: "management sees revenue by salesperson and trend without manual roll-ups" }
+    ],
+    use_cases: [
+      { ten: "Lập báo giá từ danh mục sản phẩm", ten_en: "Build quotes from the product catalogue", mo_ta: "Thêm dòng sản phẩm từ danh mục, nhập số lượng và chiết khấu; hệ thống tự tính thuế VAT, tổng tiền và cho xem trước bản báo giá in được, xuất PDF hoặc Excel.", mo_ta_en: "Add product lines from the catalogue with quantities and discounts; the system calculates VAT and totals and shows a printable quote preview, exportable to PDF or Excel." },
+      { ten: "Theo dõi yêu cầu báo giá và cơ hội", ten_en: "Track quote requests and opportunities", mo_ta: "Cơ hội và yêu cầu báo giá hiển thị dạng danh sách hoặc kanban theo giai đoạn, để biết đơn nào đang chờ khách và ai phụ trách.", mo_ta_en: "Opportunities and quote requests show as a list or a stage kanban, so the team knows which deals are waiting on customers and who owns them." },
+      { ten: "Hoá đơn VAT và hợp đồng gắn với khách hàng", ten_en: "VAT invoices and contracts tied to the customer", mo_ta: "Hoá đơn có dòng sản phẩm, thuế VAT và bản xem trước; hợp đồng, dự án và lịch sử bán hàng xem ngay trong hồ sơ công ty.", mo_ta_en: "Invoices with product lines, VAT and a preview; contracts, projects and sales history are visible right on the company record." },
+      { ten: "Quản lý dự án triển khai", ten_en: "Manage delivery projects", mo_ta: "Dự án lắp đặt, kiểm định theo dõi trên kanban theo trạng thái (lập kế hoạch, đang chạy, tạm dừng, hoàn thành), kèm khách hàng, người phụ trách, tiến độ và hạn.", mo_ta_en: "Installation and calibration projects are tracked on a status kanban (planned, active, on hold, done) with customer, owner, progress and due date." },
+      { ten: "Danh mục sản phẩm khớp với kế toán", ten_en: "A product catalogue that matches accounting", mo_ta: "Sản phẩm và nhóm sản phẩm lấy từ cổng sản phẩm; bảng mapping đối chiếu mã hàng CRM với mã trong phần mềm kế toán để hoá đơn không lệch mã.", mo_ta_en: "Products and categories come from the product portal; a mapping table matches CRM item codes to the accounting software's codes so invoices don't drift." },
+      { ten: "Dashboard doanh thu cho ban giám đốc", ten_en: "Revenue dashboards for management", mo_ta: "Tổng doanh thu, đã thu, số báo giá, số hoá đơn, doanh thu theo nhân viên, xu hướng và báo giá theo trạng thái trên một màn.", mo_ta_en: "Total revenue, collected amounts, quote and invoice counts, revenue by salesperson, trends and quotes by status on one screen." }
+    ],
+    dich_vu_lien_quan: "phat-trien-phan-mem",
+    noi_bat: false,
+    playground: "screens/du-an/playground/?app=nova-crm",
+    mang: ["Sales CRM", "Quotes & invoices", "Projects kanban", "Revenue dashboard"],
+    anh_phu: [
+      { anh: "showcase/assets/covers/nova-crm-1.jpg", anh_alt: "Dashboard doanh thu bán hàng: tổng doanh thu, đã thu, số báo giá, hoá đơn, doanh thu theo nhân viên và xu hướng", anh_alt_en: "Sales revenue dashboard: total revenue, collected, quote and invoice counts, revenue by salesperson and trend" },
+      { anh: "showcase/assets/covers/nova-crm-2.jpg", anh_alt: "Dự án triển khai dạng kanban theo trạng thái: lập kế hoạch, hoạt động, tạm dừng, hoàn thành, đã huỷ", anh_alt_en: "Delivery projects on a status kanban: planned, active, on hold, done, cancelled" }
+    ]
   }
 ];
