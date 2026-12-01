@@ -1,0 +1,168 @@
+/* Phone host for the generated Figma screens (IMPL-PLAN.md §1 "The phone host").
+   The generated DOM (screens/gen/*) is the final Figma state; everything here is host chrome,
+   kiosk/solo layout modes, and decoration that carries [data-fx]. */
+
+/* ---------- solo: one screen, unscaled, natural height (verification contract §2.1) ---------- */
+html.solo, html.solo body { margin: 0; padding: 0; background: #fff; width: 100%; overflow: hidden; }
+html.solo body { min-height: 0; }
+html.solo::-webkit-scrollbar, html.solo *::-webkit-scrollbar { display: none; }
+html.solo, html.solo * { scrollbar-width: none; }
+.solo *, .solo *::before, .solo *::after { animation: none !important; transition: none !important; }
+.solo .solo-clip { width: var(--pw, 402px); height: var(--ph, 874px); position: relative; overflow: hidden; border-radius: 40px; }
+
+/* ---------- kiosk viewport: the Figma device size (--pw × --ph: 402×874 SEND/VXBS, 414×896 AFT), fixed header and footer, the scroll node scrolls ---------- */
+#phone { --pw: 402px; --ph: 874px; position: absolute; left: 1010px; top: 53px; width: calc(var(--pw) + 28px); height: calc(var(--ph) + 28px); padding: 14px; border-radius: 54px;
+  background: #0a0f2a; transform: scale(1.08); transform-origin: 0 0;
+  box-shadow: 0 0 0 2px #2c3878, 0 40px 120px rgba(0,0,0,.6), 0 0 140px rgba(47,155,255,.3);
+  box-shadow: 0 0 0 2px #2c3878, 0 40px 120px rgba(0,0,0,.6), 0 0 140px color-mix(in srgb, var(--z, #2f9bff) 35%, transparent); }
+.viewport { position: relative; width: var(--pw); height: var(--ph); border-radius: 40px; overflow: hidden; background: #fff; isolation: isolate; }
+.viewport > .scr { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); overflow: hidden; will-change: transform; }
+
+.kiosk .fr { height: var(--ph) !important; min-height: 0 !important; display: flex; flex-direction: column; }
+.kiosk .fr > [data-role="scroll"] { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important;
+  overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: none; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.kiosk .fr > [data-role="scroll"]::-webkit-scrollbar { display: none; }
+.solo-clip .fr { height: var(--ph, 874px) !important; min-height: 0 !important; display: flex; flex-direction: column; }
+.solo-clip .fr > [data-role="scroll"] { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; overflow: hidden !important; }
+
+/* ---------- transitions: 320 ms horizontal push; old screen to -30% with a dim ---------- */
+.scr.in-fwd { animation: push-in .32s cubic-bezier(.3,.7,.2,1) both; }
+.scr.out-fwd { animation: push-out .32s cubic-bezier(.3,.7,.2,1) both; }
+.scr.in-back { animation: push-out .32s cubic-bezier(.3,.7,.2,1) reverse both; }
+.scr.out-back { animation: push-in .32s cubic-bezier(.3,.7,.2,1) reverse both; z-index: 2; }
+.scr.out-fwd::after, .scr.in-back::after { content: ""; position: absolute; top:0;right:0;bottom:0;left:0; background: #000; pointer-events: none; animation: dim .32s both; }
+.scr.in-back::after { animation-direction: reverse; }
+@keyframes push-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes push-out { from { transform: none; } to { transform: translateX(-30%); } }
+@keyframes dim { from { opacity: 0; } to { opacity: .22; } }
+
+/* ---------- touch feedback (inert elements and hotspots) ---------- */
+.kiosk .fr .pressed { transform: scale(.97); transition: transform .12s; }
+.kiosk .fr [data-a] { cursor: pointer; }
+
+/* ---------- CTA indicator (continuous, from ~1.2 s after entry; app.js armRing) ---------- */
+.kiosk .fr .fx-cta { isolation: isolate; }
+.kiosk .fr .fx-cta::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; box-shadow: inset 0 0 0 2px var(--ring, #1434cb), inset 0 0 14px rgba(20,52,203,.18);
+  background: rgba(20,52,203,.06); animation: cta-pulse 1.6s ease-in-out infinite; }
+.kiosk .fr .fx-cta.fx-cta-dark::after { box-shadow: inset 0 0 0 2px var(--ring, #fff), inset 0 0 16px rgba(255,255,255,.35); background: rgba(255,255,255,.08); }
+/* a tab of a tab bar (E-seller Channels, Balances): small and low on the screen, so it gets more: a tinted pill and a
+   ring, set in the tab bar's free space around the tab (not over its icon), and the tab's icon and label in the app's ink */
+.kiosk .fr .fx-cta.fx-cta-tab::after { border-radius: 14px; background: var(--ring, #1434cb); box-shadow: none; animation: cta-tab-fill 1.6s ease-in-out infinite; }
+.kiosk .fr .fx-cta.fx-cta-tab::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none;
+  border-radius: 14px; box-shadow: inset 0 0 0 2px var(--ring, #1434cb); animation: cta-pulse 1.6s ease-in-out infinite; }
+.kiosk .fr .fx-cta.fx-cta-tab::after, .kiosk .fr .fx-cta.fx-cta-tab::before { top: -6px; right: -5px; bottom: -4px; left: -5px; }
+.kiosk .fr .fx-cta.fx-cta-tab { overflow: visible; }
+.kiosk .fr .fx-cta.fx-cta-tab > * { color: var(--ring, #1434cb) !important; }
+.kiosk .fr .fx-cta.fx-cta-tab > span { font-weight: 600; }
+@keyframes cta-tab-fill { 0%, 100% { opacity: .16; } 50% { opacity: .06; } }
+/* one clock for every CTA, in the phone and on the kiosk buttons */
+@keyframes cta-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* ---------- motion helpers used by behaviors.js (all temporary) ---------- */
+.fx-spin { animation: fx-spin 1.1s linear infinite; }
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+.fx-blink { animation: fx-blink 1.2s ease-in-out infinite; }
+@keyframes fx-blink { 50% { opacity: .25; } }
+.fx-breathe { animation: fx-breathe 3.2s ease-in-out infinite; }
+@keyframes fx-breathe { 50% { transform: scale(1.04); } }
+.fx-halo { animation: fx-halo 1.8s ease-out infinite; }
+@keyframes fx-halo { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+.fx-auto-bar { position: absolute; left: 24px; right: 24px; height: 3px; border-radius: 2px; background: rgba(91,45,144,.15); overflow: hidden; z-index: 5; pointer-events: none; }
+.fx-auto-bar::after { content: ""; position: absolute; top:0;right:0;bottom:0;left:0; background: #5b2d90; transform-origin: 0 50%; animation: fx-fill var(--dur, 5s) linear both; }
+@keyframes fx-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.fx-scan { position: absolute; pointer-events: none; z-index: 6; border-radius: 22px; border: 2px dashed rgba(91,45,144,.7); }
+.fx-scan.run { animation: fx-scan 1.5s ease-in-out both; }
+@keyframes fx-scan { 0% { transform: scale(1.12); opacity: 0; } 15% { opacity: 1; } 70% { transform: scale(.94); border-color: #5b2d90; border-style: solid; box-shadow: 0 0 0 4px rgba(91,45,144,.18); } 100% { transform: scale(1); opacity: 0; } }
+.fx-tick { position: absolute; z-index: 7; width: 44px; height: 44px; border-radius: 50%; background: #20785d; display: grid; place-items: center; pointer-events: none; animation: fx-pop .4s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes fx-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.fx-toast { position: absolute; z-index: 8; padding: 4px 10px; border-radius: 8px; background: #12224a; color: #fff; font: 600 12px/16px Inter, sans-serif; pointer-events: none; animation: fx-toast 1.2s ease both; white-space: nowrap; }
+@keyframes fx-toast { 0% { opacity: 0; transform: translateY(4px); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.fx-confetti { position: absolute; z-index: 7; width: 7px; height: 12px; border-radius: 2px; pointer-events: none; }
+#phone[data-size="414x896"] { --pw: 414px; --ph: 896px; top: 44px; }
+
+/* auto-populate caret (behaviors.js typeIn): a blinking bar after the text being typed */
+.fx-caret::after { content: ""; display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; vertical-align: -0.12em; background: currentColor; animation: fx-caret .8s steps(1) infinite; }
+@keyframes fx-caret { 50% { opacity: 0; } }
+
+
+
+/* inline card check on travel-5 (Make kira/screens/add-money-card-details.tsx, client video Card link verification.mp4);
+   sizes and colours as there, the ink adapted to the light card form */
+.fx-cardvisa { display: block; height: 15px; width: 46px; flex: none; margin-left: 8px; background: #1a1f71; -webkit-mask: url(../brand/visa-wordmark.svg) center / contain no-repeat; mask: url(../brand/visa-wordmark.svg) center / contain no-repeat; animation: fx-cardvisa .35s cubic-bezier(.22,1,.36,1) both; }
+.fx-cardcheck { margin-top: 10px; font-family: Inter, sans-serif; }
+.fx-cardcheck p { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 11px; font-weight: 500; color: #6b6f7b; animation: fx-in .25s ease-out both; }
+.fx-cardcheck .ok { margin-bottom: 12px; font-weight: 600; color: #17DA9A; animation-duration: .35s; }
+.fx-cardcheck .sub b { font-weight: 600; color: #1b1f2b; }
+.fx-cardcheck .fl { width: 14px; text-align: center; font-size: 13px; line-height: 1; }
+.fx-cardcheck .sp { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #8a6100; border-top-color: transparent; animation: fx-spin-s .8s linear infinite; }
+@keyframes fx-cardvisa { from { opacity: 0; transform: translateX(8px) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes fx-spin-s { to { transform: rotate(360deg); } }
+@keyframes fx-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+
+/* From the Figma Make "Payments in Motion" (client feedback 2026-11-18, the videos were recorded from it); values as there.
+   Securing (shared/securing-animation/VdaUsa07.tsx): the Visa Lottie centred, then a circle and tick (circle 0.5 s, tick
+   0.45 s from 0.3 s, the svg scales 0.6 → 1 in 0.35 s), 1.4 s later the next step. Dark for the wallet top-up
+   (visa_white_small_padding.json, 110 px box in the Make), light elsewhere (VISA_BLUE_001.json, 416 px box); both a
+   little bigger here at the client's request. */
+.fx-sec { position: absolute; z-index: 9; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; display: grid; place-items: center; background: #fff; animation: fx-sec-in .34s cubic-bezier(.22,1,.36,1) both; }
+.fx-sec.dark { background: linear-gradient(175deg, #2a1442 0%, #1d0f34 45%, #120a22 100%); }
+/* centred on the phone even when the Lottie box is wider than the screen (500 px light box on a 402–414 px phone) */
+.fx-sec .lt, .fx-sec .tick { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.fx-sec .lt { width: 500px; height: 500px; }
+.fx-sec.dark .lt { width: 150px; height: 150px; }
+.fx-sec .tick { width: 91px; height: 91px; fill: none; stroke: #1434cb; stroke-linecap: round; stroke-linejoin: round; animation: fx-sec-tick .35s ease-out both; }
+.fx-sec.dark .tick { stroke: #fff; }
+/* drawn from 3 o'clock, as motion's pathLength on an svg circle in the Make */
+.fx-sec .tick circle { stroke-width: 6; stroke-dasharray: 390; stroke-dashoffset: 390; animation: fx-sec-draw .5s ease-out both; }
+.fx-sec .tick path { stroke-width: 8; stroke-dasharray: 90; stroke-dashoffset: 90; animation: fx-sec-draw .45s .3s ease-out both; }
+@keyframes fx-sec-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fx-sec-tick { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes fx-sec-draw { to { stroke-dashoffset: 0; } }
+
+/* Face ID over a screen (flows/topup/NewPaymentMethod.tsx FaceIDScreen): a blurred dark veil (0.55 s), a glass card that
+   rises in (0.5 s), the Face ID Lottie at 70 px played at 2×, then 1.5 s and on */
+.fx-fid { position: absolute; z-index: 9; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; display: flex; align-items: center; justify-content: center;
+  background: rgba(9,6,20,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-family: Inter, sans-serif; animation: fx-sec-in .55s ease-in-out both; }
+.fx-fid .card { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 36px; margin: 0 24px; border-radius: 28px; background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1); box-shadow: 0 24px 60px -12px rgba(0,0,0,.6); text-align: center; animation: fx-fid-card .5s cubic-bezier(.22,1,.36,1) both; }
+.fx-fid .lt { width: 70px; height: 70px; }
+.fx-fid b { display: block; font-size: 20px; font-weight: 600; color: #fff; }
+.fx-fid p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.55); }
+@keyframes fx-fid-card { from { opacity: 0; transform: translateY(12px) scale(.92); } to { opacity: 1; transform: none; } }
+
+/* Face ID step (kira/screens/otp-verify.tsx AftFaceId): dark screen, heading, a 120 px tile with the Face ID Lottie at
+   76 px played at 1.3×, "Scanning…" then "Face ID confirmed"; 0.9 s later the next step (travel "Verify it's you") */
+.fid-screen { position: relative; overflow: hidden; background: #140f26; color: #fff; font-family: Inter, sans-serif; }
+.fid-screen .st { position: absolute; left: 30px; top: 16px; font-size: 16px; font-weight: 600; }
+.fid-screen .bar { position: absolute; left: 0; right: 0; top: 52px; text-align: center; font-size: 16px; font-weight: 600; }
+.fid-screen .bar svg { position: absolute; left: 22px; top: -2px; }
+.fid-screen .hd { position: absolute; left: 24px; right: 24px; top: 140px; text-align: center; }
+.fid-screen h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2; }
+.fid-screen .hd p { margin: 8px 0 0; font-size: 12px; color: rgba(255,255,255,.55); }
+.fid-screen .scan { position: absolute; left: 0; right: 0; top: 300px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.fid-screen .tile { width: 120px; height: 120px; border-radius: 28px; background: rgba(255,255,255,.06); border: 1px solid #f7b60055; box-shadow: 0 0 32px -8px #f7b60066;
+  display: flex; align-items: center; justify-content: center; transition: border-color .3s, box-shadow .3s; }
+.fid-screen.ok .tile { border-color: #3ddc8455; box-shadow: 0 0 32px -8px #3ddc8466; }
+.fid-screen .lt { width: 76px; height: 76px; }
+.fid-screen .lbl { margin: 0; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.55); }
+.fid-screen.ok .lbl { color: #3ddc84; animation: fx-in .25s ease-out both; }
+
+/* payment success from the Make (behaviors.js successPulse, bankSms) */
+.fx-okpop { animation: fx-okpop .75s both; transform-origin: 50% 50%; }
+@keyframes fx-okpop { 0% { opacity: 0; transform: scale(.4); animation-timing-function: cubic-bezier(.3,.7,.4,1); } 45% { opacity: 1; transform: scale(1.08); animation-timing-function: ease-in-out; } 72% { transform: scale(.97); } 100% { opacity: 1; transform: none; } }
+.fx-ring { position: absolute; z-index: 4; pointer-events: none; border-radius: 50%; border: 1.5px solid; box-sizing: border-box; opacity: 0; animation: fx-ring 2.4s ease-out infinite; }
+@keyframes fx-ring { 0% { transform: scale(.9); opacity: 0; } 50% { opacity: .5; } 100% { transform: scale(1.8); opacity: 0; } }
+.fx-sms { position: absolute; z-index: 9; top: 52px; left: 10px; right: 10px; display: flex; gap: 11px; align-items: flex-start; padding: 11px 13px; border-radius: 20px; cursor: pointer;
+  background: rgba(245,245,247,.86); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 12px 34px -8px rgba(0,0,0,.55); font-family: Inter, sans-serif; color: #000;
+  animation: fx-sms-in .6s cubic-bezier(.3,1.35,.5,1) both; }
+.fx-sms.out { animation: fx-sms-out .35s ease-in both; }
+.fx-sms .ic { width: 36px; height: 36px; border-radius: 9px; flex: none; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #3fd155, #1cb943); }
+.fx-sms .tx { flex: 1; min-width: 0; }
+.fx-sms p { margin: 0; font-size: 12.5px; line-height: 1.4; color: rgba(0,0,0,.8); }
+.fx-sms .hd { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; line-height: 1; }
+.fx-sms .hd b { font-size: 13px; font-weight: 600; color: #000; }
+.fx-sms .hd i { font-style: normal; font-size: 11px; color: rgba(0,0,0,.45); }
+.fx-sms p b { font-weight: 600; color: #000; }
+@keyframes fx-sms-in { from { transform: translateY(-140px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fx-sms-out { to { transform: translateY(-140px); opacity: 0; } }

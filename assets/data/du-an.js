@@ -5,9 +5,11 @@
  *         ket_qua (mảng 3 {chi_so, mo_ta} — giá trị kinh doanh nổi bật, câu ngắn; KHÔNG bịa số liệu %, doanh thu…),
  *         use_cases (mảng {ten, mo_ta} — use case nghiệp vụ của prototype, viết theo lợi ích kinh doanh, chỉ những gì prototype có thật),
  *         dich_vu_lien_quan (slug trong DATA_DICH_VU), noi_bat (boolean), playground (trang bấm thử bản mẫu screens/du-an/playground/?app=<id>, tính từ gốc website)
- * linh_vuc: slug lĩnh vực (hospitality / industrial / healthcare / logistics) để chọn icon badge (KTP.domainIcon trong global.js).
+ * linh_vuc: slug lĩnh vực (hospitality / industrial / healthcare / logistics / fintech) để chọn icon badge (KTP.domainIcon trong global.js).
  * Trường portfolio (CR-02): mang (string[] — chip phân hệ / năng lực, tiếng Anh dùng chung 2 ngôn ngữ),
- *         anh_phu (mảng 2 {anh, anh_alt, anh_alt_en} — ảnh chụp màn hình prototype cho marquee, card, gallery chi tiết).
+ *         anh_phu (mảng 2 {anh, anh_alt, anh_alt_en} — ảnh chụp màn hình prototype cho marquee, card, gallery chi tiết),
+ *         anh_su_kien (tuỳ chọn, mảng {anh, anh_alt, anh_alt_en, ti_le?} — ảnh thật tại sự kiện / nơi triển khai, hiện ở khối "Tại sự kiện"
+ *         trang chi tiết, không cắt ảnh; ti_le = rộng / cao, mặc định 4/3 (ảnh dọc 3:4 → 0.75); cần bản -w1200, xem scripts/make_thumbs.py).
  * Trường case đồng hành (CR-01, tuỳ chọn): thi_truong / thi_truong_en (khác "Việt Nam" thì hiện badge thị trường),
  *         trang_thai ("dang-dong-hanh" → badge "Đang đồng hành"), an_ten_khach_hang (boolean — ghi chú ẩn tên theo NDA),
  *         pham_vi (mảng {giai_doan, hang_muc, mo_ta} + bản _en — các chặng triển khai, render thành hành trình ngang).
@@ -352,6 +354,52 @@ const DATA_DU_AN = [
     anh_phu: [
       { anh: "showcase/assets/covers/fleet-1.jpg", anh_alt: "Bảng điều phối: đơn chờ xếp và các chuyến trong ngày theo trạng thái", anh_alt_en: "Dispatch board: unassigned orders and today's trips by status" },
       { anh: "showcase/assets/covers/fleet-2.jpg", anh_alt: "Chi tiết chuyến: lộ trình, mốc và lãi gộp của chuyến", anh_alt_en: "Trip detail: route, milestones and the trip's gross profit" }
+    ]
+  },
+  {
+    id: "da-9",
+    slug: "kiosk-trai-nghiem-chuyen-tien-visa-su-kien",
+    ten_du_an: "Kiosk trải nghiệm chuyển tiền quốc tế cho gian hàng Visa tại sự kiện",
+    ten_du_an_en: "Cross-border money-movement experience kiosk for Visa's event booth",
+    khach_hang: "Visa · Payments in Motion – Money Movement Edition",
+    khach_hang_en: "Visa · Payments in Motion – Money Movement Edition",
+    nganh: "Tài chính & Thanh toán",
+    nganh_en: "Finance & Payments",
+    linh_vuc: "fintech",
+    anh: "showcase/assets/covers/visa-booth.jpg",
+    anh_alt: "Màn chọn hành trình của kiosk Visa: gửi tiền ra nước ngoài, nhận tiền từ nước ngoài, bạn bè & người thân, ví du lịch",
+    anh_alt_en: "The Visa kiosk's journey chooser: send abroad, global account receive, friends & family, travel wallet",
+    tom_tat: "Ứng dụng kiosk cảm ứng cho gian hàng Visa tại sự kiện Payments in Motion – Money Movement Edition (TP. Hồ Chí Minh): khách tự bấm qua 4 hành trình chuyển tiền quốc tế trên màn hình điện thoại mô phỏng, chạy cả ngày trên TV LED của gian hàng.",
+    tom_tat_en: "A touchscreen kiosk app for Visa's booth at Payments in Motion – Money Movement Edition (Ho Chi Minh City): visitors tap through 4 cross-border money-movement journeys on a simulated phone, running all day on the booth's LED TVs.",
+    thach_thuc: "Gian hàng cần cho khách tự trải nghiệm các giải pháp chuyển tiền của Visa thay vì chỉ nghe giới thiệu: màn hình ứng dụng phải giống hệt thiết kế Figma, câu chuyện từng hành trình dễ hiểu trong vài phút, và kiosk phải chạy suốt sự kiện trên TV LED tại chỗ mà không cần người kỹ thuật túc trực, kể cả khi mạng hội trường chập chờn.",
+    thach_thuc_en: "The booth needed visitors to try Visa's money-movement solutions hands-on instead of just hearing about them: the app screens had to match the Figma designs exactly, each journey's story had to be clear within a few minutes, and the kiosk had to run through the whole event on the venue's LED TVs without a technician on hand, even on a flaky hall network.",
+    giai_phap: "KTP dựng kiosk 16:9 từ chính các prototype Figma: màn chào theo bộ nhận diện sự kiện, màn chọn hành trình, rồi từng bước của 4 hành trình (gửi tiền ra nước ngoài qua Visa Direct, nhận tiền từ nước ngoài, yêu cầu thanh toán bằng link, ví du lịch) chạy trong khung điện thoại với điểm chạm rõ ràng và hiệu ứng như thiết kế. Mỗi TV có thể khoá vào một hành trình; kiosk tự về màn chào khi không ai chạm, chạy offline sau lần tải đầu và có trang theo dõi tình trạng từng màn hình cho đội gian hàng.",
+    giai_phap_en: "KTP built a 16:9 kiosk straight from the Figma prototypes: an attract screen in the event's identity, a journey chooser, then each step of 4 journeys (sending money abroad via Visa Direct, receiving from overseas, pay-by-link requests, a travel wallet) played inside a phone frame with clear tap targets and the designed motion. Each TV can be locked to one journey; the kiosk returns to the attract screen when nobody touches it, keeps running offline after the first load and has a status page showing every screen's health to the booth team.",
+    ket_qua: [
+      { chi_so: "Khách tự trải nghiệm", chi_so_en: "Hands-on for visitors", mo_ta: "khách tự bấm qua hành trình chuyển tiền thay vì chỉ nghe giới thiệu", mo_ta_en: "visitors tap through a money-movement journey themselves instead of just listening" },
+      { chi_so: "Đúng thiết kế", chi_so_en: "True to the design", mo_ta: "giao diện ứng dụng dựng lại đúng từng chi tiết theo thiết kế Figma của khách", mo_ta_en: "the app UI rebuilt detail for detail from the client's Figma designs" },
+      { chi_so: "Chạy cả ngày tại gian hàng", chi_so_en: "Runs all day at the booth", mo_ta: "tự quay về lời chào khi vắng khách, chạy cả khi mất mạng, đội gian hàng theo dõi tình trạng từ xa", mo_ta_en: "goes back to the welcome when idle, keeps running offline, the booth team monitors it remotely" }
+    ],
+    use_cases: [
+      { ten: "Trình diễn sản phẩm bằng trải nghiệm thật", ten_en: "Show the product through a real experience", mo_ta: "Khách chọn hành trình trên màn hình cảm ứng và tự đi qua từng bước như đang dùng ứng dụng thật, nên hiểu giá trị sản phẩm nhanh hơn xem slide.", mo_ta_en: "Visitors pick a journey on the touch screen and walk through each step as if using the real app, so they grasp the product's value faster than from slides." },
+      { ten: "Kể câu chuyện từng hành trình", ten_en: "Tell each journey's story", mo_ta: "Mỗi hành trình có bối cảnh, các bước đánh dấu tiến độ và màn hoàn tất tóm tắt lợi ích, giúp nhân viên gian hàng giới thiệu nhất quán.", mo_ta_en: "Each journey has its context, a step tracker and a completion screen summing up the benefit, so booth staff present it consistently." },
+      { ten: "Mỗi màn hình một trải nghiệm", ten_en: "One experience per screen", mo_ta: "Khoá từng TV vào một hành trình bằng một đường link riêng để gian hàng nhiều màn hình chạy song song mà không lẫn nội dung.", mo_ta_en: "Lock each TV to one journey with its own link so a multi-screen booth runs in parallel without mixing content." },
+      { ten: "Kết nối khách sau sự kiện", ten_en: "Follow up with visitors after the event", mo_ta: "Màn hoàn tất có mã QR để khách để lại thông tin và tìm hiểu thêm sản phẩm trên điện thoại của mình.", mo_ta_en: "The completion screen shows a QR code so visitors can leave their details and learn more about the product on their own phone." },
+      { ten: "Vận hành không cần túc trực", ten_en: "Runs without a technician on hand", mo_ta: "Kiosk tự về màn chào khi không có ai chạm, chạy tiếp khi mạng hội trường gián đoạn và báo tình trạng từng màn hình cho đội gian hàng.", mo_ta_en: "The kiosk returns to the attract screen when idle, keeps running when the hall network drops and reports each screen's status to the booth team." }
+    ],
+    dich_vu_lien_quan: "thiet-ke-phat-trien-web",
+    noi_bat: false,
+    playground: "screens/du-an/playground/?app=visa-booth",
+    mang: ["Touch kiosk", "Event booth", "Cross-border payments", "Figma to code"],
+    anh_phu: [
+      { anh: "showcase/assets/covers/visa-booth-1.jpg", anh_alt: "Hành trình gửi tiền ra nước ngoài: bước nhập số tiền với tỷ giá và phí hiển thị trước", anh_alt_en: "Send-abroad journey: the amount step showing the rate and fees upfront" },
+      { anh: "showcase/assets/covers/visa-booth-2.jpg", anh_alt: "Hành trình bạn bè & người thân: trang thanh toán bảo mật mở từ link yêu cầu", anh_alt_en: "Friends & family journey: the secure payment page opened from the request link" }
+    ],
+    anh_su_kien: [
+      { anh: "assets/img/du-an-trien-khai/visa-booth-event-1.jpg", anh_alt: "Gian hàng Visa tại sự kiện: màn hình kiosk đặt trong vách xanh Payments in Motion", anh_alt_en: "Visa's booth at the event: the kiosk screen set into the blue Payments in Motion wall" },
+      { anh: "assets/img/du-an-trien-khai/visa-booth-event-2.jpg", anh_alt: "Toàn cảnh khu sự kiện với gian hàng Visa và phông nền lớn", anh_alt_en: "Wide view of the event hall with the Visa booth and the large backdrop" },
+      { anh: "assets/img/du-an-trien-khai/visa-booth-event-3.jpg", ti_le: 0.75, anh_alt: "Gian hàng Visa nhìn từ phía bên, kiosk ở giữa vách", anh_alt_en: "Side view of the Visa booth with the kiosk in the middle of the wall" },
+      { anh: "assets/img/du-an-trien-khai/visa-booth-event-4.jpg", anh_alt: "Gian hàng kiosk cạnh phông nền Payments in Motion – Money Movement Edition", anh_alt_en: "The kiosk booth next to the Payments in Motion – Money Movement Edition backdrop" }
     ]
   }
 ];

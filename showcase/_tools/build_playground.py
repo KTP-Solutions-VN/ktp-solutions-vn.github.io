@@ -58,12 +58,22 @@ DOMAINS = [
                "en": "Fleet management software for road freight companies running 10–100 trucks (box trucks, container tractor units): general and container shipping orders, a dispatch board with vehicle and driver assignment, a live map from GPS trackers, driving hours and safety log, documents with expiry reminders, maintenance, cash advances and trip settlement, trip pay, invoices, receivables and payables, rate cards, profit and loss per trip and an Android driver app."},
      "keywords": ["phần mềm quản lý đội xe", "phần mềm quản lý vận tải", "phần mềm điều phối xe", "TMS vận tải", "quản lý xe container", "quản lý chi phí chuyến xe",
                   "app tài xế", "fleet management software", "transport management system", "trucking dispatch software"]},
+    {"slug": "fintech", "name": {"vi": "Tài chính & Thanh toán", "en": "Finance & Payments"}, "short": {"vi": "Thanh toán", "en": "Payments"},
+     "h": {"vi": "Ứng dụng thanh toán & kiosk trải nghiệm tài chính", "en": "Payment apps & financial experience kiosks"},
+     "title": {"vi": "Ứng dụng thanh toán, chuyển tiền quốc tế & kiosk trải nghiệm tại sự kiện", "en": "Payment & cross-border money transfer apps, event experience kiosks"},
+     "desc": {"vi": "Dự án tài chính – thanh toán do KTP Solutions xây dựng: kiosk cảm ứng cho gian hàng Visa tại sự kiện Payments in Motion, trình diễn hành trình chuyển tiền quốc tế, nhận tiền từ nước ngoài, thanh toán bằng link và ví du lịch.",
+              "en": "Finance and payments projects by KTP Solutions: a touchscreen kiosk for Visa's booth at Payments in Motion, demonstrating cross-border transfers, receiving money from abroad, pay-by-link and a travel wallet."},
+     "intro": {"vi": "Ứng dụng tài chính – thanh toán và kiosk trải nghiệm tại sự kiện: trình diễn các hành trình chuyển tiền quốc tế trên màn hình cảm ứng (gửi tiền ra nước ngoài, nhận tiền về Việt Nam, yêu cầu thanh toán bằng link, ví du lịch), chạy ổn định cả ngày trên TV LED tại gian hàng, kể cả khi mạng chập chờn.",
+               "en": "Finance and payment apps and event experience kiosks: cross-border money-movement journeys shown on a touch screen (sending money abroad, receiving money in Vietnam, pay-by-link requests, a travel wallet), running all day on booth LED TVs, even on a flaky network."},
+     "keywords": ["ứng dụng thanh toán", "chuyển tiền quốc tế", "kiosk sự kiện", "kiosk cảm ứng", "demo fintech", "ví điện tử",
+                  "payment app", "cross-border payments", "event kiosk", "interactive booth demo"]},
 ]
 
 # Thứ tự hiển thị trong playground. dom: slug lĩnh vực; short: tên ngắn ("Khách sạn · PMS"); seo: tiêu đề / mô tả trang ?app=<id>.
 # dir: thư mục prototype (tương đối với showcase/), hub: trang mục lục, heading: thẻ tiêu đề dùng làm nhóm trong trang mục lục.
 # hub_js: trang mục lục liệt kê màn bằng mảng JS G = [[icon, nhóm, [[mã, tên màn, file], …]], …] (Fleet).
 # en: thư mục bản tiếng Anh trong prototype (sinh bởi _tools/i18n_prototype.py); playground mở bản này khi website đang ở EN.
+# booth: kiosk Visa (đồng bộ bằng _tools/sync_booth.py); danh sách màn đọc từ screens/gen/screens.js, mở bằng ?goto=<hành trình>:<bước>.
 # mobile: True nếu prototype có layout responsive dùng được ở bề ngang điện thoại (~390px): playground trên điện thoại mở ở bề ngang đó,
 #         tỉ lệ 1. Không có cờ = chỉ có bản desktop: trên điện thoại hiện lời khuyên xem trên máy tính (vẫn xem được bản thu nhỏ).
 PRODUCTS = [
@@ -107,6 +117,11 @@ PRODUCTS = [
      "desc": {"vi": "Phần mềm quản lý đội xe cho doanh nghiệp vận tải hàng hoá: đơn vận chuyển, điều phối xe và tài xế, bản đồ giám sát, giờ lái, giấy tờ, bảo dưỡng, tạm ứng, quyết toán, lương chuyến, hoá đơn, công nợ, bảng giá cước, báo cáo lãi/lỗ và app tài xế.",
               "en": "Fleet management software for road freight companies: shipping orders, vehicle and driver dispatch, live map, driving hours, documents, maintenance, cash advances, settlement, trip pay, invoices, receivables, rate cards, P&L reports and a driver app."},
      "dir": "logistics/fleet", "hub": "index.html", "hub_js": True, "en": "en/", "zip": "logistics/fleet.zip", "accent": "#4F46E5"},
+    {"id": "visa-booth", "dom": "fintech", "short": "Booth kiosk", "name": "Visa Payments in Motion Booth",
+     "seo": {"vi": "Kiosk trải nghiệm chuyển tiền quốc tế cho gian hàng Visa tại sự kiện", "en": "Cross-border money-movement experience kiosk for Visa's event booth"},
+     "desc": {"vi": "Kiosk cảm ứng 16:9 cho gian hàng Visa tại Payments in Motion – Money Movement Edition (TP. Hồ Chí Minh): khách chọn và tự bấm qua 4 hành trình chuyển tiền trên màn hình điện thoại mô phỏng — gửi tiền ra nước ngoài qua Visa Direct, nhận tiền từ nước ngoài, yêu cầu thanh toán bằng link, ví du lịch.",
+              "en": "A 16:9 touchscreen kiosk for Visa's booth at Payments in Motion – Money Movement Edition (Ho Chi Minh City): visitors pick and tap through 4 money-movement journeys on a simulated phone — sending money abroad via Visa Direct, receiving from overseas, pay-by-link requests and a travel wallet."},
+     "dir": "fintech/visa-booth", "booth": True, "zip": "fintech/visa-booth.zip", "accent": "#1434CB"},
 ]
 DOM = {d["slug"]: d for d in DOMAINS}
 
@@ -196,6 +211,27 @@ CRM_FIXED = {"login": ("Đăng nhập", "Login"), "pick": ("Chọn pháp nhân",
              "home": "page.home", "reports": "page.reports"}
 
 
+BOOTH_ZONES = [("send", "Gửi tiền ra nước ngoài · Visa Direct", "Send abroad · Visa Direct"),
+               ("receive", "Nhận tiền từ nước ngoài · VXBS", "Global account receive · VXBS"),
+               ("family", "Bạn bè & người thân · thanh toán bằng link", "Friends & family · pay by link"),
+               ("travel", "Ví du lịch · nạp tiền từ thẻ Visa", "Travel wallet · top up from a Visa card")]
+
+
+def booth_screens(p):
+    """Kiosk Visa: màn chọn hành trình + màn chào, rồi từng bước của 4 hành trình (tên bước = tiêu đề màn trong Figma)."""
+    src = (SC / p["dir"] / "screens/gen/screens.js").read_text(encoding="utf-8")
+    arr, _ = json.JSONDecoder().raw_decode(src[src.index("["):])
+    groups = [{"name": {"vi": "Tổng quan", "en": "Overview"}, "screens": [
+        {"u": "index.html?goto=home", "t": {"vi": "Chọn hành trình", "en": "Choose your journey"}},
+        {"u": "index.html?view=attract", "t": {"vi": "Màn chào (chạm để bắt đầu)", "en": "Attract screen (touch to start)"}}]}]
+    for z, vi, en_ in BOOTH_ZONES:
+        steps = sorted((s for s in arr if s["zone"] == z), key=lambda s: s["n"])
+        screens = [{"u": f"index.html?goto={z}:{i + 1}", "t": {"vi": f"{i + 1}. {s['title']}", "en": f"{i + 1}. {s['title']}"}} for i, s in enumerate(steps)]
+        screens.append({"u": f"index.html?goto=done:{z}", "t": {"vi": "Hoàn tất & mã QR", "en": "Done & QR code"}})
+        groups.append({"name": {"vi": vi, "en": en_}, "screens": screens})
+    return groups
+
+
 def crm_title(url, ents):
     """Tên màn CRM (vi/en) từ route: module + kiểu màn, trang chức năng / cài đặt lấy tên trong i18n của app."""
     seg = url.strip("/").split("/")
@@ -252,7 +288,7 @@ def drop_entry(groups):
 
 data = []
 for p in PRODUCTS:
-    groups = drop_entry(crm_screens(p) if p["id"] == "crm" else hub_js_screens(p) if p.get("hub_js") else static_screens(p))
+    groups = drop_entry(booth_screens(p) if p.get("booth") else crm_screens(p) if p["id"] == "crm" else hub_js_screens(p) if p.get("hub_js") else static_screens(p))
     item = {k: p[k] for k in ("id", "dom", "short", "name", "seo", "desc", "dir", "accent", "en", "mobile") if k in p}
     item["cover"] = f"assets/covers/{p['id']}.jpg"
     item["groups"] = groups

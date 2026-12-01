@@ -99,7 +99,7 @@ for da in DATA["du_an"]:
         txt = f"{kq.get('chi_so', '')} {kq.get('mo_ta', '')}"
         if re.search(r"màn hình|prototype|\bcổng\b|\d+\s*%", txt, re.I):
             err("R2", f"{who}: ket_qua '{txt[:60]}' không phải giá trị kinh doanh (bỏ số màn hình / số cổng / % tự đặt)")
-    if not da.get("linh_vuc") in ("hospitality", "industrial", "healthcare", "logistics"):
+    if not da.get("linh_vuc") in ("hospitality", "industrial", "healthcare", "logistics", "fintech"):
         err("R2", f"{who}: thiếu linh_vuc (icon badge lĩnh vực)")
     anh = ROOT / da.get("anh", "")
     if anh.is_file() and anh.suffix == ".jpg":
@@ -123,7 +123,7 @@ for f in DEPLOY:
     if f.suffix == ".zip":
         err("R3", f"{rel(f)}: file zip sẽ bị deploy (phải nằm trong .gitignore)")
     # giao diện bên trong prototype (nút "tải hoá đơn"…, chữ "download" trong bản EN) không phải link tải mã nguồn
-    if f.suffix in (".html", ".js") and not any(f"/showcase/{d}/" in str(f) for d in ("hospitality", "medical", "crm", "logistics")):
+    if f.suffix in (".html", ".js") and not any(f"/showcase/{d}/" in str(f) for d in ("hospitality", "medical", "crm", "logistics", "fintech")):
         t = f.read_text(encoding="utf-8", errors="ignore")
         if re.search(r"""href=["'][^"']*\.zip["']|\sdownload[\s>=]""", t):
             err("R3", f"{rel(f)}: có link tải / thuộc tính download")
@@ -204,7 +204,7 @@ if '"s":"' in pdata or ".zip" in pdata:
 # R6 — SEO: sitemap có trang tổng, từng lĩnh vực, từng prototype
 sm = (ROOT / "sitemap.xml").read_text()
 pids = re.findall(r'\{"id":"([\w-]+)","dom"', pdata)
-for u in ["screens/du-an/"] + [f"screens/du-an/?linh-vuc={d}" for d in ("hospitality", "industrial", "healthcare", "logistics")] + [f"screens/du-an/playground/?app={p}" for p in pids]:
+for u in ["screens/du-an/"] + [f"screens/du-an/?linh-vuc={d}" for d in ("hospitality", "industrial", "healthcare", "logistics", "fintech")] + [f"screens/du-an/playground/?app={p}" for p in pids]:
     if f"https://www.ktpsolutions.vn/{u}</loc>" not in sm:
         err("R6", f"sitemap.xml thiếu {u} (chạy lại build_playground.py)")
 

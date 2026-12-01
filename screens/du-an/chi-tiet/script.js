@@ -75,6 +75,20 @@
     '</div></div></section>'
   ) : '';
 
+  /* ③b Ảnh thật tại sự kiện / nơi triển khai (anh_su_kien, tuỳ chọn): lưới không cắt ảnh — mỗi ảnh co giãn theo tỉ lệ của nó
+     (flex-grow = ti_le) nên một hàng cao bằng nhau; mobile là dải vuốt ngang */
+  var eventPics = da.anh_su_kien || [];
+  var onsite = eventPics.length ? (
+    '<section class="section pd-event" style="padding-top:0;"><div class="container">' +
+      '<div class="reveal" style="margin-bottom:var(--sp-8);"><span class="pf-eyebrow" data-en="At the event · photos from the venue">Tại sự kiện · ảnh thực tế</span><h2 class="pf-giant pf-giant--section">On site</h2></div>' +
+      '<div class="pd-event__grid reveal">' +
+        eventPics.map(function (ph) {
+          return '<figure style="--ar:' + (ph.ti_le || 4 / 3) + ';"><img src="' + url(ph.anh) + '"' + KTP.srcset(url(ph.anh)) + ' alt="' + esc(ph.anh_alt) + '" loading="lazy" decoding="async"></figure>';
+        }).join('') +
+      '</div>' +
+    '</div></section>'
+  ) : '';
+
   /* ④ Phạm vi đồng hành theo giai đoạn (dự án có pham_vi) */
   var journey = '';
   if (da.pham_vi && da.pham_vi.length) {
@@ -146,6 +160,6 @@
     '</div></section>'
   ) : '';
 
-  root.innerHTML = hero + story + bento + journey + cases + results + next;
+  root.innerHTML = hero + story + bento + onsite + journey + cases + results + next;
   M.parallax(document.getElementById('pd-cover-img'), 0.08);
 })();

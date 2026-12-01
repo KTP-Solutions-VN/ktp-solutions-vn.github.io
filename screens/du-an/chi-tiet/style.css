@@ -149,3 +149,20 @@
   .pd-bento__stat strong { font-size: 32px; }
 }
 @media (max-width: 767px) { .pd-results { padding-left: var(--sp-4); padding-right: var(--sp-4); } }
+
+/* Tại sự kiện (anh_su_kien): một hàng "justified" không cắt ảnh — flex-grow theo tỉ lệ ảnh (--ar) nên các ảnh cao bằng nhau,
+   ảnh dọc giữ nguyên khung; ≤960px: dải vuốt ngang tràn 2 mép, cao cố định */
+.pd-event__grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.pd-event__grid figure {
+  margin: 0; flex: var(--ar) 1 calc(var(--ar) * 170px); aspect-ratio: var(--ar);
+  border-radius: 28px; overflow: hidden; background: var(--surface); border: 1px solid var(--border);
+}
+.pd-event__grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 960px) { /* ≤960px: dải vuốt — desktop luôn đủ chỗ cho cả hàng ảnh, không có ảnh lẻ bị kéo giãn */
+  .pd-event__grid {
+    flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(50% - 50vw); padding-inline: var(--sp-4); scroll-padding-inline: var(--sp-4); gap: var(--sp-3);
+  }
+  .pd-event__grid::-webkit-scrollbar { display: none; }
+  .pd-event__grid figure { flex: 0 0 auto; height: 260px; width: calc(var(--ar) * 260px); scroll-snap-align: start; border-radius: 20px; }
+}

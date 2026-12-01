@@ -5,7 +5,7 @@
 
 /* ---- Helper dùng chung cho script của từng trang (khai báo ngoài IIFE để gọi được ngay khi nạp) ----
    KTP.en(text)        → thuộc tính data-en="…" (chữ tiếng Anh cho nút VI/EN), rỗng nếu không có bản dịch
-   KTP.domainIcon(slug) → icon SVG theo lĩnh vực dự án (hospitality / industrial / healthcare / logistics)
+   KTP.domainIcon(slug) → icon SVG theo lĩnh vực dự án (hospitality / industrial / healthcare / logistics / fintech)
    KTP.domainBadge(da)  → badge lĩnh vực có icon, chữ song ngữ (da: 1 phần tử DATA_DU_AN)
    KTP.liveProjects(root) → các thẻ "Dự án đã triển khai" (DATA_TRIEN_KHAI, link ra website thật). root: tiền tố tới gốc site ("", "../../")
    KTP.readMore(scope)  → nút "Xem thêm / Thu gọn" cho mọi [data-readmore] trong scope (mặc định cả trang) — chỉ hiện khi chữ
@@ -22,6 +22,8 @@ var KTP = (function () {
     logistics: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
     sports: '<circle cx="12" cy="12" r="10"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="12" cy="13" r="1"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/>',
     environment: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    fintech: '<path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M2 10h20"/><path d="M6 15h4"/>',
+    payments: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
     ecommerce: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>'
   };
   function en(text) { return text ? ' data-en="' + esc(text) + '"' : ''; }
@@ -34,7 +36,7 @@ var KTP = (function () {
   var THUMB = /(showcase\/assets\/covers|assets\/img\/du-an-trien-khai)\/([\w-]+)\.jpg$/;
   function srcset(src) {
     if (!THUMB.test(src) || /-w1200\.jpg$/.test(src)) return '';
-    var w = /-\d\.jpg$/.test(src) ? 1800 : 2400; // ảnh chụp màn phụ (<id>-1/-2) rộng 1800, ảnh bìa 2400
+    var w = /-event-\d\.jpg$/.test(src) ? 2000 : /-\d\.jpg$/.test(src) ? 1800 : 2400; // ảnh sự kiện 2000, ảnh chụp màn phụ (<id>-1/-2) 1800, ảnh bìa 2400
     return ' srcset="' + src.replace(/\.jpg$/, '-w1200.jpg') + ' 1200w, ' + src + ' ' + w + 'w" sizes="(max-width: 860px) 100vw, 50vw"';
   }
   function liveProjects(root) {

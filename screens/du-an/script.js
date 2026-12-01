@@ -1,5 +1,5 @@
 /* Dự án — Portfolio (CR-02) dựng từ DATA_DU_AN (= các prototype trong showcase/) / DATA_DICH_VU, hiệu ứng từ portfolio-motion.js.
- * Giữ phần của repo: chip lọc lĩnh vực ?linh-vuc=hospitality | industrial | healthcare | logistics (chip + khối nội dung SEO
+ * Giữ phần của repo: chip lọc lĩnh vực ?linh-vuc=hospitality | industrial | healthcare | logistics | fintech (chip + khối nội dung SEO
  * render sẵn trong index.html bởi showcase/_tools/build_playground.py), nút Playground bản mẫu (KTPCase.demo).
  * Danh sách dự án: lưới 2 cột nhóm theo lĩnh vực (tên nhóm bên trái), dựng 1 lần; đổi lĩnh vực chỉ ẩn / hiện nhóm.
  * Bấm chip (hoặc tiêu đề nhóm / khối lĩnh vực) thì lọc tại chỗ và đổi URL bằng history.pushState, không tải lại trang;
@@ -45,7 +45,8 @@
   var LV = { hospitality: ['Phần mềm quản lý khách sạn, resort, villa — dự án & demo', 'Hotel, resort & villa management software — projects & demos'],
              industrial: ['Phần mềm CRM doanh nghiệp B2B, công nghiệp — dự án & demo', 'B2B & industrial CRM software — projects & demos'],
              healthcare: ['Phần mềm y tế: bán hàng bệnh viện, phòng khám, POS nhà thuốc — dự án & demo', 'Healthcare software: hospital e-commerce, pharmacy POS — projects & demos'],
-             logistics: ['Phần mềm quản lý đội xe, vận tải hàng hoá — dự án & demo', 'Fleet & road freight management software — projects & demos'] };
+             logistics: ['Phần mềm quản lý đội xe, vận tải hàng hoá — dự án & demo', 'Fleet & road freight management software — projects & demos'],
+             fintech: ['Ứng dụng thanh toán & kiosk trải nghiệm tài chính — dự án & demo', 'Payment apps & financial experience kiosks — projects & demos'] };
   var readLv = function () { var v = new URLSearchParams(location.search).get('linh-vuc'); return LV[v] ? v : ''; };
   var h1 = document.getElementById('pf-h1');
   var meta = document.querySelector('meta[name="description"]');
