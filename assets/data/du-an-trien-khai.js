@@ -2,6 +2,7 @@
  * Entity: Dự án đã triển khai (sản phẩm thật đang vận hành, link ra website của khách — khác DATA_DU_AN là prototype white-label)
  * Trường: id, ten (tên sản phẩm + mô tả ngắn), url (website đang chạy), linh_vuc (slug icon: sports / environment / ecommerce / payments,
  *         xem KTP.domainIcon), nganh (nhãn lĩnh vực), anh (ảnh chụp trang chủ 1440×900 @2x, lưu JPEG rộng 2400, đường dẫn tính từ gốc website),
+ *         anh_vi_tri (tuỳ chọn, object-position cho ảnh không cùng tỉ lệ khung thẻ, VD "50% 62%"),
  *         anh_alt, mo_ta (1-2 câu: sản phẩm làm gì, chỉ những gì website có thật), mang (string[] — chip hạng mục, tiếng Anh dùng chung 2 ngôn ngữ).
  * Song ngữ: mọi trường chữ có bản _en (ten_en, nganh_en, anh_alt_en, mo_ta_en).
  * Dùng ở: Trang chủ (#du-an-trien-khai) và trang Dự án, render bằng KTP.liveProjects(root) trong assets/js/global.js.
@@ -61,7 +62,8 @@ const DATA_TRIEN_KHAI = [
     linh_vuc: "payments",
     nganh: "Thanh toán & Sự kiện",
     nganh_en: "Payments & Events",
-    anh: "assets/img/du-an-trien-khai/visa-booth-event-1.jpg",
+    anh: "assets/img/du-an-trien-khai/visa-booth-cover.jpg",
+    anh_vi_tri: "50% 62%", // ảnh dọc trong khung ngang: lấy nét vào gian hàng, cắt bớt trần / sàn
     anh_alt: "Gian hàng Visa tại sự kiện Payments in Motion – Money Movement Edition, TP. Hồ Chí Minh, màn hình kiosk cảm ứng đặt giữa vách",
     anh_alt_en: "Visa booth at Payments in Motion – Money Movement Edition, Ho Chi Minh City, with the touch kiosk screen set into the wall",
     mo_ta: "Ứng dụng kiosk màn hình cảm ứng cho gian hàng Visa tại sự kiện Payments in Motion – Money Movement Edition (TP. Hồ Chí Minh): khách chọn và trải nghiệm trực tiếp 4 hành trình chuyển tiền — gửi tiền ra nước ngoài qua Visa Direct, nhận tiền từ nước ngoài, yêu cầu thanh toán bằng link cho bạn bè và người thân, ví du lịch chuyển tiền về Việt Nam.",

@@ -5,7 +5,7 @@
 
 /* ---- Helper dùng chung cho script của từng trang (khai báo ngoài IIFE để gọi được ngay khi nạp) ----
    KTP.en(text)        → thuộc tính data-en="…" (chữ tiếng Anh cho nút VI/EN), rỗng nếu không có bản dịch
-   KTP.domainIcon(slug) → icon SVG theo lĩnh vực dự án (hospitality / industrial / healthcare / logistics / fintech)
+   KTP.domainIcon(slug) → icon SVG theo lĩnh vực dự án (hospitality / industrial / healthcare / logistics / fintech / environment)
    KTP.domainBadge(da)  → badge lĩnh vực có icon, chữ song ngữ (da: 1 phần tử DATA_DU_AN)
    KTP.liveProjects(root) → các thẻ "Dự án đã triển khai" (DATA_TRIEN_KHAI, link ra website thật). root: tiền tố tới gốc site ("", "../../")
    KTP.readMore(scope)  → nút "Xem thêm / Thu gọn" cho mọi [data-readmore] trong scope (mặc định cả trang) — chỉ hiện khi chữ
@@ -45,7 +45,7 @@ var KTP = (function () {
     return DATA_TRIEN_KHAI.map(function (p) {
       var host = p.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
       return '<article class="card portfolio-card has-acts is-hoverable live-card">' +
-        '<a class="portfolio-card__img" href="' + p.url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="' + root + p.anh + '"' + srcset(root + p.anh) + ' alt="" loading="lazy"></a>' +
+        '<a class="portfolio-card__img" href="' + p.url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="' + root + p.anh + '"' + srcset(root + p.anh) + (p.anh_vi_tri ? ' style="object-position:' + p.anh_vi_tri + '"' : '') + ' alt="" loading="lazy"></a>' +
         '<div class="portfolio-card__body">' +
         '<div class="case-card__badges">' + domainBadge(p) + '</div>' +
         '<h3 class="h3 portfolio-card__title live-card__title"><a href="' + p.url + '" target="_blank" rel="noopener"' + en(p.ten_en) + '>' + p.ten + '</a></h3>' +
