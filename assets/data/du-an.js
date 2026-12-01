@@ -5,7 +5,7 @@
  *         ket_qua (mảng 3 {chi_so, mo_ta} — giá trị kinh doanh nổi bật, câu ngắn; KHÔNG bịa số liệu %, doanh thu…),
  *         use_cases (mảng {ten, mo_ta} — use case nghiệp vụ của prototype, viết theo lợi ích kinh doanh, chỉ những gì prototype có thật),
  *         dich_vu_lien_quan (slug trong DATA_DICH_VU), noi_bat (boolean), playground (trang bấm thử bản mẫu screens/du-an/playground/?app=<id>, tính từ gốc website)
- * linh_vuc: slug lĩnh vực (hospitality / industrial / healthcare / logistics / fintech) để chọn icon badge (KTP.domainIcon trong global.js).
+ * linh_vuc: slug lĩnh vực (hospitality / industrial / healthcare / logistics / fintech / environment) để chọn icon badge (KTP.domainIcon trong global.js).
  * Trường portfolio (CR-02): mang (string[] — chip phân hệ / năng lực, tiếng Anh dùng chung 2 ngôn ngữ),
  *         anh_phu (mảng 2 {anh, anh_alt, anh_alt_en} — ảnh chụp màn hình prototype cho marquee, card, gallery chi tiết),
  *         anh_su_kien (tuỳ chọn, mảng {anh, anh_alt, anh_alt_en, ti_le?} — ảnh thật tại sự kiện / nơi triển khai, hiện ở khối "Tại sự kiện"
@@ -400,6 +400,47 @@ const DATA_DU_AN = [
       { anh: "assets/img/du-an-trien-khai/visa-booth-event-2.jpg", anh_alt: "Toàn cảnh khu sự kiện với gian hàng Visa và phông nền lớn", anh_alt_en: "Wide view of the event hall with the Visa booth and the large backdrop" },
       { anh: "assets/img/du-an-trien-khai/visa-booth-event-3.jpg", ti_le: 0.75, anh_alt: "Gian hàng Visa nhìn từ phía bên, kiosk ở giữa vách", anh_alt_en: "Side view of the Visa booth with the kiosk in the middle of the wall" },
       { anh: "assets/img/du-an-trien-khai/visa-booth-event-4.jpg", anh_alt: "Gian hàng kiosk cạnh phông nền Payments in Motion – Money Movement Edition", anh_alt_en: "The kiosk booth next to the Payments in Motion – Money Movement Edition backdrop" }
+    ]
+  },
+  {
+    id: "da-10",
+    slug: "phan-mem-quan-trac-moi-truong-khi-thai-nuoc-thai",
+    ten_du_an: "Phần mềm quan trắc môi trường: giám sát trạm khí thải, nước thải và cảnh báo vượt ngưỡng",
+    ten_du_an_en: "Environmental monitoring software: emission & wastewater stations with threshold alerts",
+    khach_hang: "EcoPulse (tên đã thay để bảo mật)",
+    khach_hang_en: "EcoPulse (name changed for confidentiality)",
+    nganh: "Môi trường & Quan trắc",
+    nganh_en: "Environment & Monitoring",
+    linh_vuc: "environment",
+    anh: "showcase/assets/covers/monitor.jpg",
+    anh_alt: "Màn tổng quan vận hành: số trạm hoạt động, cảnh báo đang mở, hiệu suất xử lý, chi phí vận hành, xu hướng COD và TSS",
+    anh_alt_en: "Operations overview: active stations, open alerts, treatment efficiency, operating cost, COD and TSS trends",
+    tom_tat: "Nền tảng thu thập, giám sát và cảnh báo dữ liệu quan trắc khí thải, nước thải và chất lượng điện cho nhà máy, khu công nghiệp: dashboard từng trạm, cảnh báo vượt ngưỡng có xác nhận xử lý, báo cáo, sổ bùn thải và kho hóa chất.",
+    tom_tat_en: "A platform to collect, monitor and alert on emission, wastewater and power-quality data for factories and industrial parks: per-station dashboards, threshold alerts with handling confirmation, reports, a sludge log and chemical stock.",
+    thach_thuc: "Đơn vị vận hành trạm xử lý theo dõi số liệu quan trắc trên phần mềm riêng của từng thiết bị và datalogger; vượt ngưỡng thường chỉ được phát hiện khi xem lại số liệu, việc xử lý không có ai xác nhận, còn bùn thải, hóa chất và báo cáo định kỳ vẫn ghi bằng Excel nên mất nhiều công tổng hợp.",
+    thach_thuc_en: "Treatment-plant operators read monitoring data in each device's or datalogger's own software; threshold breaches are often found only when reviewing the data later, nobody confirms how they were handled, and sludge, chemicals and periodic reports still live in Excel, so compiling them takes a lot of effort.",
+    giai_phap: "KTP thiết kế một nền tảng gom dữ liệu mọi trạm về một chỗ: tổng quan vận hành toàn hệ thống, dashboard từng trạm theo thời gian thực, chất lượng điện, camera hiện trường và tình trạng đường truyền; cảnh báo vượt ngưỡng theo mức độ có màn xác nhận xử lý; tra cứu xu hướng và lập báo cáo; sổ bùn thải, kho hóa chất nhập – xuất; danh mục nhà máy – trạm – cảm biến – thông số và ngưỡng; tài khoản phân quyền theo khu vực và nhật ký hoạt động. Giao diện có chế độ sáng / tối và bản cho máy tính bảng tại phòng vận hành.",
+    giai_phap_en: "KTP designed a platform that brings every station's data into one place: a system-wide operations overview, real-time per-station dashboards, power quality, site cameras and connection status; threshold alerts by severity with a handling confirmation screen; trend lookup and reports; a sludge log and chemical stock in / out; a plant – station – sensor – parameter and threshold catalogue; area-based roles and an activity log. The UI has light / dark modes and a tablet version for the control room.",
+    ket_qua: [
+      { chi_so: "Phát hiện vượt ngưỡng sớm", chi_so_en: "Breaches caught early", mo_ta: "cảnh báo theo mức độ ngay khi chỉ số vượt ngưỡng, không đợi xem lại số liệu", mo_ta_en: "alerts by severity as soon as a parameter crosses its threshold, without waiting to review the data" },
+      { chi_so: "Xử lý có người chịu trách nhiệm", chi_so_en: "Every alert has an owner", mo_ta: "mỗi cảnh báo được ghi nhận, ghi chú cách xử lý và xác nhận đóng", mo_ta_en: "each alert is acknowledged, annotated with the fix and confirmed closed" },
+      { chi_so: "Một nơi cho mọi trạm", chi_so_en: "One place for every station", mo_ta: "khí thải, nước thải, điện năng, bùn thải và hóa chất trên cùng một hệ thống", mo_ta_en: "emissions, wastewater, power, sludge and chemicals in one system" }
+    ],
+    use_cases: [
+      { ten: "Nắm tình hình toàn hệ thống trong một màn", ten_en: "See the whole system on one screen", mo_ta: "Tổng quan vận hành cho biết số trạm hoạt động, cảnh báo đang mở, hiệu suất xử lý và chi phí vận hành trong ngày, kèm xu hướng chỉ số chính.", mo_ta_en: "The operations overview shows active stations, open alerts, treatment efficiency and today's operating cost, with trends for the key parameters." },
+      { ten: "Theo dõi từng trạm theo thời gian thực", ten_en: "Watch each station in real time", mo_ta: "Chọn trạm để xem chỉ số đo mới nhất so với ngưỡng cho phép, biểu đồ xu hướng và tình trạng từng cảm biến tại trạm.", mo_ta_en: "Pick a station to see the latest readings against their limits, trend charts and the status of every sensor on site." },
+      { ten: "Xử lý cảnh báo đến nơi đến chốn", ten_en: "Handle alerts through to the end", mo_ta: "Danh sách cảnh báo theo mức độ; mở chi tiết để xem diễn biến quanh thời điểm vượt ngưỡng, ghi nhận, ghi chú cách xử lý và xác nhận đã xử lý.", mo_ta_en: "Alerts listed by severity; open one to see the readings around the breach, acknowledge it, note the fix and confirm it as handled." },
+      { ten: "Báo cáo và tra cứu không cần Excel", ten_en: "Reports and lookups without Excel", mo_ta: "Lọc theo trạm, thông số và khoảng thời gian để xem xu hướng, bảng số liệu chi tiết và lập báo cáo định kỳ.", mo_ta_en: "Filter by station, parameter and period to see trends and detailed data tables, and produce periodic reports." },
+      { ten: "Quản lý bùn thải và hóa chất", ten_en: "Manage sludge and chemicals", mo_ta: "Ghi nhận từng lô bùn thải và phiếu nhập – xuất hóa chất, theo dõi tồn kho để không thiếu hóa chất cho trạm xử lý.", mo_ta_en: "Record each sludge batch and every chemical in / out slip, and track stock so the treatment plant never runs short." },
+      { ten: "Danh mục và phân quyền theo khu vực", ten_en: "Catalogue and area-based access", mo_ta: "Khai báo nhà máy, trạm, cảm biến, thông số và ngưỡng cảnh báo; tài khoản chỉ thấy khu vực được giao, mọi thao tác có nhật ký.", mo_ta_en: "Set up plants, stations, sensors, parameters and alert thresholds; accounts see only their assigned areas and every action is logged." }
+    ],
+    dich_vu_lien_quan: "phat-trien-phan-mem",
+    noi_bat: false,
+    playground: "screens/du-an/playground/?app=monitor",
+    mang: ["Environmental monitoring", "Threshold alerts", "IoT dashboard", "Reports"],
+    anh_phu: [
+      { anh: "showcase/assets/covers/monitor-1.jpg", anh_alt: "Theo dõi từng trạm: chỉ số đo so với ngưỡng, xu hướng pH và trạng thái cảm biến", anh_alt_en: "Station monitoring: readings against limits, pH trend and sensor status" },
+      { anh: "showcase/assets/covers/monitor-2.jpg", anh_alt: "Chi tiết cảnh báo: diễn biến giá trị quanh thời điểm vượt ngưỡng và xác nhận xử lý", anh_alt_en: "Alert detail: readings around the breach and the handling confirmation" }
     ]
   }
 ];

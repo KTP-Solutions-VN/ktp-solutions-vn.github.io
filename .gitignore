@@ -29,3 +29,5 @@ __pycache__/
 /prototype.rar
 # danh sách đoạn chưa dịch do i18n_prototype.py extract sinh ra (file làm việc)
 showcase/_tools/i18n/*.todo.json
+# bảng white-label (chứa tên gốc của khách) — chỉ ở local, không deploy
+showcase/_tools/whitelabel/

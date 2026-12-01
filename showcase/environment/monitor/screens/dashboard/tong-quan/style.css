@@ -1,0 +1,17 @@
+.chart-svg { width: 100%; height: 220px; }
+.chart-grid line { stroke: var(--gray-100); stroke-width: 1; }
+.line-cod { fill: none; stroke: var(--primary); stroke-width: 2.5; }
+.line-tss { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.dots-cod circle { fill: var(--primary); }
+.chart-legend { display: flex; gap: var(--sp-5); margin-top: var(--sp-3); font-size: 12.5px; color: var(--gray-600); }
+.chart-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 6px; }
+.dot-primary { background: var(--primary); }
+.dot-accent { background: var(--accent); }
+
+.donut-wrap { position: relative; width: 160px; height: 160px; margin: 0 auto var(--sp-4); }
+.donut { width: 100%; height: 100%; }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.donut-num { font-size: 26px; font-weight: 700; color: var(--heading-color); }
+.donut-label { font-size: 12px; color: var(--gray-500); }
+.donut-legend { display: flex; flex-direction: column; gap: var(--sp-2); font-size: 13px; color: var(--gray-700); }
+.donut-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 8px; }

@@ -1,0 +1,11 @@
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.detail-item .d-label { font-size: 12px; color: var(--gray-500); margin-bottom: 4px; }
+.detail-item .d-value { font-size: 15px; font-weight: 600; color: var(--heading-color); }
+.chart-svg { width: 100%; height: 150px; margin-top: var(--sp-3); }
+.chart-grid line { stroke: var(--gray-100); }
+.limit-line { stroke: var(--gray-400); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.line-v { fill: none; stroke: var(--error); stroke-width: 2.5; }
+.chart-legend { display: flex; gap: var(--sp-5); margin-top: var(--sp-3); font-size: 12.5px; color: var(--gray-600); }
+.chart-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 6px; }
+.resolved-box { display: flex; align-items: center; gap: var(--sp-2); background: var(--success-bg); color: var(--success); padding: var(--sp-3); border-radius: var(--radius-input); font-size: 13.5px; font-weight: 600; margin-bottom: var(--sp-4); }
+textarea#note-input { width: 100%; }

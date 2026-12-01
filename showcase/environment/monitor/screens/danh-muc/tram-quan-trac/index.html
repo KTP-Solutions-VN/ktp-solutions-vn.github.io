@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trạm đo — EcoPulse</title>
+<link rel="stylesheet" href="../../../assets/css/global.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="content-col">
+    <header class="topbar">
+      <button class="topbar-icon-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="topbar-user"><div class="avatar">ĐQ</div><div><div class="topbar-user-name">Đặng Quang</div><div class="topbar-user-role">Kỹ thuật viên vận hành</div></div></div>
+    </header>
+    <div class="page">
+      <div class="breadcrumb"><a href="../../dashboard/tong-quan/index.html">Tổng quan vận hành</a><span class="sep">/</span><span>Dữ liệu nền</span><span class="sep">/</span><span>Danh mục dữ liệu</span><span class="sep">/</span><span class="current">Trạm đo</span></div>
+      <div class="page-head">
+        <div><h1>Trạm đo</h1><p class="subtitle">Danh sách các trạm quan trắc khí thải và nước thải đang quản lý</p></div>
+        <div class="page-actions"><a href="../form-tram/index.html" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Thêm trạm</a></div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card c-primary"><div class="kpi-value">26</div><div class="kpi-label">Tổng số trạm</div></div>
+        <div class="kpi-card c-success"><div class="kpi-value">23</div><div class="kpi-label">Đang hoạt động</div></div>
+        <div class="kpi-card c-warning"><div class="kpi-value">2</div><div class="kpi-label">Cần bảo trì</div></div>
+        <div class="kpi-card c-error"><div class="kpi-value">1</div><div class="kpi-label">Ngừng hoạt động</div></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div class="tb-search"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input id="search-input" placeholder="Tìm theo tên trạm..."></div>
+          <button class="chip" id="type-chip"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg> Loại: <span id="type-label">Tất cả</span></button>
+          <div class="tb-spacer"></div>
+          <span class="text-muted" id="row-count" style="font-size:12.5px"></span>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Tên trạm</th><th>Khu vực</th><th>Loại</th><th>Công suất thiết kế</th><th>Trạng thái</th><th></th></tr></thead>
+          <tbody id="station-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="reset-demo-btn">Reset dữ liệu demo</button>
+<script src="../../../assets/js/global.js"></script>
+<script>renderSidebar('../../', 'tram-quan-trac');</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lập báo cáo — EcoPulse</title>
+<link rel="stylesheet" href="../../../assets/css/global.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="content-col">
+    <header class="topbar">
+      <button class="topbar-icon-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="topbar-user"><div class="avatar">ĐQ</div><div><div class="topbar-user-name">Đặng Quang</div><div class="topbar-user-role">Kỹ thuật viên vận hành</div></div></div>
+    </header>
+    <div class="page">
+      <div class="breadcrumb"><a href="../../dashboard/tong-quan/index.html">Tổng quan vận hành</a><span class="sep">/</span><span>Phân tích &amp; báo cáo</span><span class="sep">/</span><span class="current">Báo cáo</span></div>
+      <div class="page-head">
+        <div>
+          <h1>Lập báo cáo</h1>
+          <p class="subtitle">Xuất báo cáo chất lượng nước/khí thải và chi phí vận hành theo khoảng thời gian</p>
+        </div>
+      </div>
+
+      <div class="card section-gap">
+        <div class="report-filters">
+          <div class="field"><label>Khoảng thời gian</label><input type="text" id="date-range" value="30/07/2026 - 29/08/2026"></div>
+          <div class="field"><label>Trạm</label><select id="report-station"><option>Tất cả trạm</option><option>Trạm KCN Sông Xanh</option><option>Trạm Khu B</option><option>Trạm Lò hơi số 1</option><option>Trạm Lò hơi số 2</option></select></div>
+          <div class="field"><label>Chu kỳ</label><select id="report-cycle"><option>Ngày</option><option>Tuần</option><option>Tháng</option></select></div>
+          <div class="page-actions" style="align-self:flex-end">
+            <button class="btn btn-outline" id="export-excel"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6"/></svg> Xuất Excel</button>
+            <button class="btn btn-primary" id="export-pdf"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6"/></svg> Xuất PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="rp-water">Chất lượng nước/khí</button>
+        <button class="tab-btn" data-tab="rp-power">Chi phí điện</button>
+        <button class="tab-btn" data-tab="rp-sludge">Chi phí bùn thải</button>
+        <button class="tab-btn" data-tab="rp-chem">Chi phí hóa chất</button>
+      </div>
+
+      <div id="rp-water" class="tab-panel active card">
+        <h3 class="card-title">Biểu đồ chỉ số chất lượng (so với QCVN)</h3>
+        <div id="report-chart"></div>
+        <div class="gs-chart-legend"><span><i class="dot" style="background:var(--primary)"></i>COD (mg/L)</span><span><i class="dot" style="background:var(--accent)"></i>TSS (mg/L)</span></div>
+      </div>
+      <div id="rp-power" class="tab-panel card">
+        <h3 class="card-title">Chi phí điện theo chu kỳ</h3>
+        <div class="kpi-grid" style="margin-bottom:0">
+          <div class="kpi-card c-primary"><div class="kpi-value num">487.6 tr₫</div><div class="kpi-label">Tổng chi phí điện tháng này</div></div>
+          <div class="kpi-card c-accent"><div class="kpi-value num">245.6 MWh</div><div class="kpi-label">Điện năng tiêu thụ</div></div>
+          <div class="kpi-card c-success"><div class="kpi-value">1.89 kWh/m³</div><div class="kpi-label">Định mức tiêu thụ</div></div>
+        </div>
+      </div>
+      <div id="rp-sludge" class="tab-panel card">
+        <h3 class="card-title">Chi phí bùn thải theo chu kỳ</h3>
+        <div class="kpi-grid" style="margin-bottom:0">
+          <div class="kpi-card c-warning"><div class="kpi-value num">358.8 tr₫</div><div class="kpi-label">Tổng chi phí bùn thải tháng này</div></div>
+          <div class="kpi-card c-primary"><div class="kpi-value num">401.9 tấn</div><div class="kpi-label">Lượng bùn phát sinh</div></div>
+        </div>
+      </div>
+      <div id="rp-chem" class="tab-panel card">
+        <h3 class="card-title">Chi phí hóa chất theo chu kỳ</h3>
+        <div class="kpi-grid" style="margin-bottom:0">
+          <div class="kpi-card c-error"><div class="kpi-value num">147.8 tr₫</div><div class="kpi-label">Tổng chi phí hóa chất tháng này</div></div>
+          <div class="kpi-card c-accent"><div class="kpi-value num">8,439 kg</div><div class="kpi-label">Tổng lượng hóa chất tiêu thụ</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-wrap"></div>
+<script src="../../../assets/js/global.js"></script>
+<script src="../../../assets/js/charts.js"></script>
+<script>renderSidebar('../../', 'bao-cao');</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thêm/sửa tài khoản — EcoPulse</title>
+<link rel="stylesheet" href="../../../assets/css/global.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="content-col">
+    <header class="topbar">
+      <button class="topbar-icon-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="topbar-user"><div class="avatar">ĐQ</div><div><div class="topbar-user-name">Đặng Quang</div><div class="topbar-user-role">Kỹ thuật viên vận hành</div></div></div>
+    </header>
+    <div class="page">
+      <div class="breadcrumb"><a href="../../dashboard/tong-quan/index.html">Tổng quan vận hành</a><span class="sep">/</span><a href="../quan-ly-nguoi-dung/index.html">Tài khoản & phân quyền</a><span class="sep">/</span><span class="current">Thêm/sửa tài khoản</span></div>
+      <div class="page-head"><div><h1>Thêm/sửa tài khoản</h1><p class="subtitle">Khai báo tài khoản và phân quyền truy cập</p></div></div>
+
+      <div class="card" style="max-width:760px">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-info">Thông tin chung</button>
+          <button type="button" class="tab-btn" data-tab="tab-perm">Phân quyền</button>
+        </div>
+        <form id="user-form">
+          <div id="tab-info" class="tab-panel active">
+            <div class="form-grid">
+              <div class="field"><label>Họ tên <span class="req">*</span></label><input type="text" placeholder="VD: Nguyễn Văn A" required></div>
+              <div class="field"><label>Email <span class="req">*</span></label><input type="email" placeholder="ten@ecopulse.example" required></div>
+              <div class="field"><label>Vai trò</label><select><option>Admin hệ thống</option><option>Kỹ thuật viên</option><option>Quản lý khu vực</option><option>Nhân viên vận hành</option></select></div>
+              <div class="field"><label>Khu vực/Trạm phụ trách</label><select><option>Tất cả</option><option>KCN Sông Xanh</option><option>Khu B</option><option>Khu vực Lò hơi</option></select></div>
+            </div>
+          </div>
+          <div id="tab-perm" class="tab-panel">
+            <div class="toggle-row"><div><div class="t-label">Giám sát &amp; Cảnh báo</div><div class="t-desc">Xem dashboard, danh sách và xử lý cảnh báo</div></div><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+            <div class="toggle-row"><div><div class="t-label">Phân tích &amp; báo cáo</div><div class="t-desc">Xem lịch sử dữ liệu, xuất báo cáo</div></div><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+            <div class="toggle-row"><div><div class="t-label">Vận hành nhà máy</div><div class="t-desc">Sổ theo dõi bùn thải, hóa chất</div></div><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+            <div class="toggle-row"><div><div class="t-label">Dữ liệu nền</div><div class="t-desc">Quản lý danh mục trạm, thiết bị, chỉ số</div></div><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+            <div class="toggle-row"><div><div class="t-label">Quản trị</div><div class="t-desc">Tài khoản & phân quyền, cấu hình, nhật ký</div></div><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+          </div>
+          <div class="form-actions">
+            <a href="../quan-ly-nguoi-dung/index.html" class="btn btn-ghost">Hủy</a>
+            <button type="submit" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg> Lưu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../../../assets/js/global.js"></script>
+<script>renderSidebar('../../', 'quan-ly-nguoi-dung');</script>
+<script>document.getElementById('user-form').addEventListener('submit', function(e){ e.preventDefault(); window.location.href='../quan-ly-nguoi-dung/index.html'; });</script>
+</body>
+</html>

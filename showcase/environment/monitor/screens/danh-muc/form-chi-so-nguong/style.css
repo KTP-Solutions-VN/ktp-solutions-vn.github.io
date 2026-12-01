@@ -1,0 +1,11 @@
+.threshold-tier { border: 1px solid var(--gray-200); border-radius: var(--radius-input); padding: 14px 16px; background: var(--gray-50); }
+.threshold-tier-warning { border-left: 3px solid var(--warning); }
+.threshold-tier-critical { border-left: 3px solid var(--error); }
+.threshold-tier label { display: flex; align-items: center; gap: 8px; }
+.tier-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+.tier-dot-warning { background: var(--warning); }
+.tier-dot-critical { background: var(--error); }
+.threshold-inputs { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.threshold-inputs input { flex: 1; }
+.threshold-sep { color: var(--gray-400); font-weight: 600; }
+.threshold-preview { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-height: 32px; padding: 6px 0; }

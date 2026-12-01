@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theo dõi chất lượng điện năng — EcoPulse</title>
+<link rel="stylesheet" href="../../../assets/css/global.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="content-col">
+    <header class="topbar">
+      <button class="topbar-icon-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="topbar-user"><div class="avatar">ĐQ</div><div><div class="topbar-user-name">Đặng Quang</div><div class="topbar-user-role">Kỹ thuật viên vận hành</div></div></div>
+    </header>
+    <div class="page">
+      <div class="breadcrumb"><a href="../../dashboard/tong-quan/index.html">Tổng quan vận hành</a><span class="sep">/</span><span>Theo dõi</span><span class="sep">/</span><span class="current">Theo dõi chất lượng điện năng</span></div>
+      <div class="page-head">
+        <div>
+          <h1>Theo dõi chất lượng điện năng</h1>
+          <p class="subtitle">Trạm 1 — Khu A · Tủ điện MSB-1 · <a href="../dashboard-theo-tram/index.html">Xem trạm khác</a></p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card c-primary"><div class="kpi-value">216.3V</div><div class="kpi-label">Điện áp trung bình</div><span class="badge badge-warning" style="margin-top:8px"><span class="badge-dot"></span>Có 2 sự kiện bất thường hôm nay</span></div>
+        <div class="kpi-card c-primary"><div class="kpi-value">33.4A</div><div class="kpi-label">Dòng điện tổng</div><span class="badge badge-info" style="margin-top:8px"><span class="badge-dot"></span>Ổn định 3 pha</span></div>
+        <div class="kpi-card c-success"><div class="kpi-value">50.13Hz</div><div class="kpi-label">Tần số</div><span class="badge badge-success" style="margin-top:8px"><span class="badge-dot"></span>Chuẩn ±0.1Hz</span></div>
+        <div class="kpi-card c-success"><div class="kpi-value">0.95</div><div class="kpi-label">Hệ số công suất</div><span class="badge badge-success" style="margin-top:8px"><span class="badge-dot"></span>Tốt — dẫn trước</span></div>
+        <div class="kpi-card c-warning"><div class="kpi-value">2.5%</div><div class="kpi-label">THD điện áp</div><span class="badge badge-success" style="margin-top:8px"><span class="badge-dot"></span>Tốt &lt;5%</span></div>
+        <div class="kpi-card c-warning"><div class="kpi-value">1.9%</div><div class="kpi-label">Cân bằng pha</div><span class="badge badge-success" style="margin-top:8px"><span class="badge-dot"></span>Tốt &lt;2%</span></div>
+      </div>
+
+      <div class="card section-gap">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="t-voltage">Điện áp</button>
+          <button class="tab-btn" data-tab="t-current">Dòng điện</button>
+          <button class="tab-btn" data-tab="t-freq">Tần số</button>
+          <button class="tab-btn" data-tab="t-power">Công suất</button>
+          <button class="tab-btn" data-tab="t-thd">Sóng hài</button>
+        </div>
+        <div id="t-voltage" class="tab-panel active"><div id="chart-voltage"></div></div>
+        <div id="t-current" class="tab-panel"><div id="chart-current"></div></div>
+        <div id="t-freq" class="tab-panel"><div id="chart-freq"></div></div>
+        <div id="t-power" class="tab-panel"><div id="chart-power"></div></div>
+        <div id="t-thd" class="tab-panel"><div id="chart-thd"></div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Sự kiện điện áp gần đây</h3>
+          <table class="data-table">
+            <thead><tr><th>Sự kiện</th><th>Pha</th><th>Thời gian</th><th>Mức độ</th></tr></thead>
+            <tbody id="voltage-events-body">
+              <tr class="tr-clickable" data-tab="t-voltage" data-chart="chart-voltage" data-idx="5"><td>Sag (sụt áp)</td><td>Pha A</td><td>14:23 · 0.5s</td><td><span class="badge badge-warning"><span class="badge-dot"></span>Cảnh báo</span></td></tr>
+              <tr class="tr-clickable" data-tab="t-voltage" data-chart="chart-voltage" data-idx="4"><td>Swell (tăng áp)</td><td>Pha B</td><td>12:15 · 1.2s</td><td><span class="badge badge-error"><span class="badge-dot"></span>Nghiêm trọng</span></td></tr>
+              <tr class="tr-clickable" data-tab="t-voltage" data-chart="chart-voltage" data-idx="3"><td>Interruption</td><td>Pha C</td><td>09:45 · 0.1s</td><td><span class="badge badge-error"><span class="badge-dot"></span>Nghiêm trọng</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Cảnh báo hiện tại</h3>
+          <table class="data-table">
+            <thead><tr><th>Vấn đề</th><th>Chi tiết</th><th>Mức độ</th></tr></thead>
+            <tbody id="current-issues-body">
+              <tr class="tr-clickable" data-tab="t-voltage" data-chart="chart-voltage" data-idx="7"><td>Điện áp pha B thấp</td><td>207V — dưới ngưỡng cảnh báo 209V</td><td><span class="badge badge-warning"><span class="badge-dot"></span>Cảnh báo</span></td></tr>
+              <tr class="tr-clickable" data-tab="t-thd" data-chart="chart-thd" data-idx="7"><td>THD dòng điện cao</td><td>6.2% — vượt ngưỡng 5%</td><td><span class="badge badge-error"><span class="badge-dot"></span>Nghiêm trọng</span></td></tr>
+              <tr class="tr-clickable" data-tab="t-power" data-chart="chart-power" data-idx="7"><td>Hệ số công suất thấp</td><td>0.82 — dưới ngưỡng 0.85</td><td><span class="badge badge-warning"><span class="badge-dot"></span>Cảnh báo</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../../../assets/js/global.js"></script>
+<script src="../../../assets/js/charts.js"></script>
+<script>renderSidebar('../../', 'chat-luong-dien');</script>
+<script src="script.js"></script>
+</body>
+</html>

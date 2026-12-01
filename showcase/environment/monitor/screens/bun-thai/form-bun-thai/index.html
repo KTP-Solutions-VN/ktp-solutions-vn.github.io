@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghi nhận lô bùn thải — EcoPulse</title>
+<link rel="stylesheet" href="../../../assets/css/global.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="content-col">
+    <header class="topbar">
+      <button class="topbar-icon-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="topbar-user"><div class="avatar">ĐQ</div><div><div class="topbar-user-name">Đặng Quang</div><div class="topbar-user-role">Kỹ thuật viên vận hành</div></div></div>
+    </header>
+    <div class="page">
+      <div class="breadcrumb"><a href="../../dashboard/tong-quan/index.html">Tổng quan vận hành</a><span class="sep">/</span><a href="../quan-ly-bun-thai/index.html">Sổ theo dõi bùn thải</a><span class="sep">/</span><span class="current">Thêm dữ liệu</span></div>
+      <div class="page-head"><div><h1>Ghi nhận lô bùn thải</h1><p class="subtitle">Ghi nhận lượng bùn phát sinh theo ca làm việc</p></div></div>
+
+      <div class="card" style="max-width:720px">
+        <form id="sludge-form">
+          <div class="form-grid">
+            <div class="field"><label>Trạm <span class="req">*</span></label>
+              <select id="f-station" required>
+                <option value="">Chọn trạm</option>
+                <option>Trạm xử lý chính</option><option>Trạm xử lý phụ A</option><option>Trạm xử lý phụ B</option><option>Trạm hậu xử lý</option>
+              </select>
+              <span class="error-text">Vui lòng chọn trạm</span>
+            </div>
+            <div class="field"><label>Ngày <span class="req">*</span></label><input type="date" id="f-date" required value="2026-08-29"><span class="error-text">Vui lòng chọn ngày</span></div>
+            <div class="field"><label>Ca làm việc <span class="req">*</span></label>
+              <select id="f-shift" required><option value="">Chọn ca</option><option>Ca 1</option><option>Ca 2</option><option>Ca 3</option></select>
+              <span class="error-text">Vui lòng chọn ca</span>
+            </div>
+            <div class="field"><label>Lượng bùn (kg) <span class="req">*</span></label><input type="number" id="f-qty" required placeholder="VD: 950"><span class="error-text">Vui lòng nhập số hợp lệ</span></div>
+            <div class="field"><label>Định mức (kg/m³)</label><input type="number" step="0.001" id="f-rate" placeholder="VD: 0.850"></div>
+            <div class="field"><label>Đơn giá (đ/kg) <span class="req">*</span></label><input type="number" id="f-price" required placeholder="VD: 850"><span class="error-text">Vui lòng nhập đơn giá</span></div>
+            <div class="field span-2"><label>Ghi chú</label><textarea id="f-note" placeholder="Ghi chú thêm (nếu có)"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <a href="../quan-ly-bun-thai/index.html" class="btn btn-ghost">Hủy</a>
+            <button type="submit" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> Lưu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-wrap"></div>
+<script src="../../../assets/js/global.js"></script>
+<script>renderSidebar('../../', 'quan-ly-bun-thai');</script>
+<script src="script.js"></script>
+</body>
+</html>

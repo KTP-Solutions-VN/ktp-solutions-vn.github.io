@@ -58,6 +58,15 @@ DOMAINS = [
                "en": "Fleet management software for road freight companies running 10–100 trucks (box trucks, container tractor units): general and container shipping orders, a dispatch board with vehicle and driver assignment, a live map from GPS trackers, driving hours and safety log, documents with expiry reminders, maintenance, cash advances and trip settlement, trip pay, invoices, receivables and payables, rate cards, profit and loss per trip and an Android driver app."},
      "keywords": ["phần mềm quản lý đội xe", "phần mềm quản lý vận tải", "phần mềm điều phối xe", "TMS vận tải", "quản lý xe container", "quản lý chi phí chuyến xe",
                   "app tài xế", "fleet management software", "transport management system", "trucking dispatch software"]},
+    {"slug": "environment", "name": {"vi": "Môi trường & Quan trắc", "en": "Environment & Monitoring"}, "short": {"vi": "Môi trường", "en": "Environment"},
+     "h": {"vi": "Phần mềm quan trắc môi trường: khí thải, nước thải & chất lượng điện", "en": "Environmental monitoring software: emissions, wastewater & power quality"},
+     "title": {"vi": "Phần mềm quan trắc môi trường: giám sát khí thải, nước thải, cảnh báo vượt ngưỡng", "en": "Environmental monitoring software: emissions & wastewater monitoring, threshold alerts"},
+     "desc": {"vi": "Demo phần mềm quan trắc môi trường do KTP Solutions xây dựng cho nhà máy, khu công nghiệp: thu thập dữ liệu trạm khí thải, nước thải và chất lượng điện, cảnh báo vượt ngưỡng, báo cáo, quản lý bùn thải, hóa chất và danh mục trạm, cảm biến.",
+              "en": "Environmental monitoring software demo by KTP Solutions for factories and industrial parks: data collection from emission, wastewater and power-quality stations, threshold alerts, reports, sludge and chemical management, and a station and sensor catalogue."},
+     "intro": {"vi": "Nền tảng thu thập, giám sát và cảnh báo dữ liệu quan trắc cho nhà máy, khu công nghiệp và đơn vị vận hành trạm xử lý: dashboard theo trạm theo thời gian thực, chất lượng điện, camera hiện trường, tình trạng đường truyền, cảnh báo vượt ngưỡng và xác nhận xử lý, báo cáo và tra cứu xu hướng, sổ bùn thải, kho hóa chất, danh mục nhà máy – trạm – cảm biến – ngưỡng, phân quyền và nhật ký.",
+               "en": "A platform to collect, monitor and alert on environmental monitoring data for factories, industrial parks and treatment-plant operators: real-time station dashboards, power quality, site cameras, connection status, threshold alerts with handling confirmation, reports and trend lookup, sludge log, chemical stock, a plant – station – sensor – threshold catalogue, roles and audit log."},
+     "keywords": ["phần mềm quan trắc môi trường", "quan trắc khí thải", "quan trắc nước thải", "giám sát trạm xử lý nước thải", "cảnh báo vượt ngưỡng",
+                  "phần mềm quản lý môi trường nhà máy", "environmental monitoring software", "wastewater monitoring", "emissions monitoring", "CEMS dashboard"]},
     {"slug": "fintech", "name": {"vi": "Tài chính & Thanh toán", "en": "Finance & Payments"}, "short": {"vi": "Thanh toán", "en": "Payments"},
      "h": {"vi": "Ứng dụng thanh toán & kiosk trải nghiệm tài chính", "en": "Payment apps & financial experience kiosks"},
      "title": {"vi": "Ứng dụng thanh toán, chuyển tiền quốc tế & kiosk trải nghiệm tại sự kiện", "en": "Payment & cross-border money transfer apps, event experience kiosks"},
@@ -74,6 +83,7 @@ DOMAINS = [
 # hub_js: trang mục lục liệt kê màn bằng mảng JS G = [[icon, nhóm, [[mã, tên màn, file], …]], …] (Fleet).
 # en: thư mục bản tiếng Anh trong prototype (sinh bởi _tools/i18n_prototype.py); playground mở bản này khi website đang ở EN.
 # booth: kiosk Visa (đồng bộ bằng _tools/sync_booth.py); danh sách màn đọc từ screens/gen/screens.js, mở bằng ?goto=<hành trình>:<bước>.
+# group_en / title_en: tên nhóm / tên màn tiếng Anh cho prototype chỉ có tiếng Việt (khoá = tên tiếng Việt sau white-label).
 # mobile: True nếu prototype có layout responsive dùng được ở bề ngang điện thoại (~390px): playground trên điện thoại mở ở bề ngang đó,
 #         tỉ lệ 1. Không có cờ = chỉ có bản desktop: trên điện thoại hiện lời khuyên xem trên máy tính (vẫn xem được bản thu nhỏ).
 PRODUCTS = [
@@ -117,6 +127,13 @@ PRODUCTS = [
      "desc": {"vi": "Phần mềm quản lý đội xe cho doanh nghiệp vận tải hàng hoá: đơn vận chuyển, điều phối xe và tài xế, bản đồ giám sát, giờ lái, giấy tờ, bảo dưỡng, tạm ứng, quyết toán, lương chuyến, hoá đơn, công nợ, bảng giá cước, báo cáo lãi/lỗ và app tài xế.",
               "en": "Fleet management software for road freight companies: shipping orders, vehicle and driver dispatch, live map, driving hours, documents, maintenance, cash advances, settlement, trip pay, invoices, receivables, rate cards, P&L reports and a driver app."},
      "dir": "logistics/fleet", "hub": "index.html", "hub_js": True, "en": "en/", "zip": "logistics/fleet.zip", "accent": "#4F46E5"},
+    {"id": "monitor", "dom": "environment", "short": "Monitoring", "name": "EcoPulse Monitoring",
+     "seo": {"vi": "Phần mềm quan trắc môi trường: giám sát trạm khí thải, nước thải", "en": "Environmental monitoring software: emission & wastewater stations"},
+     "desc": {"vi": "Phần mềm quan trắc môi trường cho nhà máy, khu công nghiệp: dashboard trạm khí thải – nước thải theo thời gian thực, chất lượng điện, cảnh báo vượt ngưỡng và xác nhận xử lý, báo cáo, tra cứu xu hướng, sổ bùn thải, kho hóa chất, danh mục trạm – cảm biến – ngưỡng, phân quyền.",
+              "en": "Environmental monitoring software for factories and industrial parks: real-time emission and wastewater station dashboards, power quality, threshold alerts with handling confirmation, reports, trend lookup, sludge log, chemical stock, a station – sensor – threshold catalogue and roles."},
+     "dir": "environment/monitor", "hub": "index.html", "heading": r"<h2>", "zip": "environment/monitor.zip", "accent": "#0F766E",
+     "group_en": {"Tổng quan": "Overview", "Theo dõi": "Monitoring", "Sự cố": "Incidents", "Phân tích & báo cáo": "Analysis & reports", "Vận hành nhà máy": "Plant operations", "Dữ liệu nền — Danh mục": "Master data — Catalogue", "Quản trị": "Administration"},
+     "title_en": {"Tổng quan vận hành": "Operations overview", "Theo dõi từng trạm": "Station monitoring", "Theo dõi chất lượng điện năng": "Power quality monitoring", "Camera hiện trường": "Site cameras", "Tình trạng đường truyền": "Connection status", "Cảnh báo vượt ngưỡng": "Threshold alerts", "Chi tiết & xử lý cảnh báo": "Alert detail & handling", "Lập báo cáo": "Reports", "Tra cứu dữ liệu & xu hướng": "Data lookup & trends", "Sổ theo dõi bùn thải": "Sludge log", "Ghi nhận lô bùn thải": "Record a sludge batch", "Kho hóa chất": "Chemical stock", "Phiếu nhập, xuất hóa chất": "Chemical in / out slip", "Nhà máy & khu vực": "Plants & areas", "Thêm/sửa khu vực": "Add / edit area", "Trạm đo": "Stations", "Thêm/sửa trạm đo": "Add / edit station", "Cảm biến & thiết bị": "Sensors & devices", "Thêm/sửa thiết bị": "Add / edit device", "Thông số đo & ngưỡng": "Parameters & thresholds", "Thêm/sửa thông số & ngưỡng": "Add / edit parameter & threshold", "Tài khoản & phân quyền": "Accounts & roles", "Thêm/sửa tài khoản": "Add / edit account", "Thiết lập hệ thống": "System settings", "Nhật ký hoạt động": "Activity log"}},
     {"id": "visa-booth", "dom": "fintech", "short": "Booth kiosk", "name": "Visa Payments in Motion Booth",
      "seo": {"vi": "Kiosk trải nghiệm chuyển tiền quốc tế cho gian hàng Visa tại sự kiện", "en": "Cross-border money-movement experience kiosk for Visa's event booth"},
      "desc": {"vi": "Kiosk cảm ứng 16:9 cho gian hàng Visa tại Payments in Motion – Money Movement Edition (TP. Hồ Chí Minh): khách chọn và tự bấm qua 4 hành trình chuyển tiền trên màn hình điện thoại mô phỏng — gửi tiền ra nước ngoài qua Visa Direct, nhận tiền từ nước ngoài, yêu cầu thanh toán bằng link, ví du lịch.",
@@ -160,7 +177,10 @@ def static_screens(p):
         if rel in seen or not f.is_file():
             return
         seen.add(rel)
-        put(group, {"t": TITLE_FIX.get((p["id"], rel), title_of(f)), "u": rel})
+        t = TITLE_FIX.get((p["id"], rel), title_of(f))
+        if isinstance(t, str) and t in p.get("title_en", {}):  # prototype chỉ có tiếng Việt: tên màn tiếng Anh khai báo trong PRODUCTS
+            t = {"vi": t, "en": p["title_en"][t]}
+        put(group, {"t": t, "u": rel})
 
     # Trang mục lục index.html (danh sách link vào mọi màn) KHÔNG đưa vào playground: màn đầu tiên phải là màn thật
     # của sản phẩm (dashboard, trang chủ, màn bán hàng…). Đánh dấu "đã thấy" để bước quét screens/ không thêm lại.
@@ -173,7 +193,7 @@ def static_screens(p):
         for m in token.finditer(src):
             if m.groupdict().get("h"):
                 name = html.unescape(m.group("ht")).strip()
-                group = {"vi": name, "en": name}
+                group = {"vi": name, "en": p.get("group_en", {}).get(name, name)}
             else:
                 add(group, m.group("u"))
         for f in sorted((root / "screens").rglob("index.html")):  # màn không có trong mục lục

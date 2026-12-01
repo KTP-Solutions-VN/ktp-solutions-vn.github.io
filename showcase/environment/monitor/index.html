@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoPulse — Prototype Presale</title>
+<link rel="stylesheet" href="assets/css/global.css">
+<style>
+  body { background: var(--bg); }
+  .lp-hero {
+    background: linear-gradient(135deg, var(--sidebar-grad-1), var(--sidebar-grad-2));
+    color: #fff; padding: 56px 24px; text-align: center;
+  }
+  .lp-hero .brand-mark { width: 48px; height: 48px; font-size: 22px; margin: 0 auto 16px; }
+  .lp-hero h1 { color: #fff; font-size: 32px; margin-bottom: 12px; }
+  .lp-hero p { color: rgba(255,255,255,.85); max-width: 560px; margin: 0 auto 24px; }
+  .lp-wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  .lp-section { margin-bottom: 40px; }
+  .lp-section h2 { font-size: 18px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--gray-200); }
+  .lp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .lp-card {
+    display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: var(--radius-card);
+    box-shadow: var(--el-1); padding: 16px; text-decoration: none; color: var(--gray-800); border-left: 3px solid var(--primary);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .lp-card:hover { transform: translateY(-2px); box-shadow: var(--el-2); }
+  .lp-card .lp-icon { width: 36px; height: 36px; border-radius: 9px; background: var(--primary-50); color: var(--heading-color); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .lp-card .lp-name { font-size: 13.5px; font-weight: 600; }
+  .lp-card .lp-sub { font-size: 11.5px; color: var(--gray-500); margin-top: 2px; }
+  .lp-meta { text-align: center; color: var(--gray-500); font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="lp-hero">
+    <div class="brand-mark" style="background:var(--accent);color:var(--primary-dark);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;">E</div>
+    <h1>EcoPulse</h1>
+    <p>nền tảng thu thập, giám sát và cảnh báo dữ liệu quan trắc khí thải, nước thải &amp; chất lượng điện cho nhà máy, khu công nghiệp và đơn vị vận hành trạm xử lý.</p>
+    <a href="screens/dashboard/tong-quan/index.html" class="btn btn-accent" style="padding:12px 28px;font-size:15px">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      Vào demo
+    </a>
+  </div>
+
+  <div class="lp-wrap">
+    <div class="lp-section">
+      <h2>Tổng quan</h2>
+      <div class="lp-grid">
+        <a class="lp-card" href="screens/dashboard/tong-quan/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg></div><div><div class="lp-name">Tổng quan vận hành</div><div class="lp-sub">Màn hình chính</div></div></a>
+      </div>
+    </div>
+
+    <div class="lp-section">
+      <h2>Theo dõi</h2>
+      <div class="lp-grid">
+        <a class="lp-card" href="screens/giam-sat/dashboard-theo-tram/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><div class="lp-name">Theo dõi từng trạm</div><div class="lp-sub">Workflow chính</div></div></a>
+        <a class="lp-card" href="screens/giam-sat/chat-luong-dien/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><div class="lp-name">Theo dõi chất lượng điện năng</div></div></a>
+        <a class="lp-card" href="screens/camera/giam-sat-camera/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/></svg></div><div><div class="lp-name">Camera hiện trường</div></div></a>
+        <a class="lp-card" href="screens/thu-thap-du-lieu/trang-thai-ket-noi/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 20V4"/></svg></div><div><div class="lp-name">Tình trạng đường truyền</div><div class="lp-sub">Workflow chính</div></div></a>
+      </div>
+    </div>
+
+    <div class="lp-section">
+      <h2>Sự cố</h2>
+      <div class="lp-grid">
+        <a class="lp-card" href="screens/canh-bao/danh-sach-canh-bao/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><div><div class="lp-name">Cảnh báo vượt ngưỡng</div><div class="lp-sub">Workflow chính</div></div></a>
+        <a class="lp-card" href="screens/canh-bao/chi-tiet-canh-bao/index.html?id=AL-101"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/></svg></div><div><div class="lp-name">Chi tiết & xử lý cảnh báo</div><div class="lp-sub">Popup dạng form</div></div></a>
+      </div>
+    </div>
+
+    <div class="lp-section">
+      <h2>Phân tích &amp; báo cáo</h2>
+      <div class="lp-grid">
+        <a class="lp-card" href="screens/bao-cao/bao-cao/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><div><div class="lp-name">Lập báo cáo</div><div class="lp-sub">Workflow chính</div></div></a>
+        <a class="lp-card" href="screens/lich-su-phan-tich/lich-su-xu-huong/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-6 3 3 5-8"/></svg></div><div><div class="lp-name">Tra cứu dữ liệu &amp; xu hướng</div><div class="lp-sub">Workflow chính</div></div></a>
+      </div>
+    </div>
+
+    <div class="lp-section">
+      <h2>Vận hành nhà máy</h2>
+      <div class="lp-grid">
+        <a class="lp-card" href="screens/bun-thai/quan-ly-bun-thai/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2s7 7.58 7 12a7 7 0 1 1-14 0c0-4.42 7-12 7-12z"/></svg></div><div><div class="lp-name">Sổ theo dõi bùn thải</div><div class="lp-sub">Workflow chính</div></div></a>
+        <a class="lp-card" href="screens/bun-thai/form-bun-thai/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div><div class="lp-name">Ghi nhận lô bùn thải</div><div class="lp-sub">Popup dạng form</div></div></a>
+        <a class="lp-card" href="screens/hoa-chat/quan-ly-hoa-chat/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg></div><div><div class="lp-name">Kho hóa chất</div><div class="lp-sub">Workflow chính</div></div></a>
+        <a class="lp-card" href="screens/hoa-chat/form-nhap-xuat-hoa-chat/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div><div class="lp-name">Phiếu nhập, xuất hóa chất</div><div class="lp-sub">Popup dạng form</div></div></a>
+      </div>
+    </div>
+
+    <div class="lp-section">
+      <h2>Dữ liệu nền — Danh mục</h2>
+      <div class="lp-grid">
+        <a class="lp-card" href="screens/danh-muc/khu-vuc-nha-may/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div><div class="lp-name">Nhà máy & khu vực</div></div></a>
+        <a class="lp-card" href="screens/danh-muc/form-khu-vuc-nha-may/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div><div class="lp-name">Thêm/sửa khu vực</div><div class="lp-sub">Popup dạng form</div></div></a>
+        <a class="lp-card" href="screens/danh-muc/tram-quan-trac/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div><div class="lp-name">Trạm đo</div><div class="lp-sub">Workflow chính</div></div></a>
+        <a class="lp-card" href="screens/danh-muc/form-tram/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div><div class="lp-name">Thêm/sửa trạm đo</div><div class="lp-sub">Popup dạng form · Workflow chính</div></div></a>
+        <a class="lp-card" href="screens/danh-muc/thiet-bi-cam-bien/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></div><div><div class="lp-name">Cảm biến & thiết bị</div><div class="lp-sub">Workflow chính</div></div></a>
+        <a class="lp-card" href="screens/danh-muc/form-thiet-bi/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div><div class="lp-name">Thêm/sửa thiết bị</div><div class="lp-sub">Popup dạng form · Workflow chính</div></div></a>
+        <a class="lp-card" href="screens/danh-muc/chi-so-nguong-canh-bao/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><div class="lp-name">Thông số đo &amp; ngưỡng</div></div></a>
+        <a class="lp-card" href="screens/danh-muc/form-chi-so-nguong/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div><div class="lp-name">Thêm/sửa thông số &amp; ngưỡng</div><div class="lp-sub">Popup dạng form</div></div></a>
+      </div>
+    </div>
+
+    <div class="lp-section">
+      <h2>Quản trị</h2>
+      <div class="lp-grid">
+        <a class="lp-card" href="screens/nguoi-dung/quan-ly-nguoi-dung/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></div><div><div class="lp-name">Tài khoản & phân quyền</div></div></a>
+        <a class="lp-card" href="screens/nguoi-dung/form-nguoi-dung/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div><div class="lp-name">Thêm/sửa tài khoản</div><div class="lp-sub">Popup dạng form</div></div></a>
+        <a class="lp-card" href="screens/cau-hinh/cau-hinh-he-thong/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></div><div><div class="lp-name">Thiết lập hệ thống</div></div></a>
+        <a class="lp-card" href="screens/nhat-ky/nhat-ky-he-thong/index.html"><div class="lp-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><div><div class="lp-name">Nhật ký hoạt động</div></div></a>
+      </div>
+    </div>
+
+    <p class="lp-meta">26 màn hình · bản mẫu giao diện</p>
+  </div>
+
+<script src="assets/js/global.js"></script>
+</body>
+</html>

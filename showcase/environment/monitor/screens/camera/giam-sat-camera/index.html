@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camera hiện trường — EcoPulse</title>
+<link rel="stylesheet" href="../../../assets/css/global.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <div id="sidebar-root"></div>
+  <div class="content-col">
+    <header class="topbar">
+      <button class="topbar-icon-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+      <div class="topbar-user"><div class="avatar">ĐQ</div><div><div class="topbar-user-name">Đặng Quang</div><div class="topbar-user-role">Kỹ thuật viên vận hành</div></div></div>
+    </header>
+    <div class="page">
+      <div class="breadcrumb"><a href="../../dashboard/tong-quan/index.html">Tổng quan vận hành</a><span class="sep">/</span><span>Theo dõi</span><span class="sep">/</span><span class="current">Camera hiện trường</span></div>
+      <div class="page-head">
+        <div>
+          <h1>Camera hiện trường</h1>
+          <p class="subtitle">Xem trực tiếp camera IP tại các bể xử lý &amp; trạm bơm</p>
+        </div>
+      </div>
+
+      <div class="cam-grid">
+        <div class="cam-card">
+          <div class="cam-feed"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="live-dot"></span><span class="live-text">LIVE</span></div>
+          <div class="cam-info"><div class="cam-name">Bể điều hòa — Trạm KCN Sông Xanh</div><div class="cam-meta">CAM-01 · Online</div></div>
+        </div>
+        <div class="cam-card">
+          <div class="cam-feed"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="live-dot"></span><span class="live-text">LIVE</span></div>
+          <div class="cam-info"><div class="cam-name">Bể sinh học — Trạm KCN Sông Xanh</div><div class="cam-meta">CAM-02 · Online</div></div>
+        </div>
+        <div class="cam-card">
+          <div class="cam-feed"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="live-dot"></span><span class="live-text">LIVE</span></div>
+          <div class="cam-info"><div class="cam-name">Trạm bơm tăng áp — Khu B</div><div class="cam-meta">CAM-03 · Online</div></div>
+        </div>
+        <div class="cam-card offline">
+          <div class="cam-feed"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="offline-text">Mất kết nối</span></div>
+          <div class="cam-info"><div class="cam-name">Bể lắng đợt 2 — Khu B</div><div class="cam-meta">CAM-04 · Offline 14 phút</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../../../assets/js/global.js"></script>
+<script>renderSidebar('../../', 'giam-sat-camera');</script>
+</body>
+</html>

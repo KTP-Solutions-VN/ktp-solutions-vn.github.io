@@ -1,0 +1,16 @@
+.cam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-4); }
+.cam-card { background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--el-1); overflow: hidden; }
+.cam-feed {
+  /* Always dark regardless of theme — represents a video feed placeholder, not themed content */
+  aspect-ratio: 16/9; background: linear-gradient(135deg, #26313D, #0E161E);
+  display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.35);
+  position: relative;
+}
+.live-dot { position: absolute; top: 10px; left: 10px; width: 8px; height: 8px; border-radius: 999px; background: var(--error); animation: pulse 1.4s infinite; }
+.live-text { position: absolute; top: 8px; left: 24px; font-size: 11px; font-weight: 700; color: #fff; letter-spacing: .04em; }
+.offline-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.6); background: rgba(0,0,0,.3); }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+.cam-info { padding: var(--sp-3) var(--sp-4); }
+.cam-name { font-size: 13.5px; font-weight: 600; color: var(--gray-800); }
+.cam-meta { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+.cam-card.offline .cam-meta { color: var(--error); }
