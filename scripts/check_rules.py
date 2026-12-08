@@ -203,7 +203,7 @@ if re.search(r'"u":"index\.html"', pdata):
 for page in SITE_PAGES:
     for blk in BLOCK.findall(page.read_text(encoding="utf-8")):
         if re.search(r">\s*Demo\s*</a>", blk):
-            err("R5", f"{rel(page)}: menu còn mục 'Demo' (showcase thuộc 'Dự án')")
+            err("R5", f"{rel(page)}: menu còn mục 'Demo' (showcase thuộc mục 'Giải pháp')")
 for grp in re.findall(r'"name":\{"vi":"[^"]*","en":"(Entry Flow|Access|Start)"\}', pdata):
     err("R5", f"showcase/playground-data.js: còn nhóm '{grp}' (luồng vào) — bỏ theo quy tắc, chạy lại build_playground.py")
 for t in re.findall(r'"t":(?:"([^"]*)"|\{"vi":"[^"]*","en":"([^"]*)"\})', pdata):

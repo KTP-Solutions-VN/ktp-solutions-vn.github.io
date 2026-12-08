@@ -17,6 +17,7 @@
    KTP.readMore(scope)  → nút "Xem thêm / Thu gọn" cho mọi [data-readmore] trong scope (mặc định cả trang) — chỉ hiện khi chữ
                           thật sự bị cắt (line-clamp / max-height trên mobile) và không có trang chi tiết; tự gọi lúc DOMContentLoaded,
                           gọi lại sau khi vẽ thêm nội dung bằng JS
+   KTP.thumb(src)       → đường dẫn bản -w1200 của ảnh bìa / ảnh chụp (ảnh khác giữ nguyên)
    KTP.srcset(src)      → thuộc tính srcset/sizes trỏ bản -w1200 (scripts/make_thumbs.py) cho ảnh bìa / ảnh chụp prototype, để điện thoại
                           không phải giải mã ảnh 2400px; ảnh khác → rỗng */
 var KTP = (function () {
@@ -47,6 +48,7 @@ var KTP = (function () {
     var w = /-event-\d\.jpg$/.test(src) ? 2000 : /-\d\.jpg$/.test(src) ? 1800 : 2400; // ảnh sự kiện 2000, ảnh chụp màn phụ (<id>-1/-2) 1800, ảnh bìa 2400
     return ' srcset="' + src.replace(/\.jpg$/, '-w1200.jpg') + ' 1200w, ' + src + ' ' + w + 'w" sizes="(max-width: 860px) 100vw, 50vw"';
   }
+  function thumb(src) { return THUMB.test(src) && !/-w1200\.jpg$/.test(src) ? src.replace(/\.jpg$/, '-w1200.jpg') : src; } // bản -w1200 (nếu có)
   var SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var ICON_EXT = SVG + '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
   var ICON_REQ = SVG + '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
@@ -54,12 +56,17 @@ var KTP = (function () {
   function tags(list) {
     return list && list.length ? '<ul class="live-card__tags">' + list.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '';
   }
+  // ảnh bìa + ảnh phụ của thẻ → thuộc tính data-shots (rê chuột vào thẻ thì ảnh tự đổi, initCardShots); 1 ảnh thì rỗng
+  function shots(item, root) {
+    var list = [item.anh].concat((item.anh_phu || []).map(function (a) { return a.anh; }));
+    return list.length > 1 ? ' data-shots="' + esc(list.map(function (s) { return root + s; }).join('|')) + '"' : '';
+  }
   function productCard(p, root) {
     var name = p.ten.split(' — ')[0], host = p.url ? p.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
     var n = 1 + (p.anh_phu ? p.anh_phu.length : 0);
     var img = '<img src="' + root + p.anh + '"' + srcset(root + p.anh) + (p.anh_vi_tri ? ' style="object-position:' + p.anh_vi_tri + '"' : '') + ' alt="" loading="lazy">';
     var media = n > 1
-      ? '<button type="button" class="portfolio-card__img live-card__shots" data-gallery="' + p.id + '" data-root="' + root + '" aria-label="Xem ' + n + ' ảnh chụp ' + esc(name) + '" data-en-aria-label="View ' + n + ' images of ' + esc(name) + '">' +
+      ? '<button type="button" class="portfolio-card__img live-card__shots" data-gallery="' + p.id + '" data-root="' + root + '"' + shots(p, root) + ' aria-label="Xem ' + n + ' ảnh chụp ' + esc(name) + '" data-en-aria-label="View ' + n + ' images of ' + esc(name) + '">' +
         img + '<span class="live-card__count" aria-hidden="true">' + ICON_SHOTS + '<span data-en="' + n + ' images">' + n + ' ảnh</span></span></button>'
       : p.url ? '<a class="portfolio-card__img" href="' + p.url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' + img + '</a>'
       : '<div class="portfolio-card__img">' + img + '</div>';
@@ -78,7 +85,7 @@ var KTP = (function () {
   function prototypeCard(da, root) {
     var detail = root + 'screens/du-an/chi-tiet/index.html?slug=' + da.slug, K = window.KTPCase;
     return '<article class="card portfolio-card has-acts is-hoverable live-card" data-kind="ban-mau">' +
-      '<a class="portfolio-card__img" href="' + detail + '" tabindex="-1" aria-hidden="true"><img src="' + root + da.anh + '"' + srcset(root + da.anh) + ' alt="" loading="lazy"></a>' +
+      '<a class="portfolio-card__img" href="' + detail + '" tabindex="-1" aria-hidden="true"' + shots(da, root) + '><img src="' + root + da.anh + '"' + srcset(root + da.anh) + ' alt="" loading="lazy"></a>' +
       '<div class="portfolio-card__body">' +
       '<div class="case-card__badges"><span class="badge badge-kind" data-en="Prototype">Bản mẫu</span>' + domainBadge(da) + K.badges(da) + '</div>' +
       '<h3 class="h3 portfolio-card__title live-card__title"><a href="' + detail + '"' + en(da.ten_du_an_en) + '>' + da.ten_du_an + '</a></h3>' +
@@ -92,7 +99,7 @@ var KTP = (function () {
     var list = gal.list, s;
     gal.i = (k + list.length) % list.length;
     s = list[gal.i];
-    gal.img.src = window.matchMedia('(max-width: 860px)').matches && THUMB.test(s.src) ? s.src.replace(/\.jpg$/, '-w1200.jpg') : s.src;
+    gal.img.src = window.matchMedia('(max-width: 860px)').matches ? thumb(s.src) : s.src;
     gal.img.alt = s.alt;
     gal.cap.textContent = s.alt;
     gal.num.textContent = (gal.i + 1) + ' / ' + list.length;
@@ -120,9 +127,15 @@ var KTP = (function () {
       if (Math.abs(dx) > 40) galleryShow(gal.i + (dx < 0 ? 1 : -1));
       gal.x = null;
     });
+    // Đóng hộp: mở bằng bàn phím thì trả focus (có viền) về nút ảnh; mở bằng chuột / chạm thì bỏ focus để ảnh không còn viền
+    // (.is-mouse che viền trong lúc trình duyệt tự trả focus, trước khi sự kiện close chạy)
     d.addEventListener('close', function () {
+      var btn = gal.opener;
       document.documentElement.classList.remove('is-dialog-open');
-      if (gal.opener) gal.opener.focus({ preventScroll: true });
+      if (!btn) return;
+      if (btn.classList.contains('is-mouse')) btn.blur();
+      else btn.focus({ preventScroll: true });
+      btn.classList.remove('is-mouse');
     });
   }
   document.addEventListener('click', function (e) {
@@ -133,12 +146,13 @@ var KTP = (function () {
     var isEn = document.documentElement.getAttribute('data-lang') === 'en', root = btn.dataset.root || '';
     if (!gal) galleryBuild();
     gal.opener = btn;
+    btn.classList.toggle('is-mouse', e.detail > 0); // click từ bàn phím (Enter / Space) có detail = 0
     gal.list = [p].concat(p.anh_phu || []).map(function (s) { return { src: root + s.anh, alt: (isEn && s.anh_alt_en) || s.anh_alt }; });
     gal.dlg.setAttribute('aria-label', isEn ? 'Screenshots: ' + p.ten.split(' — ')[0] : 'Ảnh chụp: ' + p.ten.split(' — ')[0]);
     gal.dlg.querySelector('.shot-dialog__prev').setAttribute('aria-label', isEn ? 'Previous image' : 'Ảnh trước');
     gal.dlg.querySelector('.shot-dialog__next').setAttribute('aria-label', isEn ? 'Next image' : 'Ảnh sau');
     gal.dlg.querySelector('.shot-dialog__close').setAttribute('aria-label', isEn ? 'Close' : 'Đóng');
-    galleryShow(0);
+    galleryShow(+btn.dataset.shot || 0); // mở đúng ảnh thẻ đang hiện (ảnh tự đổi khi rê chuột)
     document.documentElement.classList.add('is-dialog-open');
     gal.dlg.showModal();
   });
@@ -182,7 +196,7 @@ var KTP = (function () {
       window.addEventListener('load', recheck);
     }
   }
-  return { en: en, domainIcon: domainIcon, domainBadge: domainBadge, productCard: productCard, prototypeCard: prototypeCard, srcset: srcset, readMore: readMore };
+  return { en: en, domainIcon: domainIcon, domainBadge: domainBadge, productCard: productCard, prototypeCard: prototypeCard, srcset: srcset, thumb: thumb, readMore: readMore };
 })();
 
 /* ---- Case-study helpers (CR-01 / CR-02) — trang chủ, Dự án, Chi tiết dự án, trang dịch vụ Tư vấn. Song ngữ qua data-en.
@@ -444,7 +458,44 @@ var KTPCase = window.KTPCase = (function () {
     });
   }
 
+  /* ---- Thẻ sản phẩm / bản mẫu có nhiều ảnh ([data-shots], KTP.productCard / prototypeCard): rê chuột vào thẻ thì ảnh tự đổi
+     mỗi 3 giây (mờ dần sang ảnh sau), rời chuột thì về ảnh bìa. Chỉ gắn khi có chuột thật; ảnh sau dùng bản -w1200, tải khi rê chuột
+     lần đầu; bộ đếm dừng khi rời thẻ và bỏ qua khi tab ẩn. data-shot = ảnh đang hiện để hộp xem ảnh mở đúng ảnh đó. ---- */
+  function initCardShots() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.live-card [data-shots]').forEach(function (box) {
+      var card = box.closest('.live-card'), urls = box.getAttribute('data-shots').split('|'), imgs = null, cur = 0, timer = null;
+      function show(k) {
+        cur = k;
+        box.dataset.shot = k;
+        imgs.forEach(function (im, j) { if (j) im.classList.toggle('is-on', j === k); });
+      }
+      card.addEventListener('mouseenter', function () {
+        if (!imgs) {
+          var prev = box.querySelector('img');
+          imgs = [prev].concat(urls.slice(1).map(function (u) {
+            var im = document.createElement('img');
+            im.className = 'live-card__alt';
+            im.alt = '';
+            im.decoding = 'async';
+            im.src = KTP.thumb(u);
+            prev.insertAdjacentElement('afterend', im);
+            prev = im;
+            return im;
+          }));
+        }
+        clearInterval(timer);
+        timer = setInterval(function () { if (!document.hidden) show((cur + 1) % imgs.length); }, 3000);
+      });
+      card.addEventListener('mouseleave', function () {
+        clearInterval(timer);
+        if (imgs) show(0);
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initCardShots();
     initAnimationPause();
     initThemeToggle();
     initHeaderScroll();

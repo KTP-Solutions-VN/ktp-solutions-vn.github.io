@@ -40,12 +40,12 @@
   }
 
   /* ---- Lọc theo lĩnh vực: ?linh-vuc= → trang lĩnh vực (H1, title, meta theo lĩnh vực; ẩn phần giới thiệu chung) ---- */
-  var LV = { hospitality: ['Phần mềm quản lý khách sạn, resort, villa — dự án & demo', 'Hotel, resort & villa management software — projects & demos'],
-             industrial: ['Phần mềm CRM doanh nghiệp B2B, công nghiệp — dự án & demo', 'B2B & industrial CRM software — projects & demos'],
-             healthcare: ['Phần mềm y tế: bán hàng bệnh viện, phòng khám, POS nhà thuốc — dự án & demo', 'Healthcare software: hospital e-commerce, pharmacy POS — projects & demos'],
-             logistics: ['Phần mềm quản lý đội xe, vận tải hàng hoá — dự án & demo', 'Fleet & road freight management software — projects & demos'],
-             fintech: ['Ứng dụng thanh toán & kiosk trải nghiệm tài chính — dự án & demo', 'Payment apps & financial experience kiosks — projects & demos'],
-             environment: ['Phần mềm quan trắc môi trường: khí thải, nước thải — dự án & demo', 'Environmental monitoring software: emissions & wastewater — projects & demos'] };
+  var LV = { hospitality: ['Phần mềm quản lý khách sạn, resort, villa — giải pháp & demo', 'Hotel, resort & villa management software — solutions & demos'],
+             industrial: ['Phần mềm CRM doanh nghiệp B2B, công nghiệp — giải pháp & demo', 'B2B & industrial CRM software — solutions & demos'],
+             healthcare: ['Phần mềm y tế: bán hàng bệnh viện, phòng khám, POS nhà thuốc — giải pháp & demo', 'Healthcare software: hospital e-commerce, pharmacy POS — solutions & demos'],
+             logistics: ['Phần mềm quản lý đội xe, vận tải hàng hoá — giải pháp & demo', 'Fleet & road freight management software — solutions & demos'],
+             fintech: ['Ứng dụng thanh toán & kiosk trải nghiệm tài chính — giải pháp & demo', 'Payment apps & financial experience kiosks — solutions & demos'],
+             environment: ['Phần mềm quan trắc môi trường: khí thải, nước thải — giải pháp & demo', 'Environmental monitoring software: emissions & wastewater — solutions & demos'] };
   var readLv = function () { var v = new URLSearchParams(location.search).get('linh-vuc'); return LV[v] ? v : ''; };
   var h1 = document.getElementById('pf-h1');
   var meta = document.querySelector('meta[name="description"]');
@@ -124,7 +124,7 @@
       return '<a class="pf-svc reveal" href="../dich-vu/' + s.slug + '/index.html" style="transition-delay:' + (i * 0.08) + 's">' +
         '<div class="pf-svc__num">' + pad(i + 1) + '</div>' +
         '<div><div class="pf-svc__name"' + en(s.ten_en) + '>' + s.ten + '</div><p class="pf-svc__desc"' + en(s.mo_ta_ngan_en) + '>' + s.mo_ta_ngan + '</p></div>' +
-        '<div class="pf-svc__side">' + (n ? '<span class="pf-svc__count" data-en="' + n + (n > 1 ? ' projects' : ' project') + '">' + n + ' dự án</span>' : '') +
+        '<div class="pf-svc__side">' + (n ? '<span class="pf-svc__count" data-en="' + n + (n > 1 ? ' solutions' : ' solution') + '">' + n + ' giải pháp</span>' : '') +
         '<span class="pf-svc__arrow">' + ARROW + '</span></div></a>';
     }).join('');
   }
@@ -143,7 +143,7 @@
         '<p class="pf-tcard__desc"' + en(d.tom_tat_en) + '>' + d.tom_tat + '</p>' +
         chips(d) +
         '<div class="pf-tcard__actions">' +
-          '<a class="pf-tcard__more" href="' + detail(d) + '" aria-label="' + esc(d.ten_du_an) + '"><span data-en="View project">Xem dự án</span> ' + ARROW + '</a>' +
+          '<a class="pf-tcard__more" href="' + detail(d) + '" aria-label="' + esc(d.ten_du_an) + '"><span data-en="View solution">Xem giải pháp</span> ' + ARROW + '</a>' +
           K.demo(d, ROOT, 'pf-pill') +
         '</div>' +
       '</div></article>';
@@ -157,7 +157,7 @@
       return '<section class="pf-group" data-linh-vuc="' + slug + '" aria-labelledby="pf-g-' + slug + '">' +
         '<header class="pf-group__head reveal">' +
           '<span class="pf-group__icon">' + KTP.domainIcon(slug) + '</span>' +
-          '<span class="pf-group__count" data-en="' + n + (n > 1 ? ' projects' : ' project') + '">' + n + ' dự án</span>' +
+          '<span class="pf-group__count" data-en="' + n + (n > 1 ? ' solutions' : ' solution') + '">' + n + ' giải pháp</span>' +
           '<h3 class="pf-group__title" id="pf-g-' + slug + '"' + en(name.getAttribute('data-en')) + '>' + name.innerHTML + '</h3>' +
           (h ? '<p class="pf-group__desc"' + en(h.getAttribute('data-en')) + '>' + h.innerHTML + '</p>' : '') +
           '<a class="pf-group__link" href="?linh-vuc=' + slug + '"><span data-en="Industry page">Trang lĩnh vực</span> ' + ARROW + '</a>' +
@@ -167,7 +167,7 @@
     }).join('');
   }
   function renderProjects() {
-    setText(count, list.length + ' dự án tiêu biểu', list.length + ' featured projects');
+    setText(count, list.length + ' giải pháp tiêu biểu', list.length + ' featured solutions');
     if (groupsEl) groupsEl.querySelectorAll('.pf-group').forEach(function (g) { g.hidden = !!lv && g.getAttribute('data-linh-vuc') !== lv; });
   }
 

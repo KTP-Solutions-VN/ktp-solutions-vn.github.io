@@ -369,8 +369,8 @@
     var doms = [];
     DATA_DU_AN.forEach(function (d) { if (!doms.some(function (x) { return x.linh_vuc === d.linh_vuc; })) doms.push(d); });
     icons.innerHTML = doms.map(function (d) { return '<div class="avatar">' + KTP.domainIcon(d.linh_vuc) + '</div>'; }).join('');
-    count.textContent = n + ' dự án bấm thử được';
-    count.setAttribute('data-en', n + ' projects you can click through');
+    count.textContent = n + ' giải pháp bấm thử được';
+    count.setAttribute('data-en', n + ' solutions you can click through');
     text.textContent = doms.map(function (d) { return d.nganh; }).join(' · ') + ' · từ 2023';
     text.setAttribute('data-en', doms.map(function (d) { return d.nganh_en || d.nganh; }).join(' · ').replace(/&/g, '&amp;') + ' · since 2023');
   }

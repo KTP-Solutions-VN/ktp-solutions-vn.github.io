@@ -40,7 +40,7 @@
     '<section class="pd-hero"><div class="container">' +
       '<div class="breadcrumb">' +
         '<a href="../../../index.html" data-en="Home">Trang chủ</a><span class="sep">/</span>' +
-        '<a href="../index.html" data-en="Projects">Dự án</a><span class="sep">/</span><span' + en(da.ten_du_an_en) + '>' + da.ten_du_an + '</span>' +
+        '<a href="../index.html" data-en="Solutions">Giải pháp</a><span class="sep">/</span><span' + en(da.ten_du_an_en) + '>' + da.ten_du_an + '</span>' +
       '</div>' +
       '<div class="case-card__badges pd-hero__badges pf-fade" style="--d:0s">' + KTP.domainBadge(da) + K.badges(da) + '</div>' +
       '<h1 class="pd-title pf-fade" style="--d:.1s; --y:30px"' + en(da.ten_du_an_en) + '>' + da.ten_du_an + '</h1>' +
@@ -147,7 +147,7 @@
   var prv = DATA_DU_AN[(idx - 1 + DATA_DU_AN.length) % DATA_DU_AN.length];
   var next = DATA_DU_AN.length > 1 ? (
     '<section class="pd-next"><div class="container">' +
-      '<span class="pf-eyebrow" style="text-align:left;" data-en="Next project">Dự án tiếp theo</span>' +
+      '<span class="pf-eyebrow" style="text-align:left;" data-en="Next solution">Giải pháp tiếp theo</span>' +
       '<a class="pd-next__link" href="index.html?slug=' + nxt.slug + '">' +
         '<span class="pd-next__title"' + en(nxt.ten_du_an_en) + '>' + nxt.ten_du_an + '</span>' +
         '<span class="pd-next__thumb" aria-hidden="true"><img src="' + url(nxt.anh) + '"' + KTP.srcset(url(nxt.anh)) + ' alt="" loading="lazy"></span>' +
@@ -155,7 +155,7 @@
       '</a>' +
       '<div class="pd-next__foot">' +
         '<a href="index.html?slug=' + prv.slug + '">← <span' + en(prv.ten_du_an_en) + '>' + prv.ten_du_an + '</span></a>' +
-        '<a href="../index.html" data-en="View all projects">Xem tất cả dự án</a>' +
+        '<a href="../index.html" data-en="View all solutions">Xem tất cả giải pháp</a>' +
       '</div>' +
     '</div></section>'
   ) : '';

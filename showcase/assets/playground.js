@@ -20,18 +20,18 @@
 
   const T = {
     vi: {screensN: n => `${n} màn hình`, groupsN: n => `${n} phân hệ`, search: "Tìm màn hình…  ( / )",
-      full: "Xem toàn màn hình (tab mới)", collapse: "Thu gọn danh sách màn", nextLabel: "Màn sau", screens: "Ẩn / hiện danh sách màn", collapseAll: "Thu gọn tất cả", expandAll: "Mở tất cả", back: "Tất cả dự án", prev: "Màn trước (←)", next: "Màn sau (→)", desktop: "Desktop 1440px", tablet: "Tablet 1024px",
+      full: "Xem toàn màn hình (tab mới)", collapse: "Thu gọn danh sách màn", nextLabel: "Màn sau", screens: "Ẩn / hiện danh sách màn", collapseAll: "Thu gọn tất cả", expandAll: "Mở tất cả", back: "Tất cả giải pháp", prev: "Màn trước (←)", next: "Màn sau (→)", desktop: "Desktop 1440px", tablet: "Tablet 1024px",
       mobile: "Mobile 390px", reload: "Tải lại", copy: "Sao chép link màn này", copied: "Đã sao chép link",
-      empty: "Không có màn nào khớp", projects: "Dự án",
+      empty: "Không có màn nào khớp", projects: "Giải pháp",
       tryN: n => `Bấm thử ${n} màn hình ngay trên trình duyệt.`, demo: "Demo",
-      exit: "Thoát, về trang Dự án", deskNote: "Vui lòng xem trên máy tính để có trải nghiệm tốt nhất",
+      exit: "Thoát, về trang Giải pháp", deskNote: "Vui lòng xem trên máy tính để có trải nghiệm tốt nhất",
       deskNoteSub: "Bản mẫu này được thiết kế cho màn hình máy tính.", deskAnyway: "Vẫn xem bản thu nhỏ"},
     en: {screensN: n => `${n} screens`, groupsN: n => `${n} modules`, search: "Search screens…  ( / )",
-      full: "Full screen (new tab)", collapse: "Collapse the screen list", nextLabel: "Next", screens: "Show / hide the screen list", collapseAll: "Collapse all", expandAll: "Expand all", back: "All projects", prev: "Previous screen (←)", next: "Next screen (→)", desktop: "Desktop 1440px", tablet: "Tablet 1024px",
+      full: "Full screen (new tab)", collapse: "Collapse the screen list", nextLabel: "Next", screens: "Show / hide the screen list", collapseAll: "Collapse all", expandAll: "Expand all", back: "All solutions", prev: "Previous screen (←)", next: "Next screen (→)", desktop: "Desktop 1440px", tablet: "Tablet 1024px",
       mobile: "Mobile 390px", reload: "Reload", copy: "Copy link to this screen", copied: "Link copied",
-      empty: "No matching screens", projects: "Projects",
+      empty: "No matching screens", projects: "Solutions",
       tryN: n => `Try ${n} screens right in your browser.`, demo: "Demo",
-      exit: "Exit to Projects", deskNote: "Please view on a desktop for the best experience",
+      exit: "Exit to Solutions", deskNote: "Please view on a desktop for the best experience",
       deskNoteSub: "This prototype is designed for desktop screens.", deskAnyway: "View scaled-down version anyway"},
   };
   let lang = store.get("ktp_lang", "vi") === "en" ? "en" : "vi";

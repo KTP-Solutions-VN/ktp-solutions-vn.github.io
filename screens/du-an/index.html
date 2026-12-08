@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <script>try{if(localStorage.getItem("ktp_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dự án phần mềm: quản lý khách sạn, CRM, y tế, vận tải — KTP Solutions</title>
-<meta name="description" content="Dự án phần mềm KTP Solutions đã xây dựng: phần mềm quản lý khách sạn, resort, villa (PMS, Channel Manager), CRM doanh nghiệp B2B, website bán hàng y tế, POS nhà thuốc và phần mềm quản lý đội xe vận tải. Mỗi dự án có playground bản mẫu bấm thử được.">
+<title>Giải pháp phần mềm: quản lý khách sạn, CRM, y tế, vận tải — KTP Solutions</title>
+<meta name="description" content="Giải pháp phần mềm KTP Solutions đã xây dựng: phần mềm quản lý khách sạn, resort, villa (PMS, Channel Manager), CRM doanh nghiệp B2B, website bán hàng y tế, POS nhà thuốc và phần mềm quản lý đội xe vận tải. Mỗi giải pháp có playground bản mẫu bấm thử được.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dự án phần mềm: quản lý khách sạn, CRM, y tế, vận tải — KTP Solutions">
-<meta property="og:description" content="Phần mềm quản lý khách sạn, CRM B2B, phần mềm y tế, quản lý đội xe: bấm thử playground bản mẫu của từng dự án.">
+<meta property="og:title" content="Giải pháp phần mềm: quản lý khách sạn, CRM, y tế, vận tải — KTP Solutions">
+<meta property="og:description" content="Phần mềm quản lý khách sạn, CRM B2B, phần mềm y tế, quản lý đội xe: bấm thử playground bản mẫu của từng giải pháp.">
 <meta property="og:image" content="../../assets/img/ktp-logo.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/img/ktp-logo.svg" type="image/svg+xml">
@@ -24,7 +24,7 @@
       <a href="../../index.html" data-en="Home">Trang chủ</a>
       <a href="../dich-vu/index.html" data-en="Services">Dịch vụ</a>
       <a href="../san-pham/index.html" data-en="Products">Sản phẩm</a>
-      <a href="../du-an/index.html" class="is-active" data-en="Projects">Dự án</a>
+      <a href="../du-an/index.html" class="is-active" data-en="Solutions">Giải pháp</a>
       <a href="../blog/index.html" data-en="Blog">Blog</a>
       <a href="../ve-chung-toi/index.html" data-en="About us">Về chúng tôi</a>
     </nav>
@@ -41,7 +41,7 @@
   <a href="../../index.html" data-en="Home">Trang chủ</a>
   <a href="../dich-vu/index.html" data-en="Services">Dịch vụ</a>
   <a href="../san-pham/index.html" data-en="Products">Sản phẩm</a>
-  <a href="../du-an/index.html" data-en="Projects">Dự án</a>
+  <a href="../du-an/index.html" data-en="Solutions">Giải pháp</a>
   <a href="../blog/index.html" data-en="Blog">Blog</a>
   <a href="../ve-chung-toi/index.html" data-en="About us">Về chúng tôi</a>
   <a href="../lien-he/index.html" data-en="Contact">Liên hệ</a>
@@ -58,7 +58,7 @@
   <!-- ① HERO -->
   <section class="pf-hero">
     <div class="pf-hero__top">
-      <h1 class="pf-eyebrow pf-hero__h1 pf-fade" id="pf-h1" style="--d:0s" data-en="Software projects you can try right now">Dự án phần mềm, bấm thử được ngay</h1>
+      <h1 class="pf-eyebrow pf-hero__h1 pf-fade" id="pf-h1" style="--d:0s" data-en="Software solutions you can try right now">Giải pháp phần mềm, bấm thử được ngay</h1>
       <div class="pf-hero__headwrap" aria-hidden="true">
         <div class="pf-giant pf-hero__title pf-fade" style="--d:.15s; --y:40px">Our work</div>
       </div>
@@ -76,7 +76,7 @@
   </section>
 
   <!-- ② MARQUEE theo cuộn: ảnh bìa + ảnh chụp màn hình của mọi dự án -->
-  <section class="pf-marquee" id="pf-marquee" aria-label="Hình ảnh các dự án">
+  <section class="pf-marquee" id="pf-marquee" aria-label="Hình ảnh các giải pháp">
     <div class="pf-marquee__row"><div class="pf-marquee__track" id="pf-row-1"></div></div>
     <div class="pf-marquee__row"><div class="pf-marquee__track" id="pf-row-2"></div></div>
   </section>
@@ -118,9 +118,9 @@
   <!-- ⑤ PROJECTS — chip lọc lĩnh vực (render sẵn bởi showcase/_tools/build_playground.py) + lưới dự án nhóm theo lĩnh vực (script.js) -->
   <section class="pf-projects" id="du-an-list">
     <div class="pf-projects__head reveal">
-      <span class="pf-eyebrow" id="pf-projects-count" aria-live="polite" data-en="Featured projects">Dự án tiêu biểu</span>
-      <h2 class="pf-giant pf-giant--section">Projects</h2>
-      <p class="body-lg pf-projects__intro" data-en="Hotel &amp; resort management, B2B CRM, healthcare and fleet management software we have built, grouped by industry. Every project comes with a sample playground you can click through; client names have been replaced for confidentiality.">Phần mềm quản lý khách sạn, resort, CRM doanh nghiệp B2B, phần mềm y tế và quản lý đội xe KTP đã xây dựng, xếp theo lĩnh vực. Mỗi dự án có playground bản mẫu bấm thử được, tên khách hàng đã thay để bảo mật.</p>
+      <span class="pf-eyebrow" id="pf-projects-count" aria-live="polite" data-en="Featured solutions">Giải pháp tiêu biểu</span>
+      <h2 class="pf-giant pf-giant--section">Solutions</h2>
+      <p class="body-lg pf-projects__intro" data-en="Hotel &amp; resort management, B2B CRM, healthcare and fleet management software we have built, grouped by industry. Every solution comes with a sample playground you can click through; client names have been replaced for confidentiality.">Phần mềm quản lý khách sạn, resort, CRM doanh nghiệp B2B, phần mềm y tế và quản lý đội xe KTP đã xây dựng, xếp theo lĩnh vực. Mỗi giải pháp có playground bản mẫu bấm thử được, tên khách hàng đã thay để bảo mật.</p>
       <nav class="du-an-chips" id="du-an-chips" aria-label="Lĩnh vực"><!--pre:chips--><a class="du-an-chip is-active" href="./" data-linh-vuc=""><span data-en="All">Tất cả</span></a><a class="du-an-chip" href="?linh-vuc=hospitality" data-linh-vuc="hospitality"><svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20V6"/><path d="M2 13h20v7"/><path d="M22 13v-1a3 3 0 0 0-3-3h-8v4"/><circle cx="6.5" cy="10" r="2"/></svg><span data-en="Hospitality">Khách sạn &amp; Resort</span></a><a class="du-an-chip" href="?linh-vuc=industrial" data-linh-vuc="industrial"><svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V10l5 3v-3l5 3V5h4v15"/><path d="M8 17h1M12 17h1"/></svg><span data-en="Industrial / B2B">Công nghiệp / B2B</span></a><a class="du-an-chip" href="?linh-vuc=healthcare" data-linh-vuc="healthcare"><svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 4.6a5.4 5.4 0 0 0-7.6 0L12 5.4l-.8-.8a5.4 5.4 0 0 0-7.6 7.6L12 20.6l8.4-8.4a5.4 5.4 0 0 0 0-7.6z"/><path d="M3.5 12h4l1.5-2.5 3 5 1.5-2.5h7"/></svg><span data-en="Healthcare">Y tế</span></a><a class="du-an-chip" href="?linh-vuc=logistics" data-linh-vuc="logistics"><svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span data-en="Transport &amp; Logistics">Vận tải &amp; Logistics</span></a><a class="du-an-chip" href="?linh-vuc=environment" data-linh-vuc="environment"><svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><span data-en="Environment &amp; Monitoring">Môi trường &amp; Quan trắc</span></a><a class="du-an-chip" href="?linh-vuc=fintech" data-linh-vuc="fintech"><svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M2 10h20"/><path d="M6 15h4"/></svg><span data-en="Finance &amp; Payments">Tài chính &amp; Thanh toán</span></a><!--/pre:chips--></nav>
     </div>
     <div class="pf-groups" id="pf-groups"></div>
@@ -152,7 +152,7 @@
         <ul>
           <li><a href="../ve-chung-toi/index.html" data-en="About us">Về chúng tôi</a></li>
           <li><a href="../san-pham/index.html" data-en="Products">Sản phẩm</a></li>
-          <li><a href="../du-an/index.html" data-en="Projects">Dự án</a></li>
+          <li><a href="../du-an/index.html" data-en="Solutions">Giải pháp</a></li>
           <li><a href="../blog/index.html" data-en="Blog">Blog</a></li>
           <li><a href="../lien-he/index.html" data-en="Contact">Liên hệ</a></li>
         </ul>
