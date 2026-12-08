@@ -127,20 +127,25 @@
     }
   }
 
-  /* Giải pháp đã cung cấp cho khách hàng (#giai-phap): gộp Sản phẩm của chúng tôi (DATA_SAN_PHAM) và prototype có playground (DATA_DU_AN,
-     dự án nổi bật trước) thành 1 lưới thẻ nhỏ, xen kẽ sản phẩm / bản mẫu. Dựng 1 lần trước DOMContentLoaded (global.js áp ngôn ngữ);
-     badge lọc theo loại chỉ ẩn / hiện thẻ. Màn rộng hiện SOL_LIMIT thẻ đầu + nút "Xem thêm"; ≤640px là dải vuốt ngang nên hiện đủ (CSS). */
+  /* Giải pháp đã cung cấp cho khách hàng (#giai-phap): gộp Sản phẩm của chúng tôi (DATA_SAN_PHAM) và giải pháp — prototype có playground
+     (DATA_DU_AN, nổi bật trước) + hệ thống đang chạy của khách (DATA_GIAI_PHAP) — thành 1 lưới thẻ nhỏ, xen kẽ sản phẩm / giải pháp.
+     Dựng 1 lần trước DOMContentLoaded (global.js áp ngôn ngữ); badge lọc theo loại chỉ ẩn / hiện thẻ. Màn rộng hiện SOL_LIMIT thẻ đầu
+     + nút "Xem thêm"; ≤640px là dải vuốt ngang nên hiện đủ (CSS). Hai ô cuối khối dẫn sang trang Sản phẩm / Giải pháp, kèm số lượng. */
   var SOL_LIMIT = 6;
   function renderSolutions() {
     var grid = document.getElementById('solutions-grid');
     if (!grid) return;
-    var prods = typeof DATA_SAN_PHAM === 'undefined' ? [] : DATA_SAN_PHAM;
+    var prods = (typeof DATA_SAN_PHAM === 'undefined' ? [] : DATA_SAN_PHAM).map(function (p) { return KTP.productCard(p, ''); });
     var protos = typeof DATA_DU_AN === 'undefined' ? [] : DATA_DU_AN.filter(function (d) { return d.playground; });
-    protos = protos.filter(function (d) { return d.noi_bat; }).concat(protos.filter(function (d) { return !d.noi_bat; }));
+    var card = function (d) { return KTP.prototypeCard(d, ''); };
+    // giải pháp: prototype nổi bật → hệ thống đang chạy của khách → các prototype còn lại
+    var sols = protos.filter(function (d) { return d.noi_bat; }).map(card)
+      .concat((typeof DATA_GIAI_PHAP === 'undefined' ? [] : DATA_GIAI_PHAP).map(function (p) { return KTP.solutionCard(p, ''); }))
+      .concat(protos.filter(function (d) { return !d.noi_bat; }).map(card));
     var html = [];
-    for (var i = 0; i < Math.max(prods.length, protos.length); i++) {
-      if (prods[i]) html.push(KTP.productCard(prods[i], ''));
-      if (protos[i]) html.push(KTP.prototypeCard(protos[i], ''));
+    for (var i = 0; i < Math.max(prods.length, sols.length); i++) {
+      if (prods[i]) html.push(prods[i]);
+      if (sols[i]) html.push(sols[i]);
     }
     grid.innerHTML = html.join('');
 
@@ -149,6 +154,7 @@
     var more = document.getElementById('solutions-more');
     var count = function (kind) { return cards.filter(function (c) { return !kind || c.dataset.kind === kind; }).length; };
     chips.forEach(function (b) { b.querySelector('.kind-chip__n').textContent = count(b.dataset.kind); });
+    document.querySelectorAll('.sol-link__n[data-count]').forEach(function (el) { el.textContent = count(el.dataset.count); });
 
     var cur = '';
     function show(kind, all) {

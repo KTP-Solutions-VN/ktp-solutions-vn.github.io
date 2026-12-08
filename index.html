@@ -292,23 +292,31 @@
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,64 C240,120 480,0 720,32 C960,64 1200,120 1440,64 L1440,0 L0,0 Z" fill="var(--surface)"/></svg>
     </div>
     <div class="container">
-      <!-- Giải pháp đã cung cấp: gộp Sản phẩm của chúng tôi (DATA_SAN_PHAM) + prototype (DATA_DU_AN), lọc theo loại (script.js renderSolutions) -->
+      <!-- Giải pháp đã cung cấp: gộp Sản phẩm của chúng tôi (DATA_SAN_PHAM) + giải pháp (DATA_GIAI_PHAP đang chạy + prototype DATA_DU_AN), lọc theo loại (script.js renderSolutions) -->
       <div class="section-header reveal" id="giai-phap">
         <span class="caption" data-en="Products &amp; solutions">Sản phẩm &amp; giải pháp</span>
         <h2 data-en="Solutions we have delivered to our clients">Giải pháp đã cung cấp cho khách hàng</h2>
-        <p class="body-lg" data-en="Software KTP has built that is running live, alongside sample playgrounds of the projects we have delivered: hotel &amp; resort management, B2B CRM, healthcare, fleet management and more.">Phần mềm KTP đã xây dựng đang vận hành thật, cùng playground bản mẫu của các dự án đã làm: quản lý khách sạn, resort, CRM doanh nghiệp B2B, y tế, quản lý đội xe và nhiều lĩnh vực khác.</p>
+        <p class="body-lg" data-en="KTP&#39;s own products, and the solutions we have built for clients: systems running live and sample playgrounds you can click through, from hotel &amp; resort management and B2B CRM to healthcare, fleet management and more.">Sản phẩm của chính KTP và các giải pháp đã làm cho khách hàng: hệ thống đang vận hành thật và playground bản mẫu bấm thử được, từ quản lý khách sạn, resort, CRM doanh nghiệp B2B đến y tế, quản lý đội xe và nhiều lĩnh vực khác.</p>
       </div>
       <div class="kind-filter reveal" id="solutions-filter" role="group" aria-label="Lọc theo loại" data-en-aria-label="Filter by type">
         <button type="button" class="kind-chip is-active" data-kind="" aria-pressed="true"><span data-en="All">Tất cả</span><span class="kind-chip__n"></span></button>
         <button type="button" class="kind-chip" data-kind="san-pham" aria-pressed="false"><span data-en="Our products">Sản phẩm của chúng tôi</span><span class="kind-chip__n"></span></button>
-        <button type="button" class="kind-chip" data-kind="ban-mau" aria-pressed="false"><span data-en="Sample playgrounds">Playground bản mẫu</span><span class="kind-chip__n"></span></button>
+        <button type="button" class="kind-chip" data-kind="giai-phap" aria-pressed="false"><span data-en="Solutions">Giải pháp</span><span class="kind-chip__n"></span></button>
       </div>
       <div class="grid-3 reveal" id="solutions-grid"></div>
       <div class="solutions-foot">
-        <button type="button" class="btn btn-outline" id="solutions-more" hidden><span data-en="Show more">Xem thêm</span> <span class="solutions-more__n"></span></button>
+        <button type="button" class="btn btn-outline solutions-more" id="solutions-more" hidden><span data-en="Show more">Xem thêm</span> <span class="solutions-more__n"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="solutions-links">
-          <a href="screens/san-pham/index.html"><span data-en="All our products">Tất cả sản phẩm</span> →</a>
-          <a href="screens/du-an/index.html"><span data-en="All solutions">Tất cả giải pháp</span> →</a>
+          <a class="sol-link" href="screens/san-pham/index.html">
+            <span class="sol-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="sol-link__text"><strong data-en="All our products">Tất cả sản phẩm</strong><span class="sol-link__sub"><span class="sol-link__n" data-count="san-pham"></span> <span data-en="products built and run by KTP">sản phẩm do KTP tự phát triển</span></span></span>
+            <svg class="sol-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="sol-link sol-link--solutions" href="screens/du-an/index.html">
+            <span class="sol-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+            <span class="sol-link__text"><strong data-en="All solutions">Tất cả giải pháp</strong><span class="sol-link__sub"><span class="sol-link__n" data-count="giai-phap"></span> <span data-en="solutions delivered to clients">giải pháp đã làm cho khách hàng</span></span></span>
+            <svg class="sol-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
         </div>
       </div>
 
@@ -453,6 +461,7 @@
 <script src="assets/data/dich-vu.js"></script>
 <script src="assets/data/du-an.js"></script>
 <script src="assets/data/san-pham.js"></script>
+<script src="assets/data/giai-phap.js"></script>
 <script src="assets/data/bai-viet.js"></script>
 <script src="assets/data/testimonial.js"></script>
 <script src="assets/js/global.js"></script>

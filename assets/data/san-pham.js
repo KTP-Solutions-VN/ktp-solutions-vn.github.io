@@ -1,15 +1,14 @@
 /*
- * Entity: Sản phẩm của chúng tôi (phần mềm thật KTP đã xây dựng và đang vận hành — khác DATA_DU_AN là prototype white-label có playground)
+ * Entity: Sản phẩm của chúng tôi (phần mềm của chính KTP, đang vận hành — khác DATA_GIAI_PHAP / DATA_DU_AN là giải pháp làm cho khách)
  * Trường: id, ten (tên sản phẩm — mô tả ngắn; phần trước " — " là tên ngắn, điền sẵn vào form Liên hệ khi bấm "Yêu cầu demo"),
- *         url (tuỳ chọn: website đang chạy; không có thì thẻ chỉ có nút Yêu cầu demo), linh_vuc (slug icon: sports / environment / ecommerce /
- *         payments / cloud / media / industrial, xem KTP.domainIcon), nganh (nhãn lĩnh vực), anh (ảnh chụp 1440×900 @2x, lưu JPEG rộng 2400,
+ *         url (tuỳ chọn: website đang chạy; không có thì thẻ chỉ có nút Yêu cầu demo), linh_vuc (slug icon: sports / cloud / media / industrial,
+ *         xem KTP.domainIcon), nganh (nhãn lĩnh vực), anh (ảnh chụp 1440×900 @2x, lưu JPEG rộng 2400,
  *         đường dẫn tính từ gốc website), anh_vi_tri (tuỳ chọn, object-position cho ảnh không cùng tỉ lệ khung thẻ, VD "50% 62%"), anh_alt,
  *         anh_phu (tuỳ chọn: ảnh chụp thêm {anh, anh_alt, anh_alt_en}, ảnh <id>-1.jpg / -2.jpg rộng 1800 — có thì bấm ảnh thẻ mở hộp xem ảnh),
  *         mo_ta (1-2 câu: sản phẩm làm gì, chỉ những gì sản phẩm có thật), mang (string[] — chip hạng mục, tiếng Anh dùng chung 2 ngôn ngữ).
  * Song ngữ: mọi trường chữ có bản _en (ten_en, nganh_en, anh_alt_en, mo_ta_en, anh_phu[].anh_alt_en).
  * Dùng ở: trang Sản phẩm (screens/san-pham/, menu "Sản phẩm") và khối "Giải pháp đã cung cấp cho khách hàng" ở trang chủ (#giai-phap, gộp cùng
  *         prototype DATA_DU_AN), render bằng KTP.productCard(p, root) trong assets/js/global.js. Ảnh ở assets/img/san-pham/ (+ bản -w1200).
- * Nội dung VITOOL lấy từ bản stage của VITOOL, link trỏ về vitool.com.vn.
  */
 const DATA_SAN_PHAM = [
   {
@@ -82,57 +81,5 @@ const DATA_SAN_PHAM = [
     mo_ta: "Nền tảng kết nối cộng đồng Pickleball Việt Nam: đặt sân online, tìm bạn chơi cùng trình độ, bảng xếp hạng người chơi, giải đấu và câu lạc bộ, với tài khoản riêng cho người chơi, huấn luyện viên, chủ sân và ban tổ chức giải.",
     mo_ta_en: "A platform for Vietnam's Pickleball community: online court booking, finding partners at the same level, player rankings, tournaments and clubs, with dedicated accounts for players, coaches, court owners and tournament organizers.",
     mang: ["Web platform", "Court booking", "Matchmaking", "Tournaments", "Rankings"]
-  },
-  {
-    id: "envilink",
-    ten: "ENVILINK — website giải pháp giám sát môi trường",
-    ten_en: "ENVILINK — environmental monitoring solutions website",
-    url: "https://envilink.vn/",
-    linh_vuc: "environment",
-    nganh: "Môi trường & Công nghiệp",
-    nganh_en: "Environment & Industrial",
-    anh: "assets/img/san-pham/envilink.jpg",
-    anh_alt: "Trang chủ ENVILINK: giải pháp giám sát môi trường",
-    anh_alt_en: "ENVILINK home page: environmental monitoring solutions",
-    mo_ta: "Website song ngữ Việt – Anh cho đơn vị cung cấp thiết bị phân tích, đo lường và giám sát môi trường: giới thiệu dịch vụ và giải pháp, danh mục sản phẩm theo nhóm thiết bị, dự án tiêu biểu, tin tức, giỏ hàng và chính sách bán hàng.",
-    mo_ta_en: "A bilingual Vietnamese–English website for a supplier of environmental analysis, measurement and monitoring equipment: services and solutions, a product catalogue by equipment group, featured projects, news, a shopping cart and sales policies.",
-    mang: ["Corporate website", "Bilingual VI/EN", "Product catalogue", "E-commerce"]
-  },
-  {
-    id: "vitool",
-    ten: "VITOOL — thương mại điện tử thiết bị công nghiệp",
-    ten_en: "VITOOL — industrial equipment e-commerce",
-    url: "https://vitool.com.vn/",
-    linh_vuc: "ecommerce",
-    nganh: "Thương mại điện tử B2B",
-    nganh_en: "B2B e-commerce",
-    anh: "assets/img/san-pham/vitool.jpg",
-    anh_alt: "Trang chủ VITOOL: danh mục thiết bị và công cụ công nghiệp",
-    anh_alt_en: "VITOOL home page: industrial equipment and tools catalogue",
-    mo_ta: "Website thương mại điện tử cho nhà phân phối thiết bị và công cụ công nghiệp: danh mục sản phẩm nhiều tầng (quan trắc, đo kiểm, phân tích nước – khí, điện & tự động hoá…), tìm kiếm theo nhãn hàng và sản phẩm, deal giá tốt, combo tiết kiệm, gợi ý sản phẩm, tin tức kỹ thuật và giỏ hàng.",
-    mo_ta_en: "An e-commerce website for an industrial equipment and tools distributor: a multi-level product catalogue (monitoring, test & measurement, water and gas analysis, electrical & automation…), search by brand and product, deals, money-saving bundles, product suggestions, technical articles and a shopping cart.",
-    mang: ["E-commerce", "Product catalogue", "Brand search", "Deals & bundles", "Tech blog"]
-  },
-  {
-    id: "visa-booth",
-    ten: "Visa Payments in Motion — kiosk trải nghiệm chuyển tiền tại sự kiện",
-    ten_en: "Visa Payments in Motion — money-movement experience kiosk for events",
-    url: "https://vd-booth-demo.vercel.app/",
-    linh_vuc: "payments",
-    nganh: "Thanh toán & Sự kiện",
-    nganh_en: "Payments & Events",
-    anh: "assets/img/san-pham/visa-booth-cover.jpg",
-    anh_vi_tri: "50% 62%", // ảnh dọc trong khung ngang: lấy nét vào gian hàng, cắt bớt trần / sàn
-    anh_alt: "Gian hàng Visa tại sự kiện Payments in Motion – Money Movement Edition, TP. Hồ Chí Minh, màn hình kiosk cảm ứng đặt giữa vách",
-    anh_alt_en: "Visa booth at Payments in Motion – Money Movement Edition, Ho Chi Minh City, with the touch kiosk screen set into the wall",
-    anh_phu: [
-      { anh: "assets/img/san-pham/visa-booth.jpg", anh_alt: "Màn hình chờ của kiosk: Payments in Motion – Money Movement Edition, chạm để bắt đầu", anh_alt_en: "The kiosk's attract screen: Payments in Motion – Money Movement Edition, touch to start" },
-      { anh: "assets/img/san-pham/visa-booth-event-1.jpg", anh_alt: "Gian hàng Visa tại sự kiện: màn hình kiosk đặt trong vách xanh Payments in Motion", anh_alt_en: "Visa's booth at the event: the kiosk screen set into the blue Payments in Motion wall" },
-      { anh: "assets/img/san-pham/visa-booth-event-2.jpg", anh_alt: "Toàn cảnh khu sự kiện với gian hàng Visa và phông nền lớn", anh_alt_en: "Wide view of the event hall with the Visa booth and the large backdrop" },
-      { anh: "assets/img/san-pham/visa-booth-event-4.jpg", anh_alt: "Gian hàng kiosk cạnh phông nền Payments in Motion – Money Movement Edition", anh_alt_en: "The kiosk booth next to the Payments in Motion – Money Movement Edition backdrop" }
-    ],
-    mo_ta: "Ứng dụng kiosk màn hình cảm ứng cho gian hàng Visa tại sự kiện Payments in Motion – Money Movement Edition (TP. Hồ Chí Minh): khách chọn và trải nghiệm trực tiếp 4 hành trình chuyển tiền — gửi tiền ra nước ngoài qua Visa Direct, nhận tiền từ nước ngoài, yêu cầu thanh toán bằng link cho bạn bè và người thân, ví du lịch chuyển tiền về Việt Nam.",
-    mo_ta_en: "A touchscreen kiosk app for Visa's booth at Payments in Motion – Money Movement Edition (Ho Chi Minh City): visitors pick and try 4 money-movement journeys hands-on — sending money abroad via Visa Direct, receiving money from overseas, requesting payment by link from friends and family, and a travel wallet that brings money to Vietnam.",
-    mang: ["Touch kiosk", "Event booth", "Interactive demo", "Cross-border payments"]
   }
 ];

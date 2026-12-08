@@ -6,14 +6,15 @@
 /* ---- Helper dùng chung cho script của từng trang (khai báo ngoài IIFE để gọi được ngay khi nạp) ----
    KTP.en(text)        → thuộc tính data-en="…" (chữ tiếng Anh cho nút VI/EN), rỗng nếu không có bản dịch
    KTP.domainIcon(slug) → icon SVG theo lĩnh vực (dự án: hospitality / industrial / healthcare / logistics / fintech / environment;
-                          sản phẩm thêm: sports / payments / ecommerce / cloud / media)
+                          sản phẩm / giải pháp thêm: sports / payments / ecommerce / cloud / media)
    KTP.domainBadge(da)  → badge lĩnh vực có icon, chữ song ngữ (da: 1 phần tử DATA_DU_AN)
    KTP.productCard(p, root)    → thẻ nhỏ "Sản phẩm của chúng tôi" (1 phần tử DATA_SAN_PHAM): ảnh chụp (có anh_phu thì bấm mở hộp xem ảnh,
                                  không thì link ra website), badge loại + lĩnh vực, mô tả, chip hạng mục, nút "Yêu cầu demo" (sang Liên hệ,
                                  tự điền tên sản phẩm) + "Xem <website>". root: tiền tố tới gốc site ("", "../../")
+   KTP.solutionCard(p, root)   → thẻ cùng kiểu cho 1 giải pháp đang chạy của khách (DATA_GIAI_PHAP): badge "Đã triển khai"
    KTP.prototypeCard(da, root) → thẻ cùng kiểu cho 1 prototype (DATA_DU_AN): badge "Bản mẫu", nút Playground bản mẫu + Chi tiết
-                                 (hai loại thẻ có data-kind="san-pham" / "ban-mau" để lọc). Hộp xem ảnh: <dialog> dựng khi bấm lần đầu,
-                                 ←/→ hoặc vuốt để chuyển ảnh, Esc / bấm nền để đóng, chữ theo ngôn ngữ đang xem
+                                 (data-kind="san-pham" cho sản phẩm, "giai-phap" cho giải pháp + bản mẫu, để lọc). Hộp xem ảnh: <dialog>
+                                 dựng khi bấm lần đầu, ←/→ hoặc vuốt để chuyển ảnh, Esc / bấm nền để đóng, chữ theo ngôn ngữ đang xem
    KTP.readMore(scope)  → nút "Xem thêm / Thu gọn" cho mọi [data-readmore] trong scope (mặc định cả trang) — chỉ hiện khi chữ
                           thật sự bị cắt (line-clamp / max-height trên mobile) và không có trang chi tiết; tự gọi lúc DOMContentLoaded,
                           gọi lại sau khi vẽ thêm nội dung bằng JS
@@ -42,7 +43,7 @@ var KTP = (function () {
   function domainBadge(da, extraStyle) {
     return '<span class="badge badge-accent badge-domain"' + (extraStyle ? ' style="' + extraStyle + '"' : '') + '>' + domainIcon(da.linh_vuc) + '<span' + en(da.nganh_en) + '>' + da.nganh + '</span></span>';
   }
-  var THUMB = /(showcase\/assets\/covers|assets\/img\/san-pham)\/([\w-]+)\.jpg$/;
+  var THUMB = /(showcase\/assets\/covers|assets\/img\/(?:san-pham|giai-phap))\/([\w-]+)\.jpg$/;
   function srcset(src) {
     if (!THUMB.test(src) || /-w1200\.jpg$/.test(src)) return '';
     var w = /-event-\d\.jpg$/.test(src) ? 2000 : /-\d\.jpg$/.test(src) ? 1800 : 2400; // ảnh sự kiện 2000, ảnh chụp màn phụ (<id>-1/-2) 1800, ảnh bìa 2400
@@ -61,7 +62,13 @@ var KTP = (function () {
     var list = [item.anh].concat((item.anh_phu || []).map(function (a) { return a.anh; }));
     return list.length > 1 ? ' data-shots="' + esc(list.map(function (s) { return root + s; }).join('|')) + '"' : '';
   }
-  function productCard(p, root) {
+  var LIVE = {
+    'san-pham': { badge: '<span class="badge badge-kind badge-kind--product" data-en="Our product">Sản phẩm</span>', demo: 'yeu-cau-demo-san-pham' },
+    'giai-phap': { badge: '<span class="badge badge-kind" data-en="Live">Đã triển khai</span>', demo: 'yeu-cau-demo' }
+  };
+  function productCard(p, root) { return liveCard(p, root, 'san-pham'); }
+  function solutionCard(p, root) { return liveCard(p, root, 'giai-phap'); }
+  function liveCard(p, root, kind) {
     var name = p.ten.split(' — ')[0], host = p.url ? p.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
     var n = 1 + (p.anh_phu ? p.anh_phu.length : 0);
     var img = '<img src="' + root + p.anh + '"' + srcset(root + p.anh) + (p.anh_vi_tri ? ' style="object-position:' + p.anh_vi_tri + '"' : '') + ' alt="" loading="lazy">';
@@ -70,21 +77,21 @@ var KTP = (function () {
         img + '<span class="live-card__count" aria-hidden="true">' + ICON_SHOTS + '<span data-en="' + n + ' images">' + n + ' ảnh</span></span></button>'
       : p.url ? '<a class="portfolio-card__img" href="' + p.url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' + img + '</a>'
       : '<div class="portfolio-card__img">' + img + '</div>';
-    return '<article class="card portfolio-card has-acts is-hoverable live-card" data-kind="san-pham">' + media +
+    return '<article class="card portfolio-card has-acts is-hoverable live-card" data-kind="' + kind + '">' + media +
       '<div class="portfolio-card__body">' +
-      '<div class="case-card__badges"><span class="badge badge-kind badge-kind--product" data-en="Our product">Sản phẩm</span>' + domainBadge(p) + '</div>' +
+      '<div class="case-card__badges">' + LIVE[kind].badge + domainBadge(p) + '</div>' +
       '<h3 class="h3 portfolio-card__title live-card__title">' + (p.url
         ? '<a href="' + p.url + '" target="_blank" rel="noopener"' + en(p.ten_en) + '>' + p.ten + '</a>'
         : '<span' + en(p.ten_en) + '>' + p.ten + '</span>') + '</h3>' +
       '<p class="live-card__desc" data-readmore' + en(p.mo_ta_en) + '>' + p.mo_ta + '</p>' + tags(p.mang) +
       '<div class="case-card__acts">' +
-        '<a class="btn btn-primary" href="' + root + 'screens/lien-he/index.html?yeu-cau-demo-san-pham=' + encodeURIComponent(name) + '"><span data-en="Request a demo">Yêu cầu demo</span>' + ICON_REQ + '</a>' +
+        '<a class="btn btn-primary" href="' + root + 'screens/lien-he/index.html?' + LIVE[kind].demo + '=' + encodeURIComponent(name) + '"><span data-en="Request a demo">Yêu cầu demo</span>' + ICON_REQ + '</a>' +
         (p.url ? '<a class="btn btn-outline" href="' + p.url + '" target="_blank" rel="noopener"><span data-en="Visit ' + host + '">Xem ' + host + '</span>' + ICON_EXT + '</a>' : '') +
       '</div></div></article>';
   }
   function prototypeCard(da, root) {
     var detail = root + 'screens/du-an/chi-tiet/index.html?slug=' + da.slug, K = window.KTPCase;
-    return '<article class="card portfolio-card has-acts is-hoverable live-card" data-kind="ban-mau">' +
+    return '<article class="card portfolio-card has-acts is-hoverable live-card" data-kind="giai-phap">' +
       '<a class="portfolio-card__img" href="' + detail + '" tabindex="-1" aria-hidden="true"' + shots(da, root) + '><img src="' + root + da.anh + '"' + srcset(root + da.anh) + ' alt="" loading="lazy"></a>' +
       '<div class="portfolio-card__body">' +
       '<div class="case-card__badges"><span class="badge badge-kind" data-en="Prototype">Bản mẫu</span>' + domainBadge(da) + K.badges(da) + '</div>' +
@@ -93,7 +100,7 @@ var KTP = (function () {
       '<div class="case-card__acts">' + K.demo(da, root) + '<a class="btn btn-outline" href="' + detail + '" data-en="Details">Chi tiết</a></div>' +
       '</div></article>';
   }
-  /* Hộp xem ảnh của thẻ sản phẩm ([data-gallery] = id trong DATA_SAN_PHAM): ảnh bìa + anh_phu, <dialog> dựng khi bấm lần đầu */
+  /* Hộp xem ảnh của thẻ sản phẩm / giải pháp ([data-gallery] = id trong DATA_SAN_PHAM / DATA_GIAI_PHAP): ảnh bìa + anh_phu, <dialog> dựng khi bấm lần đầu */
   var gal = null;
   function galleryShow(k) {
     var list = gal.list, s;
@@ -140,8 +147,9 @@ var KTP = (function () {
   }
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('[data-gallery]');
-    if (!btn || typeof DATA_SAN_PHAM === 'undefined') return;
-    var p = DATA_SAN_PHAM.filter(function (x) { return x.id === btn.dataset.gallery; })[0];
+    if (!btn) return;
+    var all = [].concat(typeof DATA_SAN_PHAM === 'undefined' ? [] : DATA_SAN_PHAM, typeof DATA_GIAI_PHAP === 'undefined' ? [] : DATA_GIAI_PHAP);
+    var p = all.filter(function (x) { return x.id === btn.dataset.gallery; })[0];
     if (!p) return;
     var isEn = document.documentElement.getAttribute('data-lang') === 'en', root = btn.dataset.root || '';
     if (!gal) galleryBuild();
@@ -196,7 +204,7 @@ var KTP = (function () {
       window.addEventListener('load', recheck);
     }
   }
-  return { en: en, domainIcon: domainIcon, domainBadge: domainBadge, productCard: productCard, prototypeCard: prototypeCard, srcset: srcset, thumb: thumb, readMore: readMore };
+  return { en: en, domainIcon: domainIcon, domainBadge: domainBadge, productCard: productCard, solutionCard: solutionCard, prototypeCard: prototypeCard, srcset: srcset, thumb: thumb, readMore: readMore };
 })();
 
 /* ---- Case-study helpers (CR-01 / CR-02) — trang chủ, Dự án, Chi tiết dự án, trang dịch vụ Tư vấn. Song ngữ qua data-en.

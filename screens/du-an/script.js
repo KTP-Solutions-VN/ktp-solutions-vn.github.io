@@ -10,6 +10,8 @@
   'use strict';
   // khối lĩnh vực: phần "Phân hệ & giải pháp liên quan" (<details>) mở sẵn trên desktop, mobile đóng cho trang gọn
   if (window.matchMedia('(min-width: 768px)').matches) document.querySelectorAll('.du-an-domain__more').forEach(function (d) { d.open = true; });
+  var liveGrid = document.getElementById('live-solutions'); // Giải pháp đang vận hành cho khách hàng (DATA_GIAI_PHAP)
+  if (liveGrid && typeof DATA_GIAI_PHAP !== 'undefined') liveGrid.innerHTML = DATA_GIAI_PHAP.map(function (p) { return KTP.solutionCard(p, '../../'); }).join('');
   if (typeof DATA_DU_AN === 'undefined') return;
   var K = window.KTPCase, M = window.KTPMotion, en = KTP.en;
   var ROOT = '../../';

@@ -32,7 +32,7 @@
 
   /* Điền sẵn ô Nội dung từ query string (theo ngôn ngữ đang chọn, ô đã có chữ thì giữ nguyên):
      - ?diem-bat-dau=        : kết quả công cụ "Tìm điểm bắt đầu" (trang Tư vấn ứng dụng công nghệ, đã đúng ngôn ngữ)
-     - ?yeu-cau-demo=        : tên dự án khi bấm "Request for demo" (dự án không có playground / demo)
+     - ?yeu-cau-demo=        : tên giải pháp khi bấm "Yêu cầu demo" (giải pháp đang chạy của khách, dự án không có playground)
      - ?yeu-cau-demo-san-pham= : tên sản phẩm khi bấm "Yêu cầu demo" ở thẻ Sản phẩm của chúng tôi (KTP.productCard)
      - ?yeu-cau-demo-agent=  : tên AI Agent mẫu khi bấm "Request for demo" ở trang Tư vấn ứng dụng công nghệ */
   try {
@@ -53,8 +53,8 @@
         : 'Yêu cầu demo AI Agent: "' + agentFor.slice(0, 120) + '".\nTôi muốn xem agent này hoạt động thế nào và có thể áp dụng vào quy trình của doanh nghiệp tôi ra sao.\n\nQuy trình / công việc tôi muốn áp dụng: ';
     } else if (demoFor) {
       text = en
-        ? 'Project demo request: "' + demoFor.slice(0, 200) + '".\nI would like to see a demo of this project\'s product / system. Please contact me to schedule it.\n\nMore about my company\'s needs: '
-        : 'Yêu cầu demo dự án: "' + demoFor.slice(0, 200) + '".\nTôi muốn được xem demo sản phẩm/hệ thống của dự án này. Vui lòng liên hệ để sắp xếp lịch demo.\n\nThông tin thêm về nhu cầu của doanh nghiệp tôi: ';
+        ? 'Solution demo request: "' + demoFor.slice(0, 200) + '".\nI would like to see a demo of this solution. Please contact me to schedule it.\n\nMore about my company\'s needs: '
+        : 'Yêu cầu demo giải pháp: "' + demoFor.slice(0, 200) + '".\nTôi muốn được xem demo giải pháp này. Vui lòng liên hệ để sắp xếp lịch demo.\n\nThông tin thêm về nhu cầu của doanh nghiệp tôi: ';
     } else if (prefill) {
       text = prefill.slice(0, 900) + '\n\n';
     }

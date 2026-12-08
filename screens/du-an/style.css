@@ -289,3 +289,7 @@
   .pf-float { animation: none !important; }
   .pf-mock__tag { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* Giải pháp đang vận hành (DATA_GIAI_PHAP): ít thẻ nên căn giữa; trang lọc theo lĩnh vực thì ẩn */
+.live-sec__grid { grid-template-columns: repeat(auto-fit, minmax(280px, 380px)); justify-content: center; }
+.is-domain-page .live-sec { display: none; }

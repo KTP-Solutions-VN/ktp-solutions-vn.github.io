@@ -396,10 +396,10 @@ const DATA_DU_AN = [
       { anh: "showcase/assets/covers/visa-booth-2.jpg", anh_alt: "Hành trình bạn bè & người thân: trang thanh toán bảo mật mở từ link yêu cầu", anh_alt_en: "Friends & family journey: the secure payment page opened from the request link" }
     ],
     anh_su_kien: [
-      { anh: "assets/img/san-pham/visa-booth-event-1.jpg", anh_alt: "Gian hàng Visa tại sự kiện: màn hình kiosk đặt trong vách xanh Payments in Motion", anh_alt_en: "Visa's booth at the event: the kiosk screen set into the blue Payments in Motion wall" },
-      { anh: "assets/img/san-pham/visa-booth-event-2.jpg", anh_alt: "Toàn cảnh khu sự kiện với gian hàng Visa và phông nền lớn", anh_alt_en: "Wide view of the event hall with the Visa booth and the large backdrop" },
-      { anh: "assets/img/san-pham/visa-booth-event-3.jpg", ti_le: 0.75, anh_alt: "Gian hàng Visa nhìn từ phía bên, kiosk ở giữa vách", anh_alt_en: "Side view of the Visa booth with the kiosk in the middle of the wall" },
-      { anh: "assets/img/san-pham/visa-booth-event-4.jpg", anh_alt: "Gian hàng kiosk cạnh phông nền Payments in Motion – Money Movement Edition", anh_alt_en: "The kiosk booth next to the Payments in Motion – Money Movement Edition backdrop" }
+      { anh: "assets/img/giai-phap/visa-booth-event-1.jpg", anh_alt: "Gian hàng Visa tại sự kiện: màn hình kiosk đặt trong vách xanh Payments in Motion", anh_alt_en: "Visa's booth at the event: the kiosk screen set into the blue Payments in Motion wall" },
+      { anh: "assets/img/giai-phap/visa-booth-event-2.jpg", anh_alt: "Toàn cảnh khu sự kiện với gian hàng Visa và phông nền lớn", anh_alt_en: "Wide view of the event hall with the Visa booth and the large backdrop" },
+      { anh: "assets/img/giai-phap/visa-booth-event-3.jpg", ti_le: 0.75, anh_alt: "Gian hàng Visa nhìn từ phía bên, kiosk ở giữa vách", anh_alt_en: "Side view of the Visa booth with the kiosk in the middle of the wall" },
+      { anh: "assets/img/giai-phap/visa-booth-event-4.jpg", anh_alt: "Gian hàng kiosk cạnh phông nền Payments in Motion – Money Movement Edition", anh_alt_en: "The kiosk booth next to the Payments in Motion – Money Movement Edition backdrop" }
     ]
   },
   {

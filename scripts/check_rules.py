@@ -54,16 +54,16 @@ for page in SITE_PAGES:
 
 # R1 — Song ngữ trong dữ liệu dự án + tên dịch vụ
 node = subprocess.run(["node", "-e", """
-const fs=require('fs');eval([1,2,3].map(i=>fs.readFileSync(process.argv[i],'utf8')).join(';')+';globalThis.D=DATA_DU_AN;globalThis.S=DATA_DICH_VU;globalThis.P=DATA_SAN_PHAM');
-console.log(JSON.stringify({du_an:D,dich_vu:S,san_pham:P}))""", *(str(ROOT / f"assets/data/{f}.js") for f in ("du-an", "dich-vu", "san-pham"))], capture_output=True, text=True)
+const fs=require('fs');eval([1,2,3,4].map(i=>fs.readFileSync(process.argv[i],'utf8')).join(';')+';globalThis.D=DATA_DU_AN;globalThis.S=DATA_DICH_VU;globalThis.P=DATA_SAN_PHAM;globalThis.G=DATA_GIAI_PHAP');
+console.log(JSON.stringify({du_an:D,dich_vu:S,san_pham:P,giai_phap:G}))""", *(str(ROOT / f"assets/data/{f}.js") for f in ("du-an", "dich-vu", "san-pham", "giai-phap"))], capture_output=True, text=True)
 if node.returncode:
-    err("R7", f"không đọc được assets/data/du-an.js / dich-vu.js / san-pham.js: {node.stderr.strip()[:200]}")
-    DATA = {"du_an": [], "dich_vu": [], "san_pham": []}
+    err("R7", f"không đọc được assets/data/du-an.js / dich-vu.js / san-pham.js / giai-phap.js: {node.stderr.strip()[:200]}")
+    DATA = {"du_an": [], "dich_vu": [], "san_pham": [], "giai_phap": []}
 else:
     DATA = json.loads(node.stdout)
-# Sản phẩm của chúng tôi (trang Sản phẩm + khối Giải pháp trang chủ): chữ song ngữ, ảnh có thật
-for p in DATA["san_pham"]:
-    who = f"assets/data/san-pham.js [{p.get('id')}]"
+# Sản phẩm của chúng tôi (trang Sản phẩm) + giải pháp đang chạy của khách (trang Giải pháp), cùng khối gộp trang chủ: chữ song ngữ, ảnh có thật
+for p in [dict(x, _f="san-pham") for x in DATA["san_pham"]] + [dict(x, _f="giai-phap") for x in DATA["giai_phap"]]:
+    who = f"assets/data/{p['_f']}.js [{p.get('id')}]"
     for k in ("ten", "nganh", "anh_alt", "mo_ta"):
         if not p.get(k + "_en"):
             err("R1", f"{who}: thiếu {k}_en")
@@ -323,7 +323,7 @@ for page in SITE_PAGES + [ROOT / "404.html"]:
         err("R9", f"{rel(page)}: viewport chặn phóng to (user-scalable=no / maximum-scale=1) — đặt ô nhập ≥ 16px thay vì chặn zoom")
 
 # R10 — Ảnh bìa / ảnh chụp prototype có bản nhỏ -w1200 (KTP.srcset trỏ tới nó trên điện thoại; thiếu thì ảnh lỗi trên mobile)
-for d in ["showcase/assets/covers", "assets/img/san-pham"]:
+for d in ["showcase/assets/covers", "assets/img/san-pham", "assets/img/giai-phap"]:
     for img in sorted((ROOT / d).glob("*.jpg")):
         if not img.stem.endswith("-w1200") and not img.with_name(f"{img.stem}-w1200.jpg").is_file():
             err("R10", f"{rel(img)}: thiếu bản {img.stem}-w1200.jpg — chạy python3 scripts/make_thumbs.py")
