@@ -54,13 +54,25 @@ for page in SITE_PAGES:
 
 # R1 — Song ngữ trong dữ liệu dự án + tên dịch vụ
 node = subprocess.run(["node", "-e", """
-const fs=require('fs');eval(fs.readFileSync(process.argv[1],'utf8')+';'+fs.readFileSync(process.argv[2],'utf8')+';globalThis.D=DATA_DU_AN;globalThis.S=DATA_DICH_VU');
-console.log(JSON.stringify({du_an:D,dich_vu:S}))""", str(ROOT / "assets/data/du-an.js"), str(ROOT / "assets/data/dich-vu.js")], capture_output=True, text=True)
+const fs=require('fs');eval([1,2,3].map(i=>fs.readFileSync(process.argv[i],'utf8')).join(';')+';globalThis.D=DATA_DU_AN;globalThis.S=DATA_DICH_VU;globalThis.P=DATA_SAN_PHAM');
+console.log(JSON.stringify({du_an:D,dich_vu:S,san_pham:P}))""", *(str(ROOT / f"assets/data/{f}.js") for f in ("du-an", "dich-vu", "san-pham"))], capture_output=True, text=True)
 if node.returncode:
-    err("R7", f"không đọc được assets/data/du-an.js / dich-vu.js: {node.stderr.strip()[:200]}")
-    DATA = {"du_an": [], "dich_vu": []}
+    err("R7", f"không đọc được assets/data/du-an.js / dich-vu.js / san-pham.js: {node.stderr.strip()[:200]}")
+    DATA = {"du_an": [], "dich_vu": [], "san_pham": []}
 else:
     DATA = json.loads(node.stdout)
+# Sản phẩm của chúng tôi (trang Sản phẩm + khối Giải pháp trang chủ): chữ song ngữ, ảnh có thật
+for p in DATA["san_pham"]:
+    who = f"assets/data/san-pham.js [{p.get('id')}]"
+    for k in ("ten", "nganh", "anh_alt", "mo_ta"):
+        if not p.get(k + "_en"):
+            err("R1", f"{who}: thiếu {k}_en")
+    for i, ap in enumerate(p.get("anh_phu", [])):
+        if not ap.get("anh_alt_en"):
+            err("R1", f"{who}: anh_phu[{i}] thiếu anh_alt_en")
+    for a in [p.get("anh", "")] + [ap.get("anh", "") for ap in p.get("anh_phu", [])]:
+        if not (ROOT / a).is_file():
+            err("R2", f"{who}: ảnh {a} không tồn tại")
 for dv in DATA["dich_vu"]:
     if not dv.get("ten_en"):
         err("R1", f"assets/data/dich-vu.js: dịch vụ '{dv.get('ten')}' thiếu ten_en")
@@ -207,6 +219,19 @@ pids = re.findall(r'\{"id":"([\w-]+)","dom"', pdata)
 for u in ["screens/du-an/"] + [f"screens/du-an/?linh-vuc={d}" for d in ("hospitality", "industrial", "healthcare", "logistics", "fintech", "environment")] + [f"screens/du-an/playground/?app={p}" for p in pids]:
     if f"https://www.ktpsolutions.vn/{u}</loc>" not in sm:
         err("R6", f"sitemap.xml thiếu {u} (chạy lại build_playground.py)")
+# Trang Sản phẩm: có trong sitemap, JSON-LD (viết tay trong index.html) liệt kê đủ sản phẩm của DATA_SAN_PHAM
+if "https://www.ktpsolutions.vn/screens/san-pham/</loc>" not in sm:
+    err("R6", "sitemap.xml thiếu screens/san-pham/")
+sp_page = ROOT / "screens/san-pham/index.html"
+m = re.search(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', sp_page.read_text(encoding="utf-8"), re.S) if sp_page.is_file() else None
+try:
+    ld_names = {it["item"]["name"] for it in json.loads(m.group(1))["mainEntity"]["itemListElement"]} if m else set()
+except (ValueError, KeyError, TypeError):
+    ld_names = set()
+    err("R6", "screens/san-pham/index.html: JSON-LD không đọc được")
+for p in DATA["san_pham"]:
+    if p["ten"].split(" — ")[0] not in ld_names:
+        err("R6", f"screens/san-pham/index.html: JSON-LD thiếu sản phẩm '{p['ten'].split(' — ')[0]}' (thêm vào mainEntity.itemListElement)")
 
 # R7 — JS không lỗi cú pháp
 js = [*(ROOT / "assets").rglob("*.js"), *(ROOT / "screens").rglob("*.js"), *(SC / "assets").glob("*.js"), SC / "playground-data.js", ROOT / "script.js"]
@@ -298,7 +323,7 @@ for page in SITE_PAGES + [ROOT / "404.html"]:
         err("R9", f"{rel(page)}: viewport chặn phóng to (user-scalable=no / maximum-scale=1) — đặt ô nhập ≥ 16px thay vì chặn zoom")
 
 # R10 — Ảnh bìa / ảnh chụp prototype có bản nhỏ -w1200 (KTP.srcset trỏ tới nó trên điện thoại; thiếu thì ảnh lỗi trên mobile)
-for d in ["showcase/assets/covers", "assets/img/du-an-trien-khai"]:
+for d in ["showcase/assets/covers", "assets/img/san-pham"]:
     for img in sorted((ROOT / d).glob("*.jpg")):
         if not img.stem.endswith("-w1200") and not img.with_name(f"{img.stem}-w1200.jpg").is_file():
             err("R10", f"{rel(img)}: thiếu bản {img.stem}-w1200.jpg — chạy python3 scripts/make_thumbs.py")

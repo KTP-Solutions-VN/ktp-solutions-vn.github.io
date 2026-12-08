@@ -127,25 +127,57 @@
     }
   }
 
-  function renderCaseStudies() {
-    var grid = document.getElementById('case-study-grid');
-    if (!grid || typeof DATA_DU_AN === 'undefined') return;
-    var featured = DATA_DU_AN.filter(function (d) { return d.noi_bat; }).slice(0, 2);
-    grid.innerHTML = featured.map(function (da) {
-      var metric = da.ket_qua[0], detail = 'screens/du-an/chi-tiet/index.html?slug=' + da.slug;
-      return '<article class="card portfolio-card has-acts is-hoverable">' +
-        '<a class="portfolio-card__img" href="' + detail + '"><img src="' + da.anh + '"' + KTP.srcset(da.anh) + ' alt="' + da.anh_alt + '" loading="lazy"></a>' +
-        '<div class="portfolio-card__body">' +
-        '<div class="case-card__badges">' + KTP.domainBadge(da) + KTPCase.badges(da) + '</div>' +
-        '<h3 class="h3 portfolio-card__title" style="margin-bottom:8px;"><a href="' + detail + '"' + KTP.en(da.ten_du_an_en) + '>' + da.ten_du_an + '</a></h3>' +
-        '<p class="body-lg" style="font-size:14.5px;"' + KTP.en(da.tom_tat_en) + '>' + da.tom_tat + '</p>' +
-        '<div class="case-card__metric"><strong' + KTP.en(metric.chi_so_en) + '>' + metric.chi_so + '</strong><span' + KTP.en(metric.mo_ta_en) + '>' + metric.mo_ta + '</span></div>' +
-        '<div class="case-card__acts">' +
-          '<a class="btn btn-outline" href="' + detail + '" data-en="Project details">Xem chi tiết dự án</a>' +
-          (da.playground ? '<a class="btn btn-primary" href="' + da.playground + '" data-en="Try the playground">Playground bản mẫu</a>' : '') +
-        '</div>' +
-        '</div></article>';
-    }).join('');
+  /* Giải pháp đã cung cấp cho khách hàng (#giai-phap): gộp Sản phẩm của chúng tôi (DATA_SAN_PHAM) và prototype có playground (DATA_DU_AN,
+     dự án nổi bật trước) thành 1 lưới thẻ nhỏ, xen kẽ sản phẩm / bản mẫu. Dựng 1 lần trước DOMContentLoaded (global.js áp ngôn ngữ);
+     badge lọc theo loại chỉ ẩn / hiện thẻ. Màn rộng hiện SOL_LIMIT thẻ đầu + nút "Xem thêm"; ≤640px là dải vuốt ngang nên hiện đủ (CSS). */
+  var SOL_LIMIT = 6;
+  function renderSolutions() {
+    var grid = document.getElementById('solutions-grid');
+    if (!grid) return;
+    var prods = typeof DATA_SAN_PHAM === 'undefined' ? [] : DATA_SAN_PHAM;
+    var protos = typeof DATA_DU_AN === 'undefined' ? [] : DATA_DU_AN.filter(function (d) { return d.playground; });
+    protos = protos.filter(function (d) { return d.noi_bat; }).concat(protos.filter(function (d) { return !d.noi_bat; }));
+    var html = [];
+    for (var i = 0; i < Math.max(prods.length, protos.length); i++) {
+      if (prods[i]) html.push(KTP.productCard(prods[i], ''));
+      if (protos[i]) html.push(KTP.prototypeCard(protos[i], ''));
+    }
+    grid.innerHTML = html.join('');
+
+    var cards = Array.prototype.slice.call(grid.children);
+    var chips = Array.prototype.slice.call(document.querySelectorAll('#solutions-filter .kind-chip'));
+    var more = document.getElementById('solutions-more');
+    var count = function (kind) { return cards.filter(function (c) { return !kind || c.dataset.kind === kind; }).length; };
+    chips.forEach(function (b) { b.querySelector('.kind-chip__n').textContent = count(b.dataset.kind); });
+
+    var cur = '';
+    function show(kind, all) {
+      var n = 0;
+      cur = kind;
+      cards.forEach(function (c) {
+        var match = !kind || c.dataset.kind === kind;
+        c.hidden = !match;
+        if (match) n++;
+        c.classList.toggle('is-over', match && !all && n > SOL_LIMIT);
+      });
+      chips.forEach(function (b) {
+        var on = b.dataset.kind === kind;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (more) {
+        more.hidden = all || n <= SOL_LIMIT;
+        more.querySelector('.solutions-more__n').textContent = '(' + (n - SOL_LIMIT) + ')';
+      }
+    }
+    chips.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.kind, false); }); });
+    if (more) more.addEventListener('click', function () {
+      var first = grid.querySelector('.is-over');
+      show(cur, true);
+      var a = first && first.querySelector('.portfolio-card__title a, .case-card__acts a'); // focus thẻ đầu tiên vừa hiện (nút đã ẩn)
+      if (a) a.focus({ preventScroll: true });
+    });
+    show('', false);
   }
 
   var STAR_FILLED = '<svg class="is-filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><polygon points="12 2.5 15.16 8.91 22.25 9.95 17.12 14.94 18.33 22 12 18.66 5.67 22 6.88 14.94 1.75 9.95 8.84 8.91"/></svg>';
@@ -442,9 +474,7 @@
   }
 
   renderServices();
-  renderCaseStudies();
-  var liveGrid = document.getElementById('live-projects'); // Dự án đã triển khai (website thật)
-  if (liveGrid) liveGrid.innerHTML = KTP.liveProjects('');
+  renderSolutions();
   renderTestimonials();
   renderBlog();
   renderHeroShowcase();

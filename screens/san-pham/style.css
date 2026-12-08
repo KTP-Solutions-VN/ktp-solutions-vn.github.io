@@ -1,0 +1,15 @@
+/* Sản phẩm của chúng tôi — tinh chỉnh riêng trang (thẻ sản phẩm, hộp xem ảnh dùng chung ở global.css) */
+.sp-hero { padding-top: calc(var(--header-h) + 56px); padding-bottom: 56px; }
+.sp-hero__inner { max-width: 760px; text-align: center; }
+.sp-hero .caption { color: var(--accent); }
+.sp-hero h1 { margin-top: 12px; }
+.sp-hero .body-lg { margin: 16px auto 0; max-width: 640px; }
+.sp-list { padding-top: 0; }
+#product-grid .badge-kind { display: none; } /* trang chỉ có sản phẩm: bỏ badge loại, giữ badge lĩnh vực */
+.sp-cta__acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+@media (max-width: 860px) { .sp-cta__acts { justify-content: center; } } /* .cta-band căn giữa ở màn hẹp */
+@media (max-width: 560px) {
+  .sp-hero { padding-top: calc(var(--header-h) + 32px); padding-bottom: 40px; }
+  .sp-cta__acts { flex-direction: column; align-items: stretch; }
+  .sp-cta__acts .btn { width: 100%; justify-content: center; }
+}

@@ -40,6 +40,7 @@
     <nav class="site-header__nav">
       <a href="index.html" class="is-active" data-en="Home">Trang chủ</a>
       <a href="screens/dich-vu/index.html" data-en="Services">Dịch vụ</a>
+      <a href="screens/san-pham/index.html" data-en="Products">Sản phẩm</a>
       <a href="screens/du-an/index.html" data-en="Projects">Dự án</a>
       <a href="screens/blog/index.html" data-en="Blog">Blog</a>
       <a href="screens/ve-chung-toi/index.html" data-en="About us">Về chúng tôi</a>
@@ -63,6 +64,7 @@
   </button>
   <a href="index.html" data-en="Home">Trang chủ</a>
   <a href="screens/dich-vu/index.html" data-en="Services">Dịch vụ</a>
+  <a href="screens/san-pham/index.html" data-en="Products">Sản phẩm</a>
   <a href="screens/du-an/index.html" data-en="Projects">Dự án</a>
   <a href="screens/blog/index.html" data-en="Blog">Blog</a>
   <a href="screens/ve-chung-toi/index.html" data-en="About us">Về chúng tôi</a>
@@ -290,22 +292,25 @@
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,64 C240,120 480,0 720,32 C960,64 1200,120 1440,64 L1440,0 L0,0 Z" fill="var(--surface)"/></svg>
     </div>
     <div class="container">
-      <div class="section-header reveal">
-        <span class="caption" data-en="Featured projects">Dự án tiêu biểu</span>
-        <h2 data-en="Software we have built, ready to try">Phần mềm chúng tôi đã xây dựng, bấm thử được ngay</h2>
-        <p class="body-lg" data-en="Hotel &amp; resort management, B2B CRM, healthcare and fleet management software: every project has a sample playground.">Quản lý khách sạn, resort, CRM doanh nghiệp B2B, phần mềm y tế, quản lý đội xe: dự án nào cũng có playground bản mẫu.</p>
+      <!-- Giải pháp đã cung cấp: gộp Sản phẩm của chúng tôi (DATA_SAN_PHAM) + prototype (DATA_DU_AN), lọc theo loại (script.js renderSolutions) -->
+      <div class="section-header reveal" id="giai-phap">
+        <span class="caption" data-en="Products &amp; projects">Sản phẩm &amp; dự án</span>
+        <h2 data-en="Solutions we have delivered to our clients">Giải pháp đã cung cấp cho khách hàng</h2>
+        <p class="body-lg" data-en="Software KTP has built that is running live, alongside sample playgrounds of the projects we have delivered: hotel &amp; resort management, B2B CRM, healthcare, fleet management and more.">Phần mềm KTP đã xây dựng đang vận hành thật, cùng playground bản mẫu của các dự án đã làm: quản lý khách sạn, resort, CRM doanh nghiệp B2B, y tế, quản lý đội xe và nhiều lĩnh vực khác.</p>
       </div>
-      <div class="grid-2 reveal" id="case-study-grid" style="margin-bottom:24px;"></div>
-      <div style="text-align:center; margin-bottom:80px;">
-        <a href="screens/du-an/index.html" class="btn btn-outline" data-en="View all projects">Xem tất cả dự án</a>
+      <div class="kind-filter reveal" id="solutions-filter" role="group" aria-label="Lọc theo loại" data-en-aria-label="Filter by type">
+        <button type="button" class="kind-chip is-active" data-kind="" aria-pressed="true"><span data-en="All">Tất cả</span><span class="kind-chip__n"></span></button>
+        <button type="button" class="kind-chip" data-kind="san-pham" aria-pressed="false"><span data-en="Our products">Sản phẩm của chúng tôi</span><span class="kind-chip__n"></span></button>
+        <button type="button" class="kind-chip" data-kind="ban-mau" aria-pressed="false"><span data-en="Sample playgrounds">Playground bản mẫu</span><span class="kind-chip__n"></span></button>
       </div>
-
-      <div class="section-header reveal" id="du-an-trien-khai">
-        <span class="caption" data-en="Live projects">Đã triển khai</span>
-        <h2 data-en="Featured projects we have delivered">Dự án tiêu biểu đã triển khai</h2>
-        <p class="body-lg" data-en="Products KTP has built that are running live for our clients.">Sản phẩm KTP đã xây dựng và đang vận hành thật cho khách hàng.</p>
+      <div class="grid-3 reveal" id="solutions-grid"></div>
+      <div class="solutions-foot">
+        <button type="button" class="btn btn-outline" id="solutions-more" hidden><span data-en="Show more">Xem thêm</span> <span class="solutions-more__n"></span></button>
+        <div class="solutions-links">
+          <a href="screens/san-pham/index.html"><span data-en="All our products">Tất cả sản phẩm</span> →</a>
+          <a href="screens/du-an/index.html"><span data-en="All projects">Tất cả dự án</span> →</a>
+        </div>
       </div>
-      <div class="grid-3 reveal" id="live-projects" style="margin-bottom:80px;"></div>
 
       <div class="section-header reveal">
         <span class="caption" data-en="Customer testimonials">Khách hàng nói gì</span>
@@ -418,6 +423,7 @@
         <h4 data-en="Company">Công ty</h4>
         <ul>
           <li><a href="screens/ve-chung-toi/index.html" data-en="About us">Về chúng tôi</a></li>
+          <li><a href="screens/san-pham/index.html" data-en="Products">Sản phẩm</a></li>
           <li><a href="screens/du-an/index.html" data-en="Projects">Dự án</a></li>
           <li><a href="screens/blog/index.html" data-en="Blog">Blog</a></li>
           <li><a href="screens/lien-he/index.html" data-en="Contact">Liên hệ</a></li>
@@ -446,7 +452,7 @@
 
 <script src="assets/data/dich-vu.js"></script>
 <script src="assets/data/du-an.js"></script>
-<script src="assets/data/du-an-trien-khai.js"></script>
+<script src="assets/data/san-pham.js"></script>
 <script src="assets/data/bai-viet.js"></script>
 <script src="assets/data/testimonial.js"></script>
 <script src="assets/js/global.js"></script>

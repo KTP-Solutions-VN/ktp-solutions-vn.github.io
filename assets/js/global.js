@@ -5,9 +5,15 @@
 
 /* ---- Helper dùng chung cho script của từng trang (khai báo ngoài IIFE để gọi được ngay khi nạp) ----
    KTP.en(text)        → thuộc tính data-en="…" (chữ tiếng Anh cho nút VI/EN), rỗng nếu không có bản dịch
-   KTP.domainIcon(slug) → icon SVG theo lĩnh vực dự án (hospitality / industrial / healthcare / logistics / fintech / environment)
+   KTP.domainIcon(slug) → icon SVG theo lĩnh vực (dự án: hospitality / industrial / healthcare / logistics / fintech / environment;
+                          sản phẩm thêm: sports / payments / ecommerce / cloud / media)
    KTP.domainBadge(da)  → badge lĩnh vực có icon, chữ song ngữ (da: 1 phần tử DATA_DU_AN)
-   KTP.liveProjects(root) → các thẻ "Dự án đã triển khai" (DATA_TRIEN_KHAI, link ra website thật). root: tiền tố tới gốc site ("", "../../")
+   KTP.productCard(p, root)    → thẻ nhỏ "Sản phẩm của chúng tôi" (1 phần tử DATA_SAN_PHAM): ảnh chụp (có anh_phu thì bấm mở hộp xem ảnh,
+                                 không thì link ra website), badge loại + lĩnh vực, mô tả, chip hạng mục, nút "Yêu cầu demo" (sang Liên hệ,
+                                 tự điền tên sản phẩm) + "Xem <website>". root: tiền tố tới gốc site ("", "../../")
+   KTP.prototypeCard(da, root) → thẻ cùng kiểu cho 1 prototype (DATA_DU_AN): badge "Bản mẫu", nút Playground bản mẫu + Chi tiết
+                                 (hai loại thẻ có data-kind="san-pham" / "ban-mau" để lọc). Hộp xem ảnh: <dialog> dựng khi bấm lần đầu,
+                                 ←/→ hoặc vuốt để chuyển ảnh, Esc / bấm nền để đóng, chữ theo ngôn ngữ đang xem
    KTP.readMore(scope)  → nút "Xem thêm / Thu gọn" cho mọi [data-readmore] trong scope (mặc định cả trang) — chỉ hiện khi chữ
                           thật sự bị cắt (line-clamp / max-height trên mobile) và không có trang chi tiết; tự gọi lúc DOMContentLoaded,
                           gọi lại sau khi vẽ thêm nội dung bằng JS
@@ -24,7 +30,9 @@ var KTP = (function () {
     environment: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
     fintech: '<path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M2 10h20"/><path d="M6 15h4"/>',
     payments: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
-    ecommerce: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>'
+    ecommerce: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+    cloud: '<path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="m8 17 4-4 4 4"/>',
+    media: '<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>'
   };
   function en(text) { return text ? ' data-en="' + esc(text) + '"' : ''; }
   function domainIcon(slug) {
@@ -33,28 +41,107 @@ var KTP = (function () {
   function domainBadge(da, extraStyle) {
     return '<span class="badge badge-accent badge-domain"' + (extraStyle ? ' style="' + extraStyle + '"' : '') + '>' + domainIcon(da.linh_vuc) + '<span' + en(da.nganh_en) + '>' + da.nganh + '</span></span>';
   }
-  var THUMB = /(showcase\/assets\/covers|assets\/img\/du-an-trien-khai)\/([\w-]+)\.jpg$/;
+  var THUMB = /(showcase\/assets\/covers|assets\/img\/san-pham)\/([\w-]+)\.jpg$/;
   function srcset(src) {
     if (!THUMB.test(src) || /-w1200\.jpg$/.test(src)) return '';
     var w = /-event-\d\.jpg$/.test(src) ? 2000 : /-\d\.jpg$/.test(src) ? 1800 : 2400; // ảnh sự kiện 2000, ảnh chụp màn phụ (<id>-1/-2) 1800, ảnh bìa 2400
     return ' srcset="' + src.replace(/\.jpg$/, '-w1200.jpg') + ' 1200w, ' + src + ' ' + w + 'w" sizes="(max-width: 860px) 100vw, 50vw"';
   }
-  function liveProjects(root) {
-    if (typeof DATA_TRIEN_KHAI === 'undefined') return '';
-    var ext = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
-    return DATA_TRIEN_KHAI.map(function (p) {
-      var host = p.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-      return '<article class="card portfolio-card has-acts is-hoverable live-card">' +
-        '<a class="portfolio-card__img" href="' + p.url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="' + root + p.anh + '"' + srcset(root + p.anh) + (p.anh_vi_tri ? ' style="object-position:' + p.anh_vi_tri + '"' : '') + ' alt="" loading="lazy"></a>' +
-        '<div class="portfolio-card__body">' +
-        '<div class="case-card__badges">' + domainBadge(p) + '</div>' +
-        '<h3 class="h3 portfolio-card__title live-card__title"><a href="' + p.url + '" target="_blank" rel="noopener"' + en(p.ten_en) + '>' + p.ten + '</a></h3>' +
-        '<p class="live-card__desc" data-readmore' + en(p.mo_ta_en) + '>' + p.mo_ta + '</p>' +
-        '<ul class="live-card__tags">' + p.mang.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
-        '<div class="case-card__acts"><a class="btn btn-outline" href="' + p.url + '" target="_blank" rel="noopener"><span data-en="Visit ' + host + '">Xem ' + host + '</span>' + ext + '</a></div>' +
-        '</div></article>';
-    }).join('');
+  var SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICON_EXT = SVG + '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+  var ICON_REQ = SVG + '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+  var ICON_SHOTS = SVG + '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>';
+  function tags(list) {
+    return list && list.length ? '<ul class="live-card__tags">' + list.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '';
   }
+  function productCard(p, root) {
+    var name = p.ten.split(' — ')[0], host = p.url ? p.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+    var n = 1 + (p.anh_phu ? p.anh_phu.length : 0);
+    var img = '<img src="' + root + p.anh + '"' + srcset(root + p.anh) + (p.anh_vi_tri ? ' style="object-position:' + p.anh_vi_tri + '"' : '') + ' alt="" loading="lazy">';
+    var media = n > 1
+      ? '<button type="button" class="portfolio-card__img live-card__shots" data-gallery="' + p.id + '" data-root="' + root + '" aria-label="Xem ' + n + ' ảnh chụp ' + esc(name) + '" data-en-aria-label="View ' + n + ' images of ' + esc(name) + '">' +
+        img + '<span class="live-card__count" aria-hidden="true">' + ICON_SHOTS + '<span data-en="' + n + ' images">' + n + ' ảnh</span></span></button>'
+      : p.url ? '<a class="portfolio-card__img" href="' + p.url + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' + img + '</a>'
+      : '<div class="portfolio-card__img">' + img + '</div>';
+    return '<article class="card portfolio-card has-acts is-hoverable live-card" data-kind="san-pham">' + media +
+      '<div class="portfolio-card__body">' +
+      '<div class="case-card__badges"><span class="badge badge-kind badge-kind--product" data-en="Our product">Sản phẩm</span>' + domainBadge(p) + '</div>' +
+      '<h3 class="h3 portfolio-card__title live-card__title">' + (p.url
+        ? '<a href="' + p.url + '" target="_blank" rel="noopener"' + en(p.ten_en) + '>' + p.ten + '</a>'
+        : '<span' + en(p.ten_en) + '>' + p.ten + '</span>') + '</h3>' +
+      '<p class="live-card__desc" data-readmore' + en(p.mo_ta_en) + '>' + p.mo_ta + '</p>' + tags(p.mang) +
+      '<div class="case-card__acts">' +
+        '<a class="btn btn-primary" href="' + root + 'screens/lien-he/index.html?yeu-cau-demo-san-pham=' + encodeURIComponent(name) + '"><span data-en="Request a demo">Yêu cầu demo</span>' + ICON_REQ + '</a>' +
+        (p.url ? '<a class="btn btn-outline" href="' + p.url + '" target="_blank" rel="noopener"><span data-en="Visit ' + host + '">Xem ' + host + '</span>' + ICON_EXT + '</a>' : '') +
+      '</div></div></article>';
+  }
+  function prototypeCard(da, root) {
+    var detail = root + 'screens/du-an/chi-tiet/index.html?slug=' + da.slug, K = window.KTPCase;
+    return '<article class="card portfolio-card has-acts is-hoverable live-card" data-kind="ban-mau">' +
+      '<a class="portfolio-card__img" href="' + detail + '" tabindex="-1" aria-hidden="true"><img src="' + root + da.anh + '"' + srcset(root + da.anh) + ' alt="" loading="lazy"></a>' +
+      '<div class="portfolio-card__body">' +
+      '<div class="case-card__badges"><span class="badge badge-kind" data-en="Prototype">Bản mẫu</span>' + domainBadge(da) + K.badges(da) + '</div>' +
+      '<h3 class="h3 portfolio-card__title live-card__title"><a href="' + detail + '"' + en(da.ten_du_an_en) + '>' + da.ten_du_an + '</a></h3>' +
+      '<p class="live-card__desc" data-readmore' + en(da.tom_tat_en) + '>' + da.tom_tat + '</p>' + tags(da.mang) +
+      '<div class="case-card__acts">' + K.demo(da, root) + '<a class="btn btn-outline" href="' + detail + '" data-en="Details">Chi tiết</a></div>' +
+      '</div></article>';
+  }
+  /* Hộp xem ảnh của thẻ sản phẩm ([data-gallery] = id trong DATA_SAN_PHAM): ảnh bìa + anh_phu, <dialog> dựng khi bấm lần đầu */
+  var gal = null;
+  function galleryShow(k) {
+    var list = gal.list, s;
+    gal.i = (k + list.length) % list.length;
+    s = list[gal.i];
+    gal.img.src = window.matchMedia('(max-width: 860px)').matches && THUMB.test(s.src) ? s.src.replace(/\.jpg$/, '-w1200.jpg') : s.src;
+    gal.img.alt = s.alt;
+    gal.cap.textContent = s.alt;
+    gal.num.textContent = (gal.i + 1) + ' / ' + list.length;
+  }
+  function galleryBuild() {
+    var d = document.createElement('dialog');
+    d.className = 'shot-dialog';
+    d.innerHTML = '<figure class="shot-dialog__fig"><img class="shot-dialog__img" alt=""><figcaption class="shot-dialog__cap"><span class="shot-dialog__alt"></span><span class="shot-dialog__num"></span></figcaption></figure>' +
+      '<button type="button" class="shot-dialog__btn shot-dialog__prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>' +
+      '<button type="button" class="shot-dialog__btn shot-dialog__next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>' +
+      '<button type="button" class="shot-dialog__btn shot-dialog__close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
+    document.body.appendChild(d);
+    gal = { dlg: d, img: d.querySelector('.shot-dialog__img'), cap: d.querySelector('.shot-dialog__alt'), num: d.querySelector('.shot-dialog__num'), list: [], i: 0, x: null };
+    d.querySelector('.shot-dialog__prev').addEventListener('click', function () { galleryShow(gal.i - 1); });
+    d.querySelector('.shot-dialog__next').addEventListener('click', function () { galleryShow(gal.i + 1); });
+    d.querySelector('.shot-dialog__close').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); // bấm ra nền tối
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') galleryShow(gal.i - 1);
+      else if (e.key === 'ArrowRight') galleryShow(gal.i + 1);
+    });
+    d.addEventListener('touchstart', function (e) { gal.x = e.touches[0].clientX; }, { passive: true });
+    d.addEventListener('touchend', function (e) {
+      var dx = gal.x === null ? 0 : e.changedTouches[0].clientX - gal.x;
+      if (Math.abs(dx) > 40) galleryShow(gal.i + (dx < 0 ? 1 : -1));
+      gal.x = null;
+    });
+    d.addEventListener('close', function () {
+      document.documentElement.classList.remove('is-dialog-open');
+      if (gal.opener) gal.opener.focus({ preventScroll: true });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-gallery]');
+    if (!btn || typeof DATA_SAN_PHAM === 'undefined') return;
+    var p = DATA_SAN_PHAM.filter(function (x) { return x.id === btn.dataset.gallery; })[0];
+    if (!p) return;
+    var isEn = document.documentElement.getAttribute('data-lang') === 'en', root = btn.dataset.root || '';
+    if (!gal) galleryBuild();
+    gal.opener = btn;
+    gal.list = [p].concat(p.anh_phu || []).map(function (s) { return { src: root + s.anh, alt: (isEn && s.anh_alt_en) || s.anh_alt }; });
+    gal.dlg.setAttribute('aria-label', isEn ? 'Screenshots: ' + p.ten.split(' — ')[0] : 'Ảnh chụp: ' + p.ten.split(' — ')[0]);
+    gal.dlg.querySelector('.shot-dialog__prev').setAttribute('aria-label', isEn ? 'Previous image' : 'Ảnh trước');
+    gal.dlg.querySelector('.shot-dialog__next').setAttribute('aria-label', isEn ? 'Next image' : 'Ảnh sau');
+    gal.dlg.querySelector('.shot-dialog__close').setAttribute('aria-label', isEn ? 'Close' : 'Đóng');
+    galleryShow(0);
+    document.documentElement.classList.add('is-dialog-open');
+    gal.dlg.showModal();
+  });
   /* Xem thêm / Thu gọn: nút đặt ngay sau phần tử; nhãn gồm 2 span có data-en nên nút VI/EN đổi được, CSS hiện span theo aria-expanded.
      Kiểm lại khi đổi kích thước màn hình và khi đổi ngôn ngữ (độ dài chữ khác nhau). */
   var rmSeq = 0, rmBound = false;
@@ -95,7 +182,7 @@ var KTP = (function () {
       window.addEventListener('load', recheck);
     }
   }
-  return { en: en, domainIcon: domainIcon, domainBadge: domainBadge, liveProjects: liveProjects, srcset: srcset, readMore: readMore };
+  return { en: en, domainIcon: domainIcon, domainBadge: domainBadge, productCard: productCard, prototypeCard: prototypeCard, srcset: srcset, readMore: readMore };
 })();
 
 /* ---- Case-study helpers (CR-01 / CR-02) — trang chủ, Dự án, Chi tiết dự án, trang dịch vụ Tư vấn. Song ngữ qua data-en.

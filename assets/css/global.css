@@ -234,6 +234,11 @@ h3, .h3 { font: var(--h3); }
   color: var(--text-secondary); transition: color 160ms ease-out; position: relative; padding: var(--sp-2) 0;
 }
 .site-header__nav a.is-active { color: var(--text-strong); }
+/* Menu 6 mục: màn vừa (861–1180px) thu khoảng cách, chữ không xuống dòng; ≤960px ẩn nút CTA đầu trang (vẫn có ở menu mobile / chân trang) */
+.site-header__nav a { white-space: nowrap; }
+@media (max-width: 1180px) { .site-header__nav { gap: var(--sp-6); } }
+@media (max-width: 1040px) { .site-header__nav { gap: var(--sp-4); } .site-header__actions { gap: var(--sp-3); } }
+@media (max-width: 960px) { .site-header__actions .btn { display: none; } }
 @media (hover: hover) and (pointer: fine) { .site-header__nav a:hover { color: var(--text-strong); } }
 .site-header__nav a.is-active::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); border-radius: 2px;
@@ -1341,7 +1346,7 @@ a.portfolio-card__img { display: block; }
 :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 @media (max-width: 860px) { .site-header__burger { color: var(--text-strong); background: transparent; border: none; } }
 
-/* Dự án đã triển khai (DATA_TRIEN_KHAI — trang chủ, trang Dự án): thẻ link ra website thật */
+/* Thẻ nhỏ sản phẩm / bản mẫu (KTP.productCard, KTP.prototypeCard — trang chủ #giai-phap, trang Sản phẩm) */
 .live-card .portfolio-card__img { aspect-ratio: 16 / 10; }
 .live-card .portfolio-card__img img { object-position: top center; }
 .live-card__title { font-size: 19px; line-height: 1.35; margin: var(--sp-3) 0 8px; }
@@ -1349,9 +1354,75 @@ a.portfolio-card__img { display: block; }
 .live-card__tags { list-style: none; margin: var(--sp-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .live-card__tags li { font-size: 12px; line-height: 1; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-secondary); }
 .live-card .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.is-domain-page .live-projects-sec { display: none; } /* trang Dự án lọc theo lĩnh vực: ẩn khối này */
 .section-bg-light .live-card__desc { color: var(--gray-600); }
 .section-bg-light .live-card__tags li { border-color: var(--gray-300); color: var(--gray-600); }
+/* Ảnh thẻ sản phẩm có nhiều ảnh chụp: nút mở hộp xem ảnh + nhãn số ảnh (nhãn nằm trên ảnh nên luôn nền tối chữ trắng) */
+.live-card__shots { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; font: inherit; color: inherit; }
+.live-card__shots:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.live-card__count {
+  position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--radius-full); background: rgba(10,13,26,0.78); color: #fff; font: 600 12.5px var(--font-sans); pointer-events: none;
+}
+/* Badge loại: Sản phẩm (chàm) / Bản mẫu (trung tính) */
+.badge-kind { background: var(--surface-3); color: var(--text-secondary); }
+.badge-kind--product { background: rgba(76,95,255,0.16); color: #AEB8FF; }
+.section-bg-light .badge-kind, :root[data-theme="light"] .badge-kind { background: var(--gray-100); color: var(--gray-700); }
+.section-bg-light .badge-kind--product, :root[data-theme="light"] .badge-kind--product { background: rgba(76,95,255,0.10); color: #3442C9; }
+
+/* Badge lọc theo loại (trang chủ #giai-phap): Tất cả / Sản phẩm của chúng tôi / Playground bản mẫu, kèm số thẻ */
+.kind-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); margin: calc(-1 * var(--sp-6)) 0 var(--sp-8); }
+.kind-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px 6px 16px; cursor: pointer;
+  border-radius: var(--radius-full); border: 1px solid var(--border-light); background: transparent; color: var(--text-secondary);
+  font: 500 14px var(--font-sans); transition: color .15s, background .15s, border-color .15s;
+}
+.kind-chip__n { min-width: 26px; padding: 3px 8px; border-radius: var(--radius-full); background: var(--surface-3); font-size: 12px; font-weight: 600; text-align: center; }
+.kind-chip.is-active { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg); }
+.kind-chip.is-active .kind-chip__n { background: var(--bg); color: var(--text-primary); }
+.kind-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .kind-chip:not(.is-active):hover { color: var(--text-primary); border-color: var(--primary); } }
+.section-bg-light .kind-chip { border-color: var(--gray-300); background: #fff; color: var(--gray-700); }
+.section-bg-light .kind-chip .kind-chip__n { background: var(--gray-100); color: var(--gray-700); }
+.section-bg-light .kind-chip.is-active { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+.section-bg-light .kind-chip.is-active .kind-chip__n { background: rgba(255,255,255,0.18); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .section-bg-light .kind-chip:not(.is-active):hover { color: var(--primary-dark); border-color: var(--primary); } }
+@media (max-width: 640px) { .kind-chip { min-height: 44px; } }
+#solutions-grid > [hidden], #solutions-more[hidden] { display: none; }
+@media (min-width: 641px) { #solutions-grid > .is-over { display: none; } } /* ≤640px là dải vuốt ngang: hiện đủ, không cần "Xem thêm" */
+@media (max-width: 640px) { #solutions-more { display: none; } }
+.solutions-foot { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); margin: var(--sp-8) 0 80px; }
+.solutions-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--sp-6); }
+.solutions-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 600 15px var(--font-sans); color: var(--accent); }
+.section-bg-light .solutions-links a { color: var(--accent-dark); }
+@media (hover: hover) and (pointer: fine) { .solutions-links a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+
+/* Hộp xem ảnh chụp sản phẩm (<dialog> do global.js dựng) */
+html.is-dialog-open { overflow: hidden; }
+.shot-dialog {
+  width: min(1280px, 94vw); max-width: none; max-height: 94vh; padding: 0; border: 0; overflow: visible;
+  border-radius: var(--radius-lg); background: var(--surface); color: var(--text-primary); box-shadow: var(--shadow-3);
+}
+.shot-dialog::backdrop { background: rgba(5,7,15,0.82); }
+.shot-dialog__fig { margin: 0; }
+.shot-dialog__img { display: block; width: 100%; max-height: calc(94vh - 56px); object-fit: contain; background: #05070F; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.shot-dialog__cap { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); padding: 14px 18px; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.shot-dialog__num { flex: none; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.shot-dialog__btn {
+  position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(10,13,26,0.72); color: #fff; cursor: pointer;
+}
+.shot-dialog__btn svg { width: 22px; height: 22px; }
+.shot-dialog__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.shot-dialog__prev { left: 12px; top: calc(50% - 50px); }
+.shot-dialog__next { right: 12px; top: calc(50% - 50px); }
+.shot-dialog__close { top: 12px; right: 12px; }
+@media (hover: hover) and (pointer: fine) { .shot-dialog__btn:hover { background: rgba(10,13,26,0.92); } }
+@media (max-width: 640px) {
+  .shot-dialog { width: 100vw; max-height: 100dvh; border-radius: 0; }
+  .shot-dialog__img { border-radius: 0; max-height: calc(100dvh - 120px); }
+  .shot-dialog__prev, .shot-dialog__next { top: auto; bottom: 6px; }
+  .shot-dialog__cap { padding: 12px 64px 16px; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+}
 
 /* ==========================================================================
    Mobile (audit 27/11/2026) — căn lề, vùng chạm ≥ 44px, chữ không bị cắt
@@ -1431,14 +1502,14 @@ html.is-nav-open, html.is-nav-open body { overflow: hidden; }
   .hero__ctas, .dx-loop__ctas { flex-direction: column; align-items: stretch; }
   .hero__ctas .btn, .dx-loop__ctas .btn { width: 100%; justify-content: center; }
 }
-/* Lưới thẻ dài (dự án đã triển khai, blog trang chủ): mobile chuyển thành 1 hàng vuốt ngang, thẻ sau ló ra để gợi ý vuốt */
+/* Lưới thẻ dài (giải pháp đã cung cấp, blog trang chủ): mobile chuyển thành 1 hàng vuốt ngang, thẻ sau ló ra để gợi ý vuốt */
 @media (max-width: 640px) {
-  #live-projects, #blog-grid {
+  #solutions-grid, #blog-grid {
     display: flex; gap: var(--sp-3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
     margin-inline: calc(-1 * var(--sp-4)); padding: 4px var(--sp-4) var(--sp-3); scroll-padding-inline: var(--sp-4); scrollbar-width: none;
   }
-  #live-projects::-webkit-scrollbar, #blog-grid::-webkit-scrollbar { display: none; }
-  #live-projects > *, #blog-grid > * { flex: 0 0 86%; scroll-snap-align: start; }
+  #solutions-grid::-webkit-scrollbar, #blog-grid::-webkit-scrollbar { display: none; }
+  #solutions-grid > *, #blog-grid > * { flex: 0 0 86%; scroll-snap-align: start; }
   .live-card__desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 }
 

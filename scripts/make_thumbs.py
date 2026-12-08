@@ -12,7 +12,7 @@ import pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DIRS = ["showcase/assets/covers", "assets/img/du-an-trien-khai"]
+DIRS = ["showcase/assets/covers", "assets/img/san-pham"]
 WIDTH = 1200
 
 
