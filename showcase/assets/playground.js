@@ -273,19 +273,30 @@
   });
   const openSide = () => $("#player").classList.add("side-open"), closeSide = () => $("#player").classList.remove("side-open");
   const narrow = () => matchMedia("(max-width: 960px)").matches;
-  const setCollapsed = c => { $("#player").classList.toggle("side-collapsed", c); store.set("pg.side", c ? "0" : "1"); };
-  document.body.classList.add("pg-noanim"); // trạng thái nhớ từ lần trước: áp ngay, không chạy hiệu ứng lúc tải trang
-  setCollapsed(store.get("pg.side", "1") === "0");
-  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove("pg-noanim")));
-  $("#sideToggle").addEventListener("click", () => narrow() ? openSide() : setCollapsed(!$("#player").classList.contains("side-collapsed")));
-  $("#sideCollapse").addEventListener("click", () => narrow() ? closeSide() : setCollapsed(true));
+  const setCollapsed = c => { $("#player").classList.toggle("side-collapsed", c); };
+  /* Vào playground ở màn rộng: danh sách màn hiện khoảng 2 giây rồi tự thu gọn cho khung xem rộng hơn; cần thì bấm nút danh sách để mở lại.
+     Đã bấm / cuộn / gõ trong sidebar trước lúc đó thì giữ nguyên; chuột đang nằm trên sidebar thì đợi rời ra mới thu gọn.
+     Màn hẹp (≤960px) sidebar là ngăn kéo đóng sẵn nên không cần. */
+  const side = $("#side");
+  let autoT = 0;
+  const cancelAuto = () => { clearTimeout(autoT); autoT = 0; };
+  ["pointerdown", "wheel", "focusin", "keydown"].forEach(ev => side.addEventListener(ev, cancelAuto, { passive: true }));
+  const autoCollapse = () => {
+    if (!autoT) return;
+    if (side.matches(":hover")) { side.addEventListener("mouseleave", () => { if (autoT) autoT = setTimeout(autoCollapse, 600); }, { once: true }); return; }
+    autoT = 0;
+    if (!narrow()) setCollapsed(true);
+  };
+  if (!narrow()) autoT = setTimeout(autoCollapse, 2000);
+  $("#sideToggle").addEventListener("click", () => { cancelAuto(); narrow() ? openSide() : setCollapsed(!$("#player").classList.contains("side-collapsed")); });
+  $("#sideCollapse").addEventListener("click", () => { cancelAuto(); narrow() ? closeSide() : setCollapsed(true); });
   $("#sideMeta").addEventListener("click", e => { const b = e.target.closest("[data-all]"); if (b) { state.allOpen = b.dataset.all === "1"; renderSide(); } });
   $("#scrim").addEventListener("click", closeSide);
   addEventListener("keydown", e => {
     if (!state.p || e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
     if (e.key === "ArrowLeft" || e.key === "[") { e.preventDefault(); go(state.i - 1); }
     else if (e.key === "ArrowRight" || e.key === "]") { e.preventDefault(); go(state.i + 1); }
-    else if (e.key === "/") { e.preventDefault(); openSide(); $("#search").focus(); }
+    else if (e.key === "/") { e.preventDefault(); cancelAuto(); narrow() ? openSide() : setCollapsed(false); $("#search").focus(); } // sidebar đang thu gọn thì mở ra
   });
 
   let toastT;

@@ -43,7 +43,6 @@ body.is-player { overflow: hidden; }
 #sideToggle svg { transition: transform .3s; }
 .pg-player.side-collapsed #sideToggle { color: var(--text); background: var(--surface-2); border-color: var(--border-light); }
 @media (prefers-reduced-motion: reduce) { .pg-player, .pg-side { transition: none; } }
-.pg-noanim .pg-player, .pg-noanim .pg-side { transition: none !important; }
 body.is-player .site-footer { display: none; } /* playground chiếm trọn màn hình, footer chỉ ở trang tổng */
 .pg-side { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-right: 1px solid var(--border); }
 .pg-side__top { padding: 14px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--border); }
